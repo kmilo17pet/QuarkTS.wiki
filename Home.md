@@ -39,6 +39,8 @@ Note: All the QuarkTS tasks must ensure their completion to return the CPU contr
 ## Asynchronous scheduling
 The QuarkTS FIFO priority queue, is somewhat similar to a queue, with an important distinction: each task is added to the queue with the corresponding priority level, and will be later removed from the queue with the highest priority task first. That is, the tasks are (conceptually) stored in the queue in priority order instead of in insertion order.  If two tasks have the same priority, they are served in the FIFO form according to their order in the queue.
 
+![FIFO Priority Queue behaivor](https://sites.google.com/site/grupoicaro/quarkts_prioqueue.jpg?attredirects=0&d=1)
+
 ## How to use the QuarkTS scheduler
 Unpack the source files (**QuarkTS.c**  & **QuarkTS.h**) and copy it into your project folder. Then include the header file and setup the instance of QuarkTS using the **qSetup** function inside the main thread,
 by adding the following code at the top of your main source file:
