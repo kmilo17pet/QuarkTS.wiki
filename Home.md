@@ -6,3 +6,44 @@ The most significant feature of the QuarkTS tasks is that they are NOT preemptab
 QuarkTS uses a Time-Triggered Co-operative (TTC) approach inside the scheduler, in which the tasks are triggered by comparing the corresponding task-time with a monotonic real-time clock. To meet the real-time requirements, the clock must be fed with a constant tick generated with a periodic background timer. 
 Following the previous specification, is required to configure a hardware timer, such that it generates an interrupt at the desired frequency (f_k≥20Hz).  After the Interrupt Service Routine (ISR) has been implemented using the platform dependent code, the **qISRHandler** API must be called inside.
 It is recommended that the reserved ISR should only by used QuarkTS. Additional code instructions, can significantly increase latency in timed tasks. 
+
+## Tasks
+A task in QuakTS, is a node concept that links together:
+* Program code performing specific task activities (callback function)
+* Execution interval (Time)
+* Number of execution iterations
+* Event-based data
+
+Tasks perform certain functions, which could require periodic or one-time execution, update of specific variables, or waiting for specific events. Tasks also could be controlling specific hardware, or triggered by hardware interrupts.
+
+For execution purposes, Tasks are linked into execution chains, which are processed by the Scheduler in priority order.
+
+Each task performs its function via a callback function. All Tasks are responsible for supporting cooperative multitasking by being “good neighbors”, i.e., running their callback methods quickly in a non-blocking way, and releasing control back to scheduler as soon as possible (returning).
+
+Every task node, must be defined using the **qTask_t** data-type
+
+```c
+qTask_t UserTask;
+void UserTask_Callback(qEvent_t eventdata){
+    /*
+    TODO : Task code
+    */
+}
+```
+The task callback is defined as a function that returns void and takes a **qEvent_t** data structure as its only parameter (The input argument can be used get event information).
+
+Note: All the QuarkTS tasks must ensure their completion to return the CPU control back to the scheduler, otherwise, the scheduler will hold the execution-state for that task, preventing the activation of other scheduled tasks.
+
+## Scheduler Behavior
+
+## Asynchronous scheduling
+The QuarkTS FIFO priority queue, is somewhat similar to a queue, with an important distinction: each task is added to the queue with the corresponding priority level, and will be later removed from the queue with the highest priority task first. That is, the tasks are (conceptually) stored in the queue in priority order instead of in insertion order.  If two tasks have the same priority, they are served in the FIFO form according to their order in the queue.
+
+## How to use the QuarkTS scheduler
+Unpack the source files (**QuarkTS.c**  & **QuarkTS.h**) and copy it into your project folder. Then include the header file and setup the instance of QuarkTS using the **qSetup** function inside the main thread,
+by adding the following code at the top of your main source file:
+
+Note: the fuction  **qSetup**  must be called before any interaction with the scheduler.
+
+Now you can add a task by simply call the function **qCreateTask**
+
