@@ -1,15 +1,14 @@
-### qSetup
-Prototype : void qSetup(ISRTick, IDLE_Callback, QueueSize)
+## qSetup
+###Prototype : 
+``
+void qSetup(qTime_t ISRTick, qTaskFcn_t IDLE_Callback, unsigned char QueueSize)``
+``````
 
-/*
-   Function: Multiply
+Task Scheduler Setup. This should be the first call in the application main thread.
+Parameters:
 
-   Multiplies two integers.
-
-   Parameters:
-
-      x - The first integer.
-      y - The second integer.
+*ISRTick - This parameter specifies the ISR background timer period in seconds(Floating-point format)
+*IDLE_Callback - Callback function to the **IdleTask**. If you want to disable the Idle Task functionality pass `**`NULL** as argument.
 
    Returns:
 
