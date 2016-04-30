@@ -57,3 +57,82 @@ by adding the following code at the top of your main source file:
 Note: the fuction  **qSetup**  must be called before any interaction with the scheduler.
 
 Now you can add a task by simply call the function **qCreateTask**
+
+
+###Programing with QuarksTS Example:
+
+File: **MyAppTasks.h**
+
+```c
+#include "QuarkTS.h"
+
+extern qTask_t CommunicationTask, HardwareCheckTask, CheckUserEventsTask, SignalAnalisysTask;
+
+void CommunicationTask_Callback(qEvent_t);
+void HardwareCheckTask_Callback(qEvent_t);
+void CheckUserEventsTask_Callback(qEvent_t);
+void SignalAnalisysTask_Callback(qEvent_t);
+```
+
+File: **MyAppTasks.c**
+
+```c
+#include "MyAppTasks.h"
+
+qTask_t CommunicationTask, HardwareCheckTask, CheckUserEventsTask, SignalAnalisysTask;
+
+void CommunicationTask_Callback(qEvent_t eventdata){
+    /*
+    TODO: Communication Task code
+    */
+}
+
+void HardwareCheckTask_Callback(qEvent_t eventdata){
+    /*
+    TODO: Hardware Check Task code
+    */
+}
+
+void CheckUserEventsTask_Callback(qEvent_t eventdata){
+    /*
+    TODO: Check User Events Task code
+    */
+}
+
+void SignalAnalisysTask_Callback(qEvent_t eventdata){
+    /*
+    TODO: Signal Analisys Task code
+    */
+}
+
+void IdleTask_Callback(qEvent_t eventdata){ //this task doesnt need an Identifier
+    /*
+    TODO: Communication Task code
+    */
+}
+
+```
+
+File: **main.c**
+
+```c
+#include "QuarkTS.h"
+#include "MyAppTasks.h"
+
+void interrupt OnTimerInterrupt(){
+    qISRHandler(); 
+}
+
+void main(void){
+    HardwareSetup();
+    Configure_Periodic_Timer_Interrupt_1ms();
+    qSetup(0.01, IdleTask_Callback, 10);
+    qCreateTask(HardwareCheckTask, HardwareCheckTask_Callback, 120, 0.25, PERIODIC, ENABLE, NULL);
+    qCreateTask(SignalAnalisysTask, SignalAnalisysTask_Callback, HIGH_Priority, 0.1, 200, ENABLE, NULL);
+    qCreateEventTask(CheckUserEventsTask, CheckUserEventsTask_Callback, MEDIUM_Priority, NULL); 
+    qCreateTask(CommunicationTask, CommunicationTask_Callback, HIGH_Priority, TIME_INMEDIATE, PERIODIC, ENABLE, NULL);
+    qSchedule();
+    for(;;){}
+}
+
+```
