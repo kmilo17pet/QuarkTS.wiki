@@ -45,4 +45,16 @@ void main(void){
 }
 ```
 
-*/
+#qCreateTask
+```c
+int qCreateTask(qTask_t Identifier, qTaskFcn_t Callback, qPriority_t pValue, qTime_t tValue, qIteration_t iValue, qState_t  InitValue, void* USERDATA)
+```
+Creates a task defined by **Identifier** that is scheduled to run every **tValue** seconds, **iValue** times, executing **Callback** method on every pass with **pValue** Priority.
+
+###Parameters:
+
+* Identifier - The task identifier.
+
+* Callback -  A pointer to a void callback method with a qEvent_t parameter as input argument.
+
+* pValue - Task priority Value. [0(min) - 255(max)]
