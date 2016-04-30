@@ -3,18 +3,46 @@
 void qSetup(qTime_t ISRTick, qTaskFcn_t IDLE_Callback, unsigned char QueueSize)
 ```
 
-Task Scheduler Setup. This should be the first call in the application main thread.
+Task Scheduler Setup. This function is required and must be called once in the application main thread befone any tasks creation.
 
 ###Parameters:
 
-*ISRTick - This parameter specifies the ISR background timer period in seconds(Floating-point format)
-*IDLE_Callback - Callback function to the **IdleTask**. If you want to disable the Idle Task functionality pass `**`NULL** as argument.
+* ISRTick - This parameter specifies the ISR background timer period in seconds(Floating-point format).
 
-   Returns:
+* IDLE_Callback - Callback function to the Idle Task. To disable the Idle Task functionality, pass NULL as argument.
 
-      The two integers multiplied together.
+* QueueSize- Size of the priority queue. This argument should be an integer number greater than zero
 
-   See Also:
+Usage Example:
+```c
+void main(void){
+     HardwareSetup();
+     qSetup( 0.01, idleTask_callback, 5);
+     /*
+    TODO: Create tasks 
+     */
+}
+```
 
-      <Divide>
+
+#qISRHandler
+```c
+void qISRHandler(void)
+```
+Feed the scheduler tick and triggers time-elapsed tasks. This function is required, and must be called once inside the dedicated timer interrupt service routine. 
+
+Usage Example:
+```c
+
+void interrupt Timer1ISR(void){ // hardware specific code
+    qISRHandler(); // feed the QuarkTS tick
+}
+
+void main(void){
+     /*
+    TODO: Setup hardware and Create tasks 
+     */
+}
+```
+
 */
