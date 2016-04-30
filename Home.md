@@ -119,14 +119,14 @@ File: **main.c**
 #include "QuarkTS.h"
 #include "MyAppTasks.h"
 
-void interrupt OnTimerInterrupt(){
-    qISRHandler(); 
+void interrupt OnTimerInterrupt(){ //hardware specific code
+    qISRHandler(); // 
 }
 
 void main(void){
-    HardwareSetup();
-    Configure_Periodic_Timer_Interrupt_1ms();
-    qSetup(0.01, IdleTask_Callback, 10);
+    HardwareSetup();  //hardware specific code
+    Configure_Periodic_Timer_Interrupt_1ms(); // hardware specific code
+    qSetup(0.01, IdleTask_Callback, 10); 
     qCreateTask(HardwareCheckTask, HardwareCheckTask_Callback, 120, 0.25, PERIODIC, ENABLE, NULL);
     qCreateTask(SignalAnalisysTask, SignalAnalisysTask_Callback, HIGH_Priority, 0.1, 200, ENABLE, NULL);
     qCreateEventTask(CheckUserEventsTask, CheckUserEventsTask_Callback, MEDIUM_Priority, NULL); 
