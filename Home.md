@@ -47,7 +47,12 @@ The QuarkTS FIFO priority queue, is somewhat similar to a queue, with an importa
 
 ![FIFO Priority Queue behaivor](https://sites.google.com/site/grupoicaro/quarkts_prioqueue.jpg?attredirects=0&d=1)
 
-The next image, shows a 4 task cooperative envio
+The following image, shows a cooperative environment of 5 tasks. Initially, the scheduler activates TASK-E, then, this task enqueues a string to TASK_A and TASK_E respectively.
+In the next scheduler cycle, the scheduler realizes that the  priority-queue is not empty, generating an activation over the task located at the begining of the queue. In this case, TASK-A will be lanched and its respective data("Hi") will be extracted from the queue.
+However, TASK-A also enqueues a string to TASK-C and TASK-D.
+As Mentioned Previously, this is a priority-queue, so the scheduler makes a new reordering. In this context, the next queue extraction will be for TASK-D, TASK-C, and TASK-B sequentially. 
+
+Any queue extraction, involves the asociated task activation and the extracted data will be passed  as argument to the callback function inside the qEvent_t structure.
 ![](https://sites.google.com/site/grupoicaro/output_9sLpSa.gif?attredirects=0&d=1)
 
 
