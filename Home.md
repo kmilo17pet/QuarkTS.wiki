@@ -47,10 +47,12 @@ The QuarkTS FIFO priority queue, is somewhat similar to a queue, with an importa
 
 ![FIFO Priority Queue behaivor](https://sites.google.com/site/grupoicaro/quarkts_prioqueue.jpg?attredirects=0&d=1)
 
+The next image, shows a 4 task cooperative envio
+![](https://sites.google.com/site/grupoicaro/output_9sLpSa.gif?attredirects=0&d=1)
+
+
 ### Simple asynchronous event
 ### Time elapsed event
-### Queue event
-![](https://sites.google.com/site/grupoicaro/output_9sLpSa.gif?attredirects=0&d=1)
 
 ## How to use the QuarkTS scheduler
 Unpack the source files (**QuarkTS.c**  & **QuarkTS.h**) and copy it into your project folder. Then include the header file and setup the instance of QuarkTS using the **qSetup** function inside the main thread,
