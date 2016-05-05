@@ -66,7 +66,7 @@ In a multitasking environment, when the level of interaction of the tasks is hig
 ![Figure 1 – QuarkTS Non-Preemptive Priority Scheduling Example with three (3) tasks attached]
 
 ##Scheduler Behavior
-(https://sites.google.com/site/grupoicaro/quarkts_behavior.jpg?attredirects=0&d=1)
+![Scheduler Behavior](https://sites.google.com/site/grupoicaro/quarkts_behavior.jpg?attredirects=0&d=1)
 
 ## Activation Events
 ### Dequeue asynchronous event
