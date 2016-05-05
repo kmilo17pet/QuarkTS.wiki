@@ -59,7 +59,7 @@ Execute the task-scheduler algorithm. It must be called once, after all tasks ar
 ```c
 int qCreateTask(qTask_t Identifier, qTaskFcn_t Callback, qPriority_t pValue, qTime_t tValue, qIteration_t iValue, qState_t  InitValue, void* USERDATA)
 ```
-Creates a task defined by **Identifier** that is scheduled to run every **tValue** seconds, **iValue** times, executing **Callback** method on every pass with **pValue** Priority.
+Creates a task defined by **Identifier**, that is scheduled to run every **tValue** seconds, **iValue** times and executing **Callback** method on every pass with **pValue** Priority.
 
 ###Parameters:
 
@@ -74,7 +74,7 @@ Creates a task defined by **Identifier** that is scheduled to run every **tValue
 * iValue - Number of task executions (Integer value).  For indefinite execution (iValue = *PERIODIC* or *INDEFINITE*). 
 Tasks do not remember the number of iteration set initially. After the iterations are done, internal iteration counter is 0. If you need to perform another set of iterations, you need to set the number of iterations again. 
 Note 1: Tasks which performed all their iterations put their own state to **DISABLED**.
-Note 2: Asynchronous events does NOT affects the task iteration counter.
+Note 2: Asynchronous triggers do not affect the iteration counter.
 
 * InitValue - Specifies the initial state of the task.
 
