@@ -65,8 +65,10 @@ In a multitasking environment, when the level of interaction of the tasks is hig
 ## Scheduler Behavior
 ![Figure 1 – QuarkTS Non-Preemptive Priority Scheduling Example with three (3) tasks attached](https://sites.google.com/site/grupoicaro/quarkts_behavior.jpg?attredirects=0&d=1)
 
-## Activation Events
-### Dequeue asynchronous event
+# Activation Events
+## Time elapsed
+## Asynchronous 
+### Dequeue (Queue extraction)
 QuarkTs provides an event based approach for cooperative multitasking using a FIFO priority queue.
 This kind of queue, is somewhat similar to a standard queue, with an important distinction: each task is added to the queue with the corresponding priority level, and will be later removed from the queue with the highest priority task first. That is, the tasks are (conceptually) stored in the queue in priority order instead of in insertion order.  If two tasks have the same priority, they are served in the FIFO form according to their order in the queue.
 
@@ -81,10 +83,6 @@ As mentioned previously, this is a priority-queue, so the scheduler makes a new 
 
 Any queue extraction, involves an activation to the asociated task and the extracted data will be passed as argument to the callback function inside the qEvent_t structure.
 ![](https://sites.google.com/site/grupoicaro/output_9sLpSa.gif?attredirects=0&d=1)
-
-
-### Simple asynchronous event
-### Time elapsed event
 
 ## How to use the QuarkTS scheduler
 Unpack the source files (**QuarkTS.c**  & **QuarkTS.h**) and copy it into your project folder. Then include the header file and setup the instance of QuarkTS using the **qSetup** function inside the main thread,
