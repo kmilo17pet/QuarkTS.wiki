@@ -61,6 +61,6 @@ Creates a task defined by **Identifier** that is scheduled to run every **tValue
 
 * tValue - Execution interval defined in seconds (floating-point format). For inmediate execution (tValue = TIME_INMEDIATE(0)).
 
-* iValue - Number of task executions (Integer value).  For indefinite execution (iValue = PERIODIC(-1)). 
+* iValue - Number of task executions (Integer value).  For indefinite execution (iValue = *PERIODIC(-1)* or =*INDEFINITE(-1)*). 
 Tasks do not remember the number of iteration set initially. After the iterations are done, internal iteration counter is 0. If you need to perform another set of iterations, you need to set the number of iterations again. 
-Note: Tasks which performed all their iterations put their own state to DISABLED.
+Note: Tasks which performed all their iterations put their own state to **DISABLED**.
