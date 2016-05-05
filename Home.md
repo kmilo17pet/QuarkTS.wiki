@@ -45,12 +45,14 @@ Note: All the QuarkTS tasks must ensure their completion to return the CPU contr
 ### Event information
 In a multitasking environment, when the level of interaction of the tasks is high, it is necessary to know the information of the event that triggered the task. Such information can be found at the qEvent structure.
 
+```c
    typedef struct{
         qTrigger_t Trigger;
         void *UserData;
         void *EventData;
         qBool_t FirstCall;
     }qEvent_t;
+```
 
 ## Scheduler Behavior
 ![Figure 1 – QuarkTS Non-Preemptive Priority Scheduling Example with three (3) tasks attached](https://sites.google.com/site/grupoicaro/quarkts_behavior.jpg?attredirects=0&d=1)
