@@ -106,3 +106,12 @@ void main(void){
 }
 ```
 #qCreateEventTask
+#qSendEvent
+#qQueueEvent
+#qSetIdleTask
+#qSetTime
+#qSetIterations
+#qSetPriority
+#qEnable
+#qDisable
+#qSetCallback
