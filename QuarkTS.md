@@ -1,5 +1,4 @@
-
-#QuarkTS (Wiki under construction!!)
+#(Wiki under construction!!)
 
 ###Contents:
 * [Asynchronous Scheduling](https://github.com/kmilo17pet/QuarkTS/wiki#asynchronous-scheduling)
