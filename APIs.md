@@ -59,8 +59,12 @@ Creates a task defined by **Identifier** that is scheduled to run every **tValue
 
 * pValue - Task priority Value. [0(min) - 255(max)]
 
-* tValue - Execution interval defined in seconds (floating-point format). For inmediate execution (tValue = TIME_INMEDIATE(0)).
+* tValue - Execution interval defined in seconds (floating-point format). For inmediate execution (tValue = *TIME_INMEDIATE*).
 
-* iValue - Number of task executions (Integer value).  For indefinite execution (iValue = *PERIODIC(-1)* or =*INDEFINITE(-1)*). 
+* iValue - Number of task executions (Integer value).  For indefinite execution (iValue = *PERIODIC* or *INDEFINITE*). 
 Tasks do not remember the number of iteration set initially. After the iterations are done, internal iteration counter is 0. If you need to perform another set of iterations, you need to set the number of iterations again. 
 Note: Tasks which performed all their iterations put their own state to **DISABLED**.
+
+* InitValue - Specifies the initial state of the task.
+
+* USERDATA - Represents the task arguments. All arguments must be passed by reference and cast to (void *). Only one argument is allowed, so, for multiple arguments, create a structure that contains all of the arguments and pass a pointer to that structure. 
