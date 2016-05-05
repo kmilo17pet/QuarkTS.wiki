@@ -57,7 +57,7 @@ Creates a task defined by **Identifier** that is scheduled to run every **tValue
 
 ###Parameters:
 
-* Identifier - The task identifier.
+* Identifier - The task node identifier.
 
 * Callback -  A pointer to a void callback method with a qEvent_t parameter as input argument.
 
