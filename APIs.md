@@ -111,6 +111,16 @@ int qCreateEventTask(qTask_t Identifier, qTaskFcn_t Callback, qPriority_t pValue
 ```
 Creates a task defined by **Identifier** that is scheduled with **pValue** Priority, executing **Callback** method on every pass. This API creates a task with DISABLED state by default , so this task will be oriented to be executed only, when asynchronous events occurs. However, this behavior can be changed in execution time using *qSetTime* or *qSetIterations*.
 
+###Parameters:
+
+* Identifier - The task node identifier.
+
+* Callback -  A pointer to a void callback method with a qEvent_t parameter as input argument.
+
+* pValue - Task priority Value. [0(min) - 255(max)]
+
+* USERDATA - Represents the task arguments. All arguments must be passed by reference and cast to (void *). Only one argument is allowed, so, for multiple arguments, create a structure that contains all of the arguments and pass a pointer to that structure. 
+
 #qSendEvent
 ```c
 void qSendEvent(qTask_t Identifier, void* eventdata)
