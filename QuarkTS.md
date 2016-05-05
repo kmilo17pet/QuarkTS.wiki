@@ -68,6 +68,10 @@ In a multitasking environment, when the level of interaction of the tasks is hig
 # Activation Events
 ## Time elapsed
 ## Asynchronous 
+Applications existing in heavy environments, like handling multiple peripherals and I/Os, must implement some event model. Events are characterized by changes in the environment at an undetermined time. In embedded systems, "interrupts" is the best method to catch this kind of events. However, sometimes the event-handling requires heavy processing that can overload ISR and consequently, the system reaches the hang. For this kind of applications, we can assign tasks to handle events that need high processing level, taking action from the interrupt-level to the base-level. 
+### Simple send
+
+
 ### Dequeue (Queue extraction)
 QuarkTs provides an event based approach for cooperative multitasking using a FIFO priority queue.
 This kind of queue, is somewhat similar to a standard queue, with an important distinction: each task is added to the queue with the corresponding priority level, and will be later removed from the queue with the highest priority task first. That is, the tasks are (conceptually) stored in the queue in priority order instead of in insertion order.  If two tasks have the same priority, they are served in the FIFO form according to their order in the queue.
