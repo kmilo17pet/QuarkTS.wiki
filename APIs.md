@@ -68,3 +68,27 @@ Note: Tasks which performed all their iterations put their own state to **DISABL
 * InitValue - Specifies the initial state of the task.
 
 * USERDATA - Represents the task arguments. All arguments must be passed by reference and cast to (void *). Only one argument is allowed, so, for multiple arguments, create a structure that contains all of the arguments and pass a pointer to that structure. 
+
+
+Usage Example:
+```c
+
+qTask_t MyTask1;
+
+void MyTask1_Callback(qEvent_t eventadata){
+     /*
+    TODO: Task code 
+     */
+}
+
+void main(void){
+     /*
+    TODO: Setup hardware 
+     */
+    qSetup( 0.005, NULL, 10); //set QuarkTS with a ISR tick of 5ms
+    qCreateTask(MyTask1, MyTask1_Callback, 120, 0.5, PERIODIC, ENABLE, "my task argument");
+     /*
+    TODO: create more task and start the scheduler 
+     */
+}
+```
