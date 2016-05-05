@@ -15,6 +15,10 @@ Task Scheduler Setup. This function is required and must be called once in the a
 
 Usage Example:
 ```c
+/*
+TODO: The required ISR Code  
+*/
+
 void main(void){
      HardwareSetup();
      qSetup( 0.01, idleTask_callback, 5);
@@ -81,6 +85,9 @@ void MyTask1_Callback(qEvent_t eventadata){
      */
 }
 
+/*
+TODO: The required ISR Code  
+*/
 void main(void){
      /*
     TODO: Setup hardware 
