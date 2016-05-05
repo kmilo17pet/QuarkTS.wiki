@@ -62,11 +62,9 @@ In a multitasking environment, when the level of interaction of the tasks is hig
 * **UserData**: Task arguments defined at the time of its creation.
 * **EventData**: Associated data of the event. Only available when the trigger is *byQueueExtraction* or *byAsyncEvent* . Otherwise, this field is NULL.  
 * **FirstCall** :This flag indicates that a task is running for the first time. This flag can be used for data initialization purposes. 
-## Scheduler Behavior
-![Figure 1 – QuarkTS Non-Preemptive Priority Scheduling Example with three (3) tasks attached]
 
-##Scheduler Behavior
-![Scheduler Behavior](https://sites.google.com/site/grupoicaro/quarkts_behavior.jpg?attredirects=0&d=1)
+## Scheduler Behavior
+![Figure 1 – QuarkTS Non-Preemptive Priority Scheduling Example with three (3) tasks attached](https://sites.google.com/site/grupoicaro/quarkts_behavior.jpg?attredirects=0&d=1)
 
 ## Activation Events
 ### Dequeue asynchronous event
