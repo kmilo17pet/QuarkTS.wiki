@@ -105,9 +105,18 @@ void main(void){
      */
 }
 ```
-#qCreateEventTask
+#qCreateEventTask  TASK, CALLBACK, PRIORITY, USERDATA)
+```c
+int qCreateTask(qTask_t Identifier, qTaskFcn_t Callback, qPriority_t pValue, void* USERDATA)
+```
 #qSendEvent
+```c
+void qSendEvent(qTask_t Identifier, void* eventdata)
+```
 #qQueueEvent
+```c
+int qQueueEvent(qTask_t Identifier, void* eventdata)
+```
 #qSetIdleTask
 #qSetTime
 #qSetIterations
