@@ -109,7 +109,7 @@ void main(void){
 ```c
 int qCreateEventTask(qTask_t Identifier, qTaskFcn_t Callback, qPriority_t pValue, void* USERDATA)
 ```
-Creates a task defined by **Identifier** that is scheduled with **pValue** Priority, executing **Callback** method on every pass. This API creates a task with DISABLED state by default , so this task will be oriented to be executed only, when asynchronous events occurs. However, this behavior can be changed in execution using *qSetTime* or *qSetIterations*.
+Creates a task defined by **Identifier** that is scheduled with **pValue** Priority, executing **Callback** method on every pass. This API creates a task with DISABLED state by default , so this task will be oriented to be executed only, when asynchronous events occurs. However, this behavior can be changed in execution time using *qSetTime* or *qSetIterations*.
 
 #qSendEvent
 ```c
