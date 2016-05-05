@@ -7,7 +7,7 @@
 * [Scheduler Behavior](https://github.com/kmilo17pet/QuarkTS/wiki#asynchronous-scheduling)
 
 ## What is QuarkTS? 
-Is a simple non-Preemtive Real-Time Scheduler for cooperative task applications. The scheduler algorithm is essentially a cyclic-executive loop that dispatches control of the CPU to tasks that have been scheduled for execution. In short, the Task Scheduler will either use a linked execution chain approach, and a queue to provide true FIFO priority-scheduling.
+Is a simple non-Preemtive Real-Time scheduler for cooperative task applications. The scheduler algorithm is essentially a cyclic-executive loop that dispatches control of the CPU to tasks that have been scheduled for execution. In short, the task scheduler will either use a linked execution chain approach, and a queue to provide true FIFO priority-scheduling.
 The most significant feature of the QuarkTS tasks is that they are NOT preemptable. Once a task starts its execution, it 'owns' the CPU in Base Level (non-Interrupt) until it returns. In other words, except when the CPU is servicing an interrupt in interrupt-level, the CPU will be executing the task until returns, then, the control back to the task-scheduler. This has, however, significant benefits: you don't need to worry about concurrency inside the callback method, since only one callback method runs at a time, and could not be interrupted. All resources are yours for that period of time, no one can switch the value of variables (except interrupt functions of course...). It is a stable and predictable environment, and it helps a lot with writing stable code.
 
 ## Monotonic Real-Time Clock
