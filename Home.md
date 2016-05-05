@@ -38,7 +38,7 @@ void UserTask_Callback(qEvent_t eventdata){
     */
 }
 ```
-The task callback is defined as a function that returns void and takes a **qEvent_t** data structure as its only parameter (The input argument can be used get event information).
+The task callback is defined as a function that returns void and takes a **qEvent_t** data structure as its only parameter (This input argumentm can be used get event information).
 
 Note: All the QuarkTS tasks must ensure their completion to return the CPU control back to the scheduler, otherwise, the scheduler will hold the execution-state for that task, preventing the activation of other scheduled tasks.
 
