@@ -105,10 +105,12 @@ void main(void){
      */
 }
 ```
-#qCreateEventTask  TASK, CALLBACK, PRIORITY, USERDATA)
+#qCreateEventTask
 ```c
-int qCreateTask(qTask_t Identifier, qTaskFcn_t Callback, qPriority_t pValue, void* USERDATA)
+int qCreateEventTask(qTask_t Identifier, qTaskFcn_t Callback, qPriority_t pValue, void* USERDATA)
 ```
+Creates a task defined by **Identifier** that is scheduled with **pValue** Priority executing **Callback** method on every pass with **pValue** Priority. By default, this API creates task for o
+
 #qSendEvent
 ```c
 void qSendEvent(qTask_t Identifier, void* eventdata)
