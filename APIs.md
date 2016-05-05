@@ -49,6 +49,12 @@ void main(void){
 }
 ```
 
+#qSchedule
+```c
+void qSchedule(void)
+```
+Execute the task-scheduler algorithm. It must be called once, after all tasks are created.
+
 #qCreateTask
 ```c
 int qCreateTask(qTask_t Identifier, qTaskFcn_t Callback, qPriority_t pValue, qTime_t tValue, qIteration_t iValue, qState_t  InitValue, void* USERDATA)
@@ -99,3 +105,4 @@ void main(void){
      */
 }
 ```
+#qCreateEventTask
