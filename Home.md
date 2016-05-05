@@ -59,8 +59,8 @@ In a multitasking environment, when the level of interaction of the tasks is hig
    2. *byPriority*: When the execution chain does, according to the priority value
    3. *byQueueExtraction*: When the scheduler performs extraction of task-associated data at the beginning of the priority-queue.
    4. *byAsyncEvent*: When the execution chain does, according to a requirement of asynchronous event prompted by *qSendEvent*
-* **UserData**: 
-* **EventData**:
+* **UserData**: Task arguments defined at the time of its creation.
+* **EventData**: Associated data of the event. Only available when the trigger is *byQueueExtraction* or *byAsyncEvent* . Otherwise, this field is NULL.  
 * **FirstCall** :This flag indicates that a task is running for the first time. This flag can be used for data initialization purposes. 
 ## Scheduler Behavior
 ![Figure 1 – QuarkTS Non-Preemptive Priority Scheduling Example with three (3) tasks attached](https://sites.google.com/site/grupoicaro/quarkts_behavior.jpg?attredirects=0&d=1)
