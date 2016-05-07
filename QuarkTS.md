@@ -13,7 +13,7 @@ The most significant feature of the QuarkTS tasks is that they are NOT preemptab
 
 ## Monotonic Real-Time Clock
 QuarkTS uses a Time-Triggered Co-operative (TTC) approach (also called [TTA](https://en.wikipedia.org/wiki/Time-triggered_architecture)), in which the tasks are triggered by comparing the corresponding task-time, with a monotonic real-time clock. To meet the real-time requirements, the clock must be fed with a constant tick generated with a periodic background timer. 
-Following the previous specification, is required to configure a hardware timer, such that it generates an interrupt at the desired frequency (at least *F ≥ 20Hz*).  After the Interrupt Service Routine (ISR) has been implemented using the platform dependent code, the **qISRHandler** API must be called inside.
+Following the previous specification, is required to configure a hardware timer, such that it generates an interrupt at the desired frequency (at least *F ≥ 20Hz*).  After the Interrupt Service Routine (ISR) has been implemented using the platform dependent code, the [qISRHandler](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qisrhandler) API must be called inside.
 It is recommended that the reserved ISR should only by used QuarkTS. Additional code instructions, can significantly increase latency in timed tasks. 
 
 ## Tasks
