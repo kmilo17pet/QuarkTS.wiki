@@ -93,7 +93,7 @@ Any queue extraction, involves an activation to the asociated task and the extra
 ![](https://sites.google.com/site/grupoicaro/output_9sLpSa.gif?attredirects=0&d=1)
 
 ## How to use the QuarkTS scheduler
-Unpack the source files (**QuarkTS.c**  & **QuarkTS.h**) and copy it into your project folder. Then include the header file and setup the instance of QuarkTS using the [qSetup](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qsetup) function inside the main thread,
+Unpack the source files ([QuarkTS.c](https://github.com/kmilo17pet/QuarkTS/blob/master/QuarkTS.c)  & [QuarkTS.h](https://github.com/kmilo17pet/QuarkTS/blob/master/QuarkTS.h)) and copy it into your project folder. Then include the header file and setup the instance of QuarkTS using the [qSetup](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qsetup) function inside the main thread,
 by adding the following code at the top of your main source file:
 
 Note: the fuction  [qSetup](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qsetup)  must be called before any interaction with the scheduler.
