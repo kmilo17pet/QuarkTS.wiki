@@ -2,8 +2,8 @@
 
 ###Contents:
 * [Asynchronous Scheduling](https://github.com/kmilo17pet/QuarkTS/wiki#asynchronous-scheduling)
-* [Monotonic Real-Time Clock](https://github.com/kmilo17pet/QuarkTS/wiki#asynchronous-scheduling)
-* [Tasks](https://github.com/kmilo17pet/QuarkTS/wiki#asynchronous-scheduling)
+* [Monotonic Real-Time Clock](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#monotonic-real-time-clock)
+* [Tasks](https://github.com/kmilo17pet/QuarkTS/wiki#taks)
 * [Scheduler Behavior](https://github.com/kmilo17pet/QuarkTS/wiki#asynchronous-scheduling)
 
 ## What is QuarkTS? 
