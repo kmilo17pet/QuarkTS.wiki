@@ -3,8 +3,8 @@
 ###Contents:
 * [What is QuarkTS?](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#what-is-quarkts)
     * [Monotonic Real-Time Clock](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#timing-approach)
+    * [Scheduler Behavior](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#scheduler-behavior)
 * [Tasks](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#tasks)
-* [Scheduler Behavior](https://github.com/kmilo17pet/QuarkTS/wiki#asynchronous-scheduling)
     * [Event Data](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#event-data)
 * [Activation Events](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#activation-events)
     * [Time Elapse](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#time-elapsed)
