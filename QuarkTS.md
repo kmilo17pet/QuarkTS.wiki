@@ -12,7 +12,7 @@
         * [Simple send](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#simple-send)
         * [Dequeue (Queue extraction)](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#dequeue-queue-extraction)
 *[How to use?](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#how-to-use-the-quarkts-scheduler)
-    * [Programming style](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#programing-with-quarksts-example)
+    * [Programming style example](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#programing-with-quarksts-example)
 
 
 ## What is QuarkTS? 
