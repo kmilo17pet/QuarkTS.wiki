@@ -83,6 +83,13 @@ Every field of the structure are described as follows
 Running tasks at pre-determined rates is desirable in many situations, for example, sensor sampling, a digital filter, a control loop application or an automated sequential scheme.  With QuarkTS, you can schedule tasks at any interval your design demands. When the time interval of a task has elapsed, the scheduler triggers an event that generates its execution (*byTimeElapsed*).
 ![Single timed task](https://sites.google.com/site/grupoicaro/timed_task.png?attredirects=0&d=1)
 
+```c
+    // ...
+    qCreateTask(ExampleTask, ExampleTask_Callback, MEDIUM_Priority, 2.0, 4, ENABLE, NULL);
+    // ...
+```
+![Timed task example](https://sites.google.com/site/grupoicaro/timed_task_example_3PZ22Z.gif?attredirects=0&d=1)
+
 ## Asynchronous 
 Applications existing in heavy environments, like handling multiple peripherals and I/Os, must implement some event model. Events are characterized by changes in the environment at an undetermined time. In embedded systems, "interrupts" is the best method to catch this kind of events. However, sometimes the event-handling requires heavy processing that can overload the ISR and consequently, the system reaches the hang. For this kind of applications, we can assign tasks to handle events that need high processing, taking the notification from the interrupt-level and making the actions in the base-level. 
 
