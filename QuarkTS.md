@@ -67,6 +67,8 @@ In a multitasking environment, when the level of interaction of the tasks is hig
         qBool_t FirstCall;
     }qEvent_t;
 ```
+
+Every field of the structure are described as follows
 * **Trigger**: This flag indicates the event source that triggers the task execution. This flag can only have  4 possible values:
    1. *byTimeElapsed* : When the time specified for the task elapsed.
    2. *byPriority*: When the execution chain does, according to the priority value
