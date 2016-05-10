@@ -7,6 +7,13 @@
 * [Scheduler Behavior](https://github.com/kmilo17pet/QuarkTS/wiki#asynchronous-scheduling)
     * [Event Data](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#event-data)
 * [Activation Events](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#activation-events)
+    * [Time Elapse](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#time-elapsed)
+    * [Asynchronous](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#asynchronous)
+        * [Simple send](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#simple-send)
+        * [Dequeue (Queue extraction)](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#dequeue-queue-extraction)
+*[How to use?](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#how-to-use-the-quarkts-scheduler)
+    * [Programming style](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#programing-with-quarksts-example)
+
 
 ## What is QuarkTS? 
 Is a simple [non-Preemtive](https://en.wikipedia.org/wiki/Cooperative_multitasking) Real-Time scheduler for cooperative task applications. The scheduler algorithm is essentially a cyclic-executive loop that dispatches control of the CPU to tasks that have been scheduled for execution. In short, the task scheduler will either use a linked execution chain approach, and a queue to provide true FIFO priority-scheduling.
