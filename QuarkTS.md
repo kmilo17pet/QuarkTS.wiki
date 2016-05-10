@@ -25,6 +25,10 @@ QuarkTS uses a Time-Triggered Co-operative (TTC) approach (also called [TTA](htt
 Following the previous specification, is required to configure a hardware timer, such that it generates an interrupt at the desired frequency (at least *F ≥ 20Hz*).  After the Interrupt Service Routine (ISR) has been implemented using the platform dependent code, the [qISRHandler](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qisrhandler) API must be called inside.
 It is recommended that the reserved ISR should only by used QuarkTS. Additional code instructions, can significantly increase latency in timed tasks. 
 
+### Scheduler Behavior
+![Figure 1 – QuarkTS Non-Preemptive Priority Scheduling Example with three (3) tasks attached](https://sites.google.com/site/grupoicaro/quarkts_behavior.jpg?attredirects=0&d=1)
+
+
 ## Tasks
 A task in QuakTS, is a node concept that links together:
 * Program code performing specific task activities (callback function)
@@ -71,9 +75,6 @@ In a multitasking environment, when the level of interaction of the tasks is hig
 * **UserData**: Task arguments defined at the time of its creation.
 * **EventData**: Associated data of the event. Only available when the trigger is *byQueueExtraction* or *byAsyncEvent* . Otherwise, this field is NULL.  
 * **FirstCall** :This flag indicates that a task is running for the first time. This flag can be used for data initialization purposes. 
-
-## Scheduler Behavior
-![Figure 1 – QuarkTS Non-Preemptive Priority Scheduling Example with three (3) tasks attached](https://sites.google.com/site/grupoicaro/quarkts_behavior.jpg?attredirects=0&d=1)
 
 # Activation Events
 ## Time elapsed
