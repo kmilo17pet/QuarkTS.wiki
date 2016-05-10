@@ -80,7 +80,7 @@ Every field of the structure are described as follows
 
 # Activation Events
 ## Time elapsed
-Running tasks at pre-determined rates is desirable in many situations, for example, sensor sampling, a digital filter, a control loop application or an automated sequential scheme.  With QuarkTS, you can schedule tasks at any interval your design demands. When the time interval of a task has elapsed, the scheduler triggers an event that generates its execution. If the iteration counter
+Running tasks at pre-determined rates is desirable in many situations, for example, sensor sampling, a digital filter, a control loop application or an automated sequential scheme.  With QuarkTS, you can schedule tasks at any interval your design demands. When the time interval of a task has elapsed, the scheduler triggers an event that generates its execution (*byTimeElapsed*).
 ![Single timed task](https://sites.google.com/site/grupoicaro/timed_task.png?attredirects=0&d=1)
 
 ## Asynchronous 
