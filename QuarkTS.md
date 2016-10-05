@@ -1,4 +1,4 @@
-#(Wiki under construction!!)
+#(A Non-Preemptive Task Scheduler for low-range MCUs)
 
 ###Contents:
 * [What is QuarkTS?](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#what-is-quarkts)
