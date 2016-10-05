@@ -126,6 +126,20 @@ Any queue extraction, involves an activation to the asociated task and the extra
 Unpack the source files ([QuarkTS.c](https://github.com/kmilo17pet/QuarkTS/blob/master/QuarkTS.c)  & [QuarkTS.h](https://github.com/kmilo17pet/QuarkTS/blob/master/QuarkTS.h)) and copy it into your project folder. Then include the header file and setup the instance of QuarkTS using the [qSetup](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qsetup) function inside the main thread,
 by adding the following code at the top of your main source file:
 
+File: **main.c**
+
+```c
+#include "QuarkTS.h"
+
+#define TIMER_TICK   0.001   /* 1ms */ 
+void main(void){
+    HardwareSetup();  //hardware specific code
+    Configure_Periodic_Timer_Interrupt_1ms(); // hardware specific code
+    qSetup(TIMER_TICK, IdleTask_Callback, 10); 
+}
+
+```
+
 Note: the fuction  [qSetup](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qsetup)  must be called before any interaction with the scheduler.
 
 Now you can add a task by simply call the function [qCreateTask](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qcreatetask)
@@ -197,7 +211,7 @@ void interrupt OnTimerInterrupt(){ //hardware specific code
 
 void main(void){
     HardwareSetup();  //hardware specific code
-    Configure_Periodic_Timer_Interrupt_1ms(); // hardware specific code
+    Configure_Periodic_Timer_Interrupt_10ms(); // hardware specific code
     qSetup(0.01, IdleTask_Callback, 10); 
     qCreateTask(HardwareCheckTask, HardwareCheckTask_Callback, 120, 0.25, PERIODIC, ENABLE, NULL);
     qCreateTask(SignalAnalisysTask, SignalAnalisysTask_Callback, HIGH_Priority, 0.1, 200, ENABLE, NULL);
