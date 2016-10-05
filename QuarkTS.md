@@ -3,7 +3,6 @@
 ###Contents:
 * [What is QuarkTS?](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#what-is-quarkts)
     * [Timing Approach](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#timing-approach)
-    * [Scheduler Behavior](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#scheduler-behavior)
 * [Tasks](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#tasks)
     * [Event Data](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#event-data)
 * [Activation Events](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#activation-events)
