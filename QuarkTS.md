@@ -82,13 +82,14 @@ control loops, action planning and system monitoring.  With QuarkTS, you can sch
 * If a task has a finite number iterations, the scheduler will disable the task when the  number of iterations 
 reaches the programed value.
 * Tasks always have an inherent time-lag that can be noticed even more,  when the programmed time-interval is too low. In a real-time context, it is important to reduce this time-lag or jitter, to an acceptable level for the application. QuarkTS can generally meet a time deadline, so it can be considered a soft real-time scheduler, however  it cannot meet a deadline deterministically like a hard real-time OS.
+![Single timed task](https://sites.google.com/site/grupoicaro/timed_task.png?attredirects=0&d=1)
 * The most significant delay times are produced inside the task-callback. Use short efficient callback methods written for cooperative multitasking.
 * If two tasks have the same time-interval, the scheduler executes the task with the highest priority value (see Figure 1).
 
 ![Figure 1 – QuarkTS Non-Preemptive Priority Scheduling Example with three (3) tasks attached](https://sites.google.com/site/grupoicaro/quarkts_behavior.jpg?attredirects=0&d=1)
 Figure 1 – QuarkTS Non-Preemptive Priority Scheduling Example with three (3) tasks attached
 
-![Single timed task](https://sites.google.com/site/grupoicaro/timed_task.png?attredirects=0&d=1)
+
 
 
 The following example, illustrates the lifetime of a task scheduled to run 4 iterations, every 2 seconds.
