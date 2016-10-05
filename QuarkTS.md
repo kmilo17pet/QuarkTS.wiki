@@ -130,12 +130,15 @@ File: **main.c**
 
 ```c
 #include "QuarkTS.h"
-
 #define TIMER_TICK   0.001   /* 1ms */ 
+
 void main(void){
     HardwareSetup();  //hardware specific code
     Configure_Periodic_Timer_Interrupt_1ms(); // hardware specific code
     qSetup(TIMER_TICK, IdleTask_Callback, 10); 
+    /*
+    TODO: add Tasks and start the scheduler
+    */
 }
 
 ```
