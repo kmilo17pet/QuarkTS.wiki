@@ -25,10 +25,6 @@ QuarkTS uses a Time-Triggered Co-operative (TTC) approach (also called [TTA](htt
 Following the previous specification, is required to configure a hardware timer, such that it generates an interrupt at the desired frequency (at least *F ≥ 20Hz*).  After the Interrupt Service Routine (ISR) has been implemented using the platform dependent code, the [qISRHandler](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qisrhandler) API must be called inside.
 It is recommended that the reserved ISR should only by used QuarkTS. Additional code instructions, can significantly increase latency in timed tasks. 
 
-### Scheduler Behavior
-![Figure 1 – QuarkTS Non-Preemptive Priority Scheduling Example with three (3) tasks attached](https://sites.google.com/site/grupoicaro/quarkts_behavior.jpg?attredirects=0&d=1)
-
-
 # Tasks
 A task in QuakTS, is a node concept that links together:
 * Program code performing specific task activities (callback function)
@@ -88,6 +84,9 @@ reaches the programed value.
 * Tasks always have an inherent time-lag that can be noticed even more,  when the programmed time-interval is too low. In a real-time context, it is important to reduce this time-lag or jitter, to an acceptable level for the application. QuarkTS can generally meet a time deadline, so it can be considered a soft real-time scheduler, however  it cannot meet a deadline deterministically like a hard real-time OS.
 * The most significant delay times are produced inside the task-callback. Use short efficient callback methods written for cooperative multitasking.
 * If two tasks have the same time-interval, the scheduler executes the task with the highest priority value.
+
+### Scheduler Behavior
+![Figure 1 – QuarkTS Non-Preemptive Priority Scheduling Example with three (3) tasks attached](https://sites.google.com/site/grupoicaro/quarkts_behavior.jpg?attredirects=0&d=1)
 
 ![Single timed task](https://sites.google.com/site/grupoicaro/timed_task.png?attredirects=0&d=1)
 
