@@ -107,7 +107,7 @@ Applications existing in heavy environments, like handling multiple peripherals 
 
 ### Simple send
 This event can be triggered calling the [qSendEvent](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qsendevent).
-This method marks the task as ready for execution, therefore, the planner launche the task immediately according to the execution chain.
+This method marks the task as ready for execution, therefore, the planner launch the task immediately according to the execution chain.
 
 ### Dequeue (Queue extraction)
 QuarkTs provides an event based approach for cooperative multitasking using a FIFO priority queue.
