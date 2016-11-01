@@ -126,6 +126,14 @@ Creates a task defined by **Identifier** that is scheduled with **pValue** Prior
 ```c
 void qSendEvent(qTask_t Identifier, void* eventdata)
 ```
+Asyncronous simple send event.
+
+###Parameters:
+
+* Identifier - The task node identifier.
+
+* USERDATA - Specific event data.
+
 #qQueueEvent
 ```c
 int qQueueEvent(qTask_t Identifier, void* eventdata)
