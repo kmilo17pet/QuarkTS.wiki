@@ -126,7 +126,7 @@ Creates a task defined by **Identifier** that is scheduled with **pValue** Prior
 ```c
 void qSendEvent(qTask_t Identifier, void* eventdata)
 ```
-Sends a simple asyncrohous event. This method marks the task as ready for execution, therefore, the planner will launch the task immediately according to the execution chain (even if task is disabled) and setting the Trigger flag  to "byAsyncEvent". Specific user-data can be passed through, and will be available inside the EventData field, only with corresponding lauch. 
+Sends a simple asyncrohous event. This method marks the task as ready for execution, therefore, the planner will launch the task immediately according to the execution chain (even if task is disabled) and setting the Trigger flag  to "byAsyncEvent". Specific user-data can be passed through, and will be available inside the [EventData field](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#event-data), only in corresponding lauch. 
 
 ###Parameters:
 
