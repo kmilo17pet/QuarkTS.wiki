@@ -132,7 +132,7 @@ Sends a simple asyncrohous event. This method marks the task as ready for execut
 
 * Identifier - The task node identifier.
 
-* USERDATA - Specific event user-data.
+* eventdata - Specific event user-data.
 
 #qQueueEvent
 ```c
