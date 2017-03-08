@@ -234,3 +234,8 @@ void main(void){
 The state machine is one of the fundamental programming design patterns. Designers use this aproach frequently for solving complex engineering problems.
 State machines break down the design into a series of finite steps called "states". Each state performs some narrowly defined actions. Events, on the other hand, are the
 stimuli wich cause the state to move, or produce a transition between states.
+
+QuarkTS provides a simple API to create a FSM.  
+Consider this example with just a single periodic task
+
+If you have a multiple task environment, you can perform multiple FSM
