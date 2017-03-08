@@ -12,7 +12,7 @@
         * [Dequeue (Queue extraction)](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#dequeue-queue-extraction)
 * [How to use?](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#how-to-use)
     * [Programming style example](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#programing-with-quarksts-example)
-    * [State Machines support](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#programing-with-quarksts-example)
+    * [State Machines support](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#state-machines-support)
 
 
 ## What is QuarkTS? 
