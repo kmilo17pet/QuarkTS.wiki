@@ -229,3 +229,5 @@ void main(void){
 }
 
 ```
+
+### State Machines support
