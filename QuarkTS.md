@@ -134,6 +134,7 @@ File: **main.c**
 
 ```c
 #include "QuarkTS.h"
+#include "QuarkSM.h"
 #define TIMER_TICK   0.001   /* 1ms */ 
 
 void main(void){
@@ -158,6 +159,7 @@ File: **MyAppTasks.h**
 
 ```c
 #include "QuarkTS.h"
+#include "QuarkSM.h"
 
 extern qTask_t CommunicationTask, HardwareCheckTask, CheckUserEventsTask, SignalAnalisysTask;
 
@@ -210,6 +212,7 @@ File: **main.c**
 
 ```c
 #include "QuarkTS.h"
+#include "QuarkSM.h"
 #include "MyAppTasks.h"
 
 void interrupt OnTimerInterrupt(){ //hardware specific code
