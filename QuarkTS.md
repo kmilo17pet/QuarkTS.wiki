@@ -232,5 +232,5 @@ void main(void){
 
 ### Finite State Machines (FSM) support
 The state machine is one of the fundamental programming design patterns. Designers use this aproach frequently for solving complex engineering problems.
-State machines break down the design into a series of steps called "states". Each state performs some narrowly defined actions. Events, on the other hand, are the
+State machines break down the design into a series of finite steps called "states". Each state performs some narrowly defined actions. Events, on the other hand, are the
 stimuli wich cause the state to move, or produce a transition between states.
