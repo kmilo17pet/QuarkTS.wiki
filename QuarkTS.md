@@ -234,7 +234,7 @@ void main(void){
 ```
 
 ### Finite State Machines (FSM) support
-The state machine is one of the fundamental programming design patterns. Designers use this aproach frequently for solving complex engineering problems.
+The state machine is one of the fundamental programming patterns. Designers use this aproach frequently for solving complex engineering problems.
 State machines break down the design into a series of finite steps called "states". Each state performs some narrowly defined actions. Events, on the other hand, are the
 stimuli wich cause the state to move, or produce a transition between states.
 
@@ -250,4 +250,7 @@ void FSM_example_Task(qEvent_t Data){
     qStateMachine_Run(mySequence);
 }
 ```
+
+States must be defined as functions taking a pointer to the FSM, and returning the fininsh status of the state.
+
 If you have a multiple task environment, you can perform multiple FSM
