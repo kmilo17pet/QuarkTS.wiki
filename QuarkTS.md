@@ -253,6 +253,7 @@ void FSM_example_Task(qEvent_t Data){
 
 States must be defined as functions taking a pointer to the FSM, and returning the fininsh status of the state.
 
+```c
 qSM_Status_t A_State(qSM_t* Machine){
     if(Machine->PreviousState == NULL){
         puts("Running by first time.");
@@ -281,5 +282,6 @@ qSM_Status_t C_State(qSM_t* Machine){
     }
     return qSM_EXIT_SUCCESS;
 }
+```
 
 If you have a multiple task environment, you can perform multiple FSM
