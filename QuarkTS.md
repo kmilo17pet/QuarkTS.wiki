@@ -239,7 +239,7 @@ State machines break down the design into a series of finite steps called "state
 stimuli wich cause the state to move, or produce a transition between states.
 
 QuarkTS provides a simple API to create a FSM.  
-Consider this example with, where "FSM_example_Task" is just a periodic task running at 100mS handling "mySequence" state machine. Here, the FSM is created and initialized in the first iteration of the task, before runing the FSM.
+Consider this example where "FSM_example_Task" is just a periodic task running at 100mS handling "mySequence" state machine. Here, the FSM is created and initialized in the first iteration of the task, before runing the FSM.
 
 ```c
 void FSM_example_Task(qEvent_t Data){
