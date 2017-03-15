@@ -245,12 +245,41 @@ Consider this example where "FSM_example_Task" is just a periodic task running a
 void FSM_example_Task(qEvent_t Data){
     static qSM_t mySequence;
     if(Data.FirstCall){
-        qStateMachine_Init(mySequence, mySequence_FirstState, mySequence_OK, mySequence_Error, NULL);
+        qStateMachine_Init(mySequence, A_State, mySequence_OK, mySequence_Error, NULL);
     }
     qStateMachine_Run(mySequence);
 }
 ```
 
 States must be defined as functions taking a pointer to the FSM, and returning the fininsh status of the state.
+
+qSM_Status_t A_State(qSM_t* Machine){
+    if(Machine->PreviousState == NULL){
+        puts("Running by first time.");
+    }
+    if(Machine->PreviousState == tercero){
+        puts("Sequence started again.");
+    }
+    puts("1");
+    Machine->NextState = B_State;
+    return qSM_EXIT_SUCCESS;
+}
+
+qSM_Status_t B_State(qSM_t* Machine){
+    puts("2");
+    Machine->NextState = C_State;
+    return qSM_EXIT_SUCCESS;
+}
+
+qSM_Status_t C_State(qSM_t* Machine){
+    static int count = 0;
+    puts("3");
+    Machine->NextState = A_State;
+    if(++count>=3){
+        x = 0;
+        return qSM_EXIT_FAILURE;
+    }
+    return qSM_EXIT_SUCCESS;
+}
 
 If you have a multiple task environment, you can perform multiple FSM
