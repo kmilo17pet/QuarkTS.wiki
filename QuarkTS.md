@@ -1,6 +1,6 @@
 #A Non-Preemptive Task Scheduler for low-range MCUs
 
-###Contents:
+### Contents:
 * [What is QuarkTS?](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#what-is-quarkts)
     * [Timing Approach](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#timing-approach)
 * [Tasks](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#tasks)
