@@ -129,7 +129,7 @@ Creates a task defined by **Identifier** that is scheduled with **pValue** Prior
 ```c
 void qSendEvent(qTask_t Identifier, void* eventdata)
 ```
-Sends a simple asyncrohous event. This method marks the task as ready for execution, therefore, the planner will launch the task immediately according to the execution chain (even if task is disabled) and setting the Trigger flag  to "byAsyncEvent". Specific user-data can be passed through, and will be available inside the [EventData field](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#event-data), only in corresponding lauch. 
+Sends a simple asyncrohous event. This method marks the task as ready for execution, therefore, the planner will launch the task immediately according to the execution chain (even if task is disabled) and setting the Trigger flag  to "byAsyncEvent". Specific user-data can be passed through, and will be available inside the [EventData field](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#event-data), only in corresponding launch. 
 
 ### Parameters:
 
@@ -141,6 +141,18 @@ Sends a simple asyncrohous event. This method marks the task as ready for execut
 ```c
 int qQueueEvent(qTask_t Identifier, void* eventdata)
 ```
+Insert an asyncrohous event in the FIFO priority queue. The task will be ready for execution according to the queue extraction (determined by priority), even if task is disabled and setting the Trigger flag  to "byQueueExtraction". Specific user-data can be passed through, and will be available inside the [EventData field](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#event-data), only in corresponding launch. 
+
+### Parameters:
+
+* **Identifier** - The task node identifier.
+
+* **eventdata** - Specific event user-data.
+
+### Return value:
+
+
+
 # qSetIdleTask
 ```c
 int qSetIdleTask(qTask_t Identifier, qTaskFcn_t IDLE_Callback)
