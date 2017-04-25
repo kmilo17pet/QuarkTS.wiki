@@ -189,7 +189,33 @@ Set/Change the task priority value
 * **Value** - Priority Value. [0(min) - 255(max)]
 
 
+
 # qSetCallback
+```c
+int qSetCallback(qTask_t Identifier, qTaskFcn_t Callback)
+```
+Set/Change the task priority value
+
+### Parameters:
+
+* **Identifier** - The task node identifier.
+
+* **Callback** - A pointer to a void callback method with a qEvent_t parameter as input argument.
 
 # qEnable
+```c
+int qEnable(qTask_t Identifier)
+```
+
+### Parameters:
+
+* **Identifier** - The task node identifier.
+
 # qDisable
+```c
+
+### Parameters:
+
+* **Identifier** - The task node identifier.
+int qDisable(qTask_t Identifier)
+```
