@@ -164,16 +164,30 @@ Set/Change the Task execution interval
 * **Value** - Execution interval defined in seconds (floating-point format). For inmediate execution (tValue = *TIME_INMEDIATE*).
 
 # qSetIterations
-Set/Change the task
+```c
+int qSetIterations(qTask_t Identifier, qIteration_t Value)
+```
+Set/Change the number of task iterations
 
 ### Parameters:
 
 * **Identifier** - The task node identifier.
 
-* **iValue** - Number of task executions (Integer value).  For indefinite execution (iValue = *PERIODIC* or *INDEFINITE*). 
+* **Value** - Number of task executions (Integer value).  For indefinite execution (iValue = *PERIODIC* or *INDEFINITE*). 
 Tasks do not remember the number of iteration set initially. After the iterations are done, internal iteration counter is 0. If you need to perform another set of iterations, you need to set the number of iterations again.
 
 # qSetPriority
+```c
+int qSetPriority(qTask_t Identifier, qPriority_t Value)
+```
+Set/Change the task priority value
+
+### Parameters:
+
+* **Identifier** - The task node identifier.
+
+* **Value** - Priority Value. [0(min) - 255(max)]
+
 
 # qSetCallback
 
