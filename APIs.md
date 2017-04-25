@@ -8,11 +8,11 @@ Task Scheduler Setup. This function is required and must be called once in the a
 
 ### Parameters:
 
-* ISRTick - This parameter specifies the ISR background timer period in seconds(Floating-point format).
+* **ISRTick** - This parameter specifies the ISR background timer period in seconds(Floating-point format).
 
-* IDLE_Callback - Callback function to the Idle Task. To disable the Idle Task functionality, pass NULL as argument.
+* **IDLE_Callback** - Callback function to the Idle Task. To disable the Idle Task functionality, pass NULL as argument.
 
-* QueueSize- Size of the priority queue. This argument should be an integer number greater than zero
+* **QueueSize**- Size of the priority queue. This argument should be an integer number greater than zero
 
 Usage Example:
 ```c
