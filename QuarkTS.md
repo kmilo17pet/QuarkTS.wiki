@@ -290,3 +290,17 @@ Coroutines are generalizations of the normal "subroutines". The main difference 
 - You need only surround the coroutine body  'qCoroutineBegin' and 'qCoroutineBegin', and then you can do 'qCoroutineYield' within the function and on the next call control will resume just after the 'qCoroutineYield' statement. - The stack of a co-routine is not maintained when a co-routine yields. This means variables allocated on the stack will  loose their values. To overcome this, a variable that must maintain its value across a blocking call must be declared as static.
 - Another consequence of sharing a stack is that calls to API functions that could cause the co-routine to block can only be made from the co-routine function itself - not from within a function called by the co-routine.
 - Never put 'qCoroutineYield' within an explicit 'switch'.
+
+```c
+
+void CoroutineTask_Callback(qEvent_t eventdata){
+    qCoroutineBegin{                  
+        /*
+        TODO: Coroutine code
+        */
+    }qCoroutineEnd;
+}
+
+
+```
+
