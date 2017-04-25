@@ -64,24 +64,24 @@ Creates a task defined by **Identifier**, that is scheduled to run every **tValu
 
 ### Parameters:
 
-* Identifier - The task node identifier.
+* **Identifier** - The task node identifier.
 
-* Callback -  A pointer to a void callback method with a qEvent_t parameter as input argument.
+* **Callback** -  A pointer to a void callback method with a qEvent_t parameter as input argument.
 
-* pValue - Task priority Value. [0(min) - 255(max)]
+* **pValue** - Task priority Value. [0(min) - 255(max)]
 
-* tValue - Execution interval defined in seconds (floating-point format). For inmediate execution (tValue = *TIME_INMEDIATE*).
+* **tValue** - Execution interval defined in seconds (floating-point format). For inmediate execution (tValue = *TIME_INMEDIATE*).
 
-* iValue - Number of task executions (Integer value).  For indefinite execution (iValue = *PERIODIC* or *INDEFINITE*). 
+* **iValue** - Number of task executions (Integer value).  For indefinite execution (iValue = *PERIODIC* or *INDEFINITE*). 
 Tasks do not remember the number of iteration set initially. After the iterations are done, internal iteration counter is 0. If you need to perform another set of iterations, you need to set the number of iterations again. 
 
 Note 1: Tasks which performed all their iterations put their own state to **DISABLED**.
 
 Note 2: Asynchronous triggers do not affect the iteration counter.
 
-* InitValue - Specifies the initial state of the task.
+* **InitValue** - Specifies the initial state of the task (*ENABLED* or *DISABLED*).
 
-* USERDATA - Represents the task arguments. All arguments must be passed by reference and cast to (void *). Only one argument is allowed, so, for multiple arguments, create a structure that contains all of the arguments and pass a pointer to that structure. 
+* **USERDATA** - Represents the task arguments. All arguments must be passed by reference and cast to (void *). Only one argument is allowed, so, for multiple arguments, create a structure that contains all of the arguments and pass a pointer to that structure. 
 
 
 Usage Example:
@@ -109,42 +109,56 @@ void main(void){
      */
 }
 ```
-#qCreateEventTask
+# qCreateEventTask
 ```c
 int qCreateEventTask(qTask_t Identifier, qTaskFcn_t Callback, qPriority_t pValue, void* USERDATA)
 ```
 Creates a task defined by **Identifier** that is scheduled with **pValue** Priority, executing **Callback** method on every pass. This API creates a task with DISABLED state by default , so this task will be oriented to be executed only, when asynchronous events occurs. However, this behavior can be changed in execution time using *qSetTime* or *qSetIterations*.
 
-###Parameters:
+### Parameters:
 
-* Identifier - The task node identifier.
+* **Identifier** - The task node identifier.
 
-* Callback -  A pointer to a void callback method with a qEvent_t parameter as input argument.
+* **Callback** -  A pointer to a void callback method with a qEvent_t parameter as input argument.
 
-* pValue - Task priority Value. [0(min) - 255(max)]
+* **pValue** - Task priority Value. [0(min) - 255(max)]
 
-* USERDATA - Represents the task arguments. All arguments must be passed by reference and cast to (void *). Only one argument is allowed, so, for multiple arguments, create a structure that contains all of the arguments and pass a pointer to that structure. 
+* **USERDATA** - Represents the task arguments. All arguments must be passed by reference and cast to (void *). Only one argument is allowed, so, for multiple arguments, create a structure that contains all of the arguments and pass a pointer to that structure. 
 
-#qSendEvent
+# qSendEvent
 ```c
 void qSendEvent(qTask_t Identifier, void* eventdata)
 ```
 Sends a simple asyncrohous event. This method marks the task as ready for execution, therefore, the planner will launch the task immediately according to the execution chain (even if task is disabled) and setting the Trigger flag  to "byAsyncEvent". Specific user-data can be passed through, and will be available inside the [EventData field](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#event-data), only in corresponding lauch. 
 
-###Parameters:
+### Parameters:
 
-* Identifier - The task node identifier.
+* **Identifier** - The task node identifier.
 
-* eventdata - Specific event user-data.
+* **eventdata** - Specific event user-data.
 
-#qQueueEvent
+# qQueueEvent
 ```c
 int qQueueEvent(qTask_t Identifier, void* eventdata)
 ```
-#qSetIdleTask
-#qSetTime
-#qSetIterations
-#qSetPriority
-#qEnable
-#qDisable
-#qSetCallback
+# qSetIdleTask
+Establish the IDLE Task Callback
+
+### Parameters:
+
+* **Callback** -  A pointer to a void callback method with a qEvent_t parameter as input argument.
+
+# qSetTime
+Set/Change the Task time
+
+### Parameters:
+
+* **Identifier** - The task node identifier.
+
+* **tValue** - Execution interval defined in seconds (floating-point format). For inmediate execution (tValue = *TIME_INMEDIATE*).
+
+# qSetIterations
+# qSetPriority
+# qEnable
+# qDisable
+# qSetCallback
