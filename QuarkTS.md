@@ -230,13 +230,12 @@ void main(void){
 
 ```
 
-### Finite State Machines (FSM) support
+### Quark Finite State Machines (QFSM)
 The state machine is one of the fundamental programming patterns. Designers use this aproach frequently for solving complex engineering problems.
-State machines break down the design into a series of finite steps called "states". Each state performs some narrowly defined actions. Events, on the other hand, are the
-stimuli wich cause the state to move, or produce a transition between states.
+State machines break down the design into a series of finite steps called "states". Each state performs some narrowly defined actions. Events, on the other hand, are the stimuli wich cause the state to move, or produce a transition between states.
 
 QuarkTS provides a simple API to create a FSM.  
-Consider this example where "FSM_example_Task" is just a periodic task running at 100mS handling "mySequence" state machine. Here, the FSM is created and initialized in the first iteration of the task, before runing the FSM.
+Consider this example where "FSM_example_Task" is just a periodic task running at 100mS handling "mySequence" state machine. Here, the FSM is created and initialized in the first iteration of the task, before running the FSM.
 
 ```c
 void FSM_example_Task(qEvent_t Data){
@@ -248,6 +247,7 @@ void FSM_example_Task(qEvent_t Data){
 }
 ```
 
+Here, "A_State" is the first state to be performed. 
 States must be defined as functions taking a pointer to the FSM, and returning the fininsh status of the state.
 
 ```c
@@ -255,7 +255,7 @@ qSM_Status_t A_State(qSM_t* Machine){
     if(Machine->PreviousState == NULL){
         puts("Running by first time.");
     }
-    if(Machine->PreviousState == tercero){
+    if(Machine->PreviousState == C_State){
         puts("Sequence started again.");
     }
     puts("1");
@@ -282,3 +282,8 @@ qSM_Status_t C_State(qSM_t* Machine){
 ```
 
 If you have a multiple task environment, you can perform multiple FSM
+
+### Task Coroutines
+Coroutines are generalizations of the normal "subroutines". The main difference is that each invocation of a subroutine has the same starting point and the same end point all the time, while a coroutine, has multiple entry points and multiple pathways. The rigurous definitions are not easy to understand, so, to put it simple, a coroutine is routine that allows multiple entry points for suspending and resuming execution at certain locations.
+
+
