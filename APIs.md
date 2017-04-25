@@ -1,4 +1,4 @@
-#qSetup
+# qSetup
 
 ```c
 void qSetup(qTime_t ISRTick, qTaskFcn_t IDLE_Callback, unsigned char QueueSize)
@@ -6,7 +6,7 @@ void qSetup(qTime_t ISRTick, qTaskFcn_t IDLE_Callback, unsigned char QueueSize)
 
 Task Scheduler Setup. This function is required and must be called once in the application main thread befone any tasks creation.
 
-###Parameters:
+### Parameters:
 
 * ISRTick - This parameter specifies the ISR background timer period in seconds(Floating-point format).
 
@@ -30,7 +30,7 @@ void main(void){
 ```
 
 
-#qISRHandler
+# qISRHandler
 ```c
 void qISRHandler(void)
 ```
@@ -50,19 +50,19 @@ void main(void){
 }
 ```
 
-#qSchedule
+# qSchedule
 ```c
 void qSchedule(void)
 ```
 Execute the task-scheduler algorithm. It must be called once, after all tasks are created.
 
-#qCreateTask
+# qCreateTask
 ```c
 int qCreateTask(qTask_t Identifier, qTaskFcn_t Callback, qPriority_t pValue, qTime_t tValue, qIteration_t iValue, qState_t  InitValue, void* USERDATA)
 ```
 Creates a task defined by **Identifier**, that is scheduled to run every **tValue** seconds, **iValue** times and executing **Callback** method on every pass with **pValue** Priority.
 
-###Parameters:
+### Parameters:
 
 * Identifier - The task node identifier.
 
