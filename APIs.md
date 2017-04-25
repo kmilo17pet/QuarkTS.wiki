@@ -213,9 +213,10 @@ int qEnable(qTask_t Identifier)
 
 # qDisable
 ```c
+int qDisable(qTask_t Identifier)
+```
 
 ### Parameters:
 
 * **Identifier** - The task node identifier.
-int qDisable(qTask_t Identifier)
-```
+
