@@ -142,23 +142,40 @@ Sends a simple asyncrohous event. This method marks the task as ready for execut
 int qQueueEvent(qTask_t Identifier, void* eventdata)
 ```
 # qSetIdleTask
+```c
+int qSetIdleTask(qTask_t Identifier, qTaskFcn_t IDLE_Callback)
+```
 Establish the IDLE Task Callback
 
 ### Parameters:
 
-* **Callback** -  A pointer to a void callback method with a qEvent_t parameter as input argument.
+* **IDLE_Callback** -  A pointer to a void callback method with a qEvent_t parameter as input argument.
 
 # qSetTime
-Set/Change the Task time
+```c
+int qSetTime(qTask_t Identifier, qTime_t Value)
+```
+Set/Change the Task execution interval
 
 ### Parameters:
 
 * **Identifier** - The task node identifier.
 
-* **tValue** - Execution interval defined in seconds (floating-point format). For inmediate execution (tValue = *TIME_INMEDIATE*).
+* **Value** - Execution interval defined in seconds (floating-point format). For inmediate execution (tValue = *TIME_INMEDIATE*).
 
 # qSetIterations
+Set/Change the task
+
+### Parameters:
+
+* **Identifier** - The task node identifier.
+
+* **iValue** - Number of task executions (Integer value).  For indefinite execution (iValue = *PERIODIC* or *INDEFINITE*). 
+Tasks do not remember the number of iteration set initially. After the iterations are done, internal iteration counter is 0. If you need to perform another set of iterations, you need to set the number of iterations again.
+
 # qSetPriority
+
+# qSetCallback
+
 # qEnable
 # qDisable
-# qSetCallback
