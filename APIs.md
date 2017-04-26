@@ -141,7 +141,7 @@ Sends a simple asyncrohous event. This method marks the task as ready for execut
 ```c
 int qQueueEvent(qTask_t Identifier, void* eventdata)
 ```
-Insert an asyncrohous event in the FIFO priority queue. The task will be ready for execution according to the queue extraction (determined by priority), even if task is disabled and setting the Trigger flag  to "byQueueExtraction". Specific user-data can be passed through, and will be available inside the [EventData field](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#event-data), only in corresponding launch. 
+Insert an asyncrohous event in the FIFO priority queue. The task will be ready for execution according to the queue extraction (determined by priority), even if task is disabled (More info [here](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#dequeue-queue-extraction)). When extracted, the scheduler will set Trigger flag  to "byQueueExtraction". Specific user-data can be passed through, and will be available inside the [EventData field](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#event-data), only in corresponding launch. 
 
 ### Parameters:
 
