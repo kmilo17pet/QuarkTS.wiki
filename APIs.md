@@ -287,11 +287,31 @@ void qSetReleaseSchedCallback(qTask_t Identifier, qTaskFcn_t Callback)
 ```c
 int _qStateMachine_Init(qSM_t FSM, qSM_State_t InitState, qSM_State_t SuccessState, qSM_State_t FailureState, qSM_State_t UnexpectedState);
 ```
+Initializes a finite state machine (FSM).
+
+### Parameters:
+
+* **OBJ** - The FSM object.
+
+* **InitState** - The first state to be performed. This argument is a pointer to a callback function, returning qSM_Status_t and with a qFSM_t pointer as input argument.
+
+* **SuccessState** - State performed after a state finish with return status qSM_EXIT_SUCCESS. This argument is a pointer to a callback function, returning qSM_Status_t and with a qFSM_t pointer as input argument.
+
+* **FailureState** - State performed after a state finish with return status qSM_EXIT_FAILURE. This argument is a pointer to a callback function, returning qSM_Status_t and with a qFSM_t pointer as input argument.
+
+* **UnexpectedState** - State performed after a state finish with return status value between -32766 and 32767. This argument is a pointer to a callback function, returning qSM_Status_t and with a qFSM_t pointer as input argument.
 
 # qStateMachine_Run
 ```c
 void qStateMachine_Run(qSM_t FSM, void* UserData)
 ```
+Execute the Finite State Machine (FSM).
+
+### Parameters:
+
+* **OBJ** - The FSM object.
+
+* **USERDATA** - Represents the FSM arguments. All arguments must be passed by reference and cast to (void *). Only one argument is allowed, so, for multiple arguments, create a structure that contains all of the arguments and pass a pointer to that structure. 
 
 # qCoroutineBegin and qCoroutineEnd
 ```c
