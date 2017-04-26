@@ -235,8 +235,8 @@ void main(void){
 The state machine is one of the fundamental programming patterns. Designers use this aproach frequently for solving complex engineering problems.
 State machines break down the design into a series of finite steps called "states". Each state performs some narrowly defined actions. Events, on the other hand, are the stimuli wich cause the state to move, or produce a transition between states.
 
-QuarkTS provides a simple API to create a FSM.  
 Consider this example where "FSM_example_Task" is just a periodic task running at 100mS and handling "mySequence" state machine. Here, the FSM is created and initialized in the first iteration of the task, before running the FSM.
+Then, the [qStateMachine_Run](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qstatemachine_run) API is called in every task call to handle the FSM.
 
 ```c
 void FSM_example_Task(qEvent_t Data){
@@ -248,8 +248,8 @@ void FSM_example_Task(qEvent_t Data){
 }
 ```
 
-According to the [qStateMachine_Init](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qstatemachine_init) API, "A_State" is the first state to be performed. 
-States must be defined as functions taking a pointer to the FSM, and returning the fininsh status of the state (this value can be _qSM_EXIT_SUCCESS_(-32768), _qSM_EXIT_FAILURE_(-32767) or any other integer value between -32766 and 32767).
+According to the [qStateMachine_Init](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qstatemachine_init) API, "A_State" is the first state to be performed,  
+States must be defined as functions taking a pointer to the FSM, and returning the fininsh status of the state.
 
 ```c
 qSM_Status_t Example_State(qSM_t* Machine){
@@ -260,7 +260,7 @@ qSM_Status_t Example_State(qSM_t* Machine){
 }
 ```
 
-The finish status of a stae with aditional states stablished in the [qStateMachine_Init](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qstatemachine_init) arguments (Please read the API documentation).
+The finish status of the State can be _qSM_EXIT_SUCCESS_(-32768), _qSM_EXIT_FAILURE_(-32767) or any other integer value between -32766 and 32767). The finish status can be handled with additional states stablished in the [qStateMachine_Init](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qstatemachine_init) arguments. As you can see in the example,  the  mySequence_OK and  mySequence_Error state where defined for this purpose . (Please read the API documentation).
 
 ```c
 qSM_Status_t A_State(qSM_t* Machine){
