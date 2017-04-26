@@ -248,8 +248,8 @@ void FSM_example_Task(qEvent_t Data){
 }
 ```
 
-Here, "A_State" is the first state to be performed. 
-States must be defined as functions taking a pointer to the FSM, and returning the fininsh status of the state.
+According to the qStateMachine_Init API, "A_State" is the first state to be performed. 
+States must be defined as functions taking a pointer to the FSM, and returning the fininsh status of the state (this value can be _qSM_EXIT_SUCCESS_(-32768), _qSM_EXIT_FAILURE_(-32767) or any other integer value between -32766 and 32767).
 
 ```c
 qSM_Status_t A_State(qSM_t* Machine){
