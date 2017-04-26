@@ -13,7 +13,7 @@
 * [How to use?](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#how-to-use)
     * [Programming style example](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#programing-with-quarksts-example)
     * [Finite State Machines (QFSM)](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#finite-state-machines-fsm-support)
-    * [Task Coroutines] (https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#task-coroutines)
+    * [Task Coroutines](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#task-coroutines)
 * [APIS](https://github.com/kmilo17pet/QuarkTS/wiki/APIs)
 
 ## What is QuarkTS? 
