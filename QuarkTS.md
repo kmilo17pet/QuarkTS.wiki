@@ -250,7 +250,17 @@ void FSM_example_Task(qEvent_t Data){
 
 According to the [qStateMachine_Init](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qstatemachine_init) API, "A_State" is the first state to be performed. 
 States must be defined as functions taking a pointer to the FSM, and returning the fininsh status of the state (this value can be _qSM_EXIT_SUCCESS_(-32768), _qSM_EXIT_FAILURE_(-32767) or any other integer value between -32766 and 32767).
-A state can jump to another by changing the **NextState** field of the FSM pointer. Also, aditional information can be retreived, as the **PreviousState** field and the corresponding **PreviousReturnStatus**.  
+
+```c
+qSM_Status_t Example_State(qSM_t* Machine){
+    /*
+    TODO: State code
+    */
+    return qSM_EXIT_SUCCESS;
+}
+```
+
+The finish status of a stae with aditional states stablished in the [qStateMachine_Init](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qstatemachine_init) arguments (Please read the API documentation).
 
 ```c
 qSM_Status_t A_State(qSM_t* Machine){
@@ -283,7 +293,9 @@ qSM_Status_t C_State(qSM_t* Machine){
 }
 ```
 
-If you have a multiple task environment, you can perform multiple FSM
+A state can jump to another by changing the **NextState** field of the FSM pointer. Also, aditional information can be retreived, as the **PreviousState** field and the corresponding **PreviousReturnStatus**.  
+
+If you have a multiple task environment, you can perform multiple FSMs
 
 ### Task with Coroutine behavior 
 A task with Coroutine-behavior is just a task that allows multiple entry points for suspending and resuming execution at certain locations, this feature can bring benefits by improving the task cooperative scheme, for example, when creating producer-consumer patterns.
