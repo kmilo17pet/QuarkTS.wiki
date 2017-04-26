@@ -12,8 +12,9 @@
         * [Dequeue (Queue extraction)](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#dequeue-queue-extraction)
 * [How to use?](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#how-to-use)
     * [Programming style example](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#programing-with-quarksts-example)
-    * [Finite State Machines (FSM) support](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#finite-state-machines-fsm-support)
-
+    * [Finite State Machines (QFSM)](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#finite-state-machines-fsm-support)
+    * [Task Coroutines] (https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#task-coroutines)
+* [APIS](https://github.com/kmilo17pet/QuarkTS/wiki/APIs)
 
 ## What is QuarkTS? 
 Is a simple [non-Preemtive](https://en.wikipedia.org/wiki/Cooperative_multitasking) Real-Time scheduler for cooperative task applications. The scheduler algorithm is essentially a cyclic-executive loop that dispatches control of the CPU to tasks that have been scheduled for execution. In short, the task scheduler will either use a linked execution chain approach, and a queue to provide true FIFO priority-scheduling.
