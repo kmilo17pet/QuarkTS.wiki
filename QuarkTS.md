@@ -244,7 +244,7 @@ void FSM_example_Task(qEvent_t Data){
     if(Data.FirstCall){
         qStateMachine_Init(mySequence, A_State, mySequence_OK, mySequence_Error, NULL);
     }
-    qStateMachine_Run(mySequence);
+    qStateMachine_Run(mySequence, NULL);
 }
 ```
 
@@ -293,7 +293,7 @@ qSM_Status_t C_State(qSM_t* Machine){
 }
 ```
 
-A state can jump to another by changing the **NextState** field of the FSM pointer. Also, aditional information can be retreived, as the **PreviousState** field and the corresponding **PreviousReturnStatus**.  
+A state can jump to another by changing the **NextState** field of the FSM pointer. Also, aditional information can be retreived, as the **UserData**, the **PreviousState** and its corresponding **PreviousReturnStatus**.  
 
 If you have a multiple task environment, you can perform multiple FSMs
 
