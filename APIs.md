@@ -155,7 +155,7 @@ Insert an asyncrohous event in the FIFO priority queue. The task will be ready f
 
 # qSetIdleTask
 ```c
-int qSetIdleTask(qTask_t Identifier, qTaskFcn_t IDLE_Callback)
+void qSetIdleTask(qTask_t Identifier, qTaskFcn_t IDLE_Callback)
 ```
 Establish the IDLE Task Callback
 
@@ -165,7 +165,7 @@ Establish the IDLE Task Callback
 
 # qSetTime
 ```c
-int qSetTime(qTask_t Identifier, qTime_t Value)
+void qSetTime(qTask_t Identifier, qTime_t Value)
 ```
 Set/Change the Task execution interval
 
@@ -177,7 +177,7 @@ Set/Change the Task execution interval
 
 # qSetIterations
 ```c
-int qSetIterations(qTask_t Identifier, qIteration_t Value)
+void qSetIterations(qTask_t Identifier, qIteration_t Value)
 ```
 Set/Change the number of task iterations
 
@@ -190,7 +190,7 @@ Tasks do not remember the number of iteration set initially. After the iteration
 
 # qSetPriority
 ```c
-int qSetPriority(qTask_t Identifier, qPriority_t Value)
+void qSetPriority(qTask_t Identifier, qPriority_t Value)
 ```
 Set/Change the task priority value
 
@@ -204,7 +204,7 @@ Set/Change the task priority value
 
 # qSetCallback
 ```c
-int qSetCallback(qTask_t Identifier, qTaskFcn_t Callback)
+void qSetCallback(qTask_t Identifier, qTaskFcn_t Callback)
 ```
 Set/Change the task priority value
 
@@ -216,7 +216,7 @@ Set/Change the task priority value
 
 # qEnable
 ```c
-int qEnable(qTask_t Identifier)
+void qEnable(qTask_t Identifier)
 ```
 
 ### Parameters:
@@ -225,7 +225,7 @@ int qEnable(qTask_t Identifier)
 
 # qDisable
 ```c
-int qDisable(qTask_t Identifier)
+void qDisable(qTask_t Identifier)
 ```
 
 ### Parameters:
@@ -234,7 +234,7 @@ int qDisable(qTask_t Identifier)
 
 # qSetSpec
 ```c
-int qSetSpec(qTask_t Identifier, qTime_t tValue, qIteration_t iValue)
+void qSetSpec(qTask_t Identifier, qTime_t tValue, qIteration_t iValue)
 ```
 Set/Change the task time-interval and the number of task iterations.
 
@@ -250,52 +250,47 @@ Tasks do not remember the number of iteration set initially. After the iteration
 
 # qSetUserData
 ```c
-int qDisable(qTask_t Identifier)
+void qSetUserData(qTask_t Identifier, void* UserData)
 ```
 
 # qClearTimeElapsed
 ```c
-int qDisable(qTask_t Identifier)
+void qClearTimeElapsed(qTask_t Identifier)
 ```
 
 # qIsEnabled
 ```c
-int qDisable(qTask_t Identifier)
+unsigned char qIsEnabled(qTask_t Identifier)
 ```
 
 # qGetCycles
 ```c
-int qDisable(qTask_t Identifier)
+unsigned long qGetCycles(qTask_t Identifier)
 ```
 
 # qIgnoreOverruns
 ```c
-int qDisable(qTask_t Identifier)
+void qIgnoreOverruns(qTask_t Identifier, unsigned char Value)
 ```
 
 # qReleaseSchedule
 ```c
-int qDisable(qTask_t Identifier)
-```
-
-# qReleaseSchedule
-```c
-int qDisable(qTask_t Identifier)
+void qReleaseSchedule(void)
 ```
 
 # qSetReleaseSchedCallback
 ```c
-int qDisable(qTask_t Identifier)
+void qSetReleaseSchedCallback(qTask_t Identifier, qTaskFcn_t Callback)
 ```
 
 # qStateMachine_Init
 ```c
-int qDisable(qTask_t Identifier)
+int _qStateMachine_Init(qSM_t FSM, qSM_State_t InitState, qSM_State_t SuccessState, qSM_State_t FailureState, qSM_State_t UnexpectedState);
 ```
 
 # qStateMachine_Run
 ```c
-int qDisable(qTask_t Identifier)
+void qStateMachine_Run(qSM_t FSM)
 ```
 
 # qCoroutineBegin and qCoroutineEnd
@@ -306,11 +301,5 @@ qCoroutineBegin{
 ```
 
 # qCoroutineYield
-```c
-int qDisable(qTask_t Identifier)
-```
 
 # qCoroutineRestart
-```c
-int qDisable(qTask_t Identifier)
-```
