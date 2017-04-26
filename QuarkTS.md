@@ -11,9 +11,9 @@
         * [Simple send](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#simple-send)
         * [Dequeue (Queue extraction)](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#dequeue-queue-extraction)
 * [How to use?](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#how-to-use)
-    * [Programming style example](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#programing-with-quarksts-example)
-    * [Finite State Machines (QFSM)](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#finite-state-machines-fsm-support)
-    * [Task Coroutines](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#task-coroutines)
+    * [Programming style example](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#programing-style-example)
+    * [Quark Finite State Machines (QFSM)](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#quark-finite-state-machines-qfsm)
+    * [Task Coroutines](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#task-with-coroutine-behavior)
 * [APIS](https://github.com/kmilo17pet/QuarkTS/wiki/APIs)
 
 ## What is QuarkTS? 
