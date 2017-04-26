@@ -285,7 +285,7 @@ qSM_Status_t C_State(qSM_t* Machine){
 If you have a multiple task environment, you can perform multiple FSM
 
 ### Task with Coroutine behavior 
-A task with Coroutine-behavior is just a task that allows multiple entry points for suspending and resuming execution at certain locations, this feature can bring benefits by improving the task cooperative scheme, for example by when creating producer-consumer patterns.
+A task with Coroutine-behavior is just a task that allows multiple entry points for suspending and resuming execution at certain locations, this feature can bring benefits by improving the task cooperative scheme, for example, when creating producer-consumer patterns.
 
 **Limitations and Restrictions:**
 - You need only surround the coroutine body  '_qCoroutineBegin_' and '_qCoroutineBegin_', and then you can do '_qCoroutineYield_' within the function and on the next call control will resume just after the '_qCoroutineYield_' statement.
