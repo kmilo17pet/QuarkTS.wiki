@@ -299,6 +299,7 @@ qCoroutineBegin{
   
 }qCoroutineEnd;
 ```
+Defines a Coroutine segment. Only one segment is allowed inside a task;
 
 # qCoroutineYield
 
