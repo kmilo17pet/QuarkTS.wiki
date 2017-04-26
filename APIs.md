@@ -232,3 +232,85 @@ int qDisable(qTask_t Identifier)
 
 * **Identifier** - The task node identifier.
 
+# qSetSpec
+```c
+int qSetSpec(qTask_t Identifier, qTime_t tValue, qIteration_t iValue)
+```
+Set/Change the task time-interval and the number of task iterations.
+
+### Parameters:
+
+* **Identifier** - The task node identifier.
+
+* **tValue** - Execution interval defined in seconds (floating-point format). For inmediate execution (tValue = *TIME_INMEDIATE*).
+
+* **iValue** - Number of task executions (Integer value).  For indefinite execution (iValue = *PERIODIC* or *INDEFINITE*). 
+Tasks do not remember the number of iteration set initially. After the iterations are done, internal iteration counter is 0. If you need to perform another set of iterations, you need to set the number of iterations again.
+
+
+# qSetUserData
+```c
+int qDisable(qTask_t Identifier)
+```
+
+# qClearTimeElapsed
+```c
+int qDisable(qTask_t Identifier)
+```
+
+# qIsEnabled
+```c
+int qDisable(qTask_t Identifier)
+```
+
+# qGetCycles
+```c
+int qDisable(qTask_t Identifier)
+```
+
+# qIgnoreOverruns
+```c
+int qDisable(qTask_t Identifier)
+```
+
+# qReleaseSchedule
+```c
+int qDisable(qTask_t Identifier)
+```
+
+# qReleaseSchedule
+```c
+int qDisable(qTask_t Identifier)
+```
+
+# qSetReleaseSchedCallback
+```c
+int qDisable(qTask_t Identifier)
+```
+
+# qStateMachine_Init
+```c
+int qDisable(qTask_t Identifier)
+```
+
+# qStateMachine_Run
+```c
+int qDisable(qTask_t Identifier)
+```
+
+# qCoroutineBegin and qCoroutineEnd
+```c
+qCoroutineBegin{
+  
+}qCoroutineEnd;
+```
+
+# qCoroutineYield
+```c
+int qDisable(qTask_t Identifier)
+```
+
+# qCoroutineRestart
+```c
+int qDisable(qTask_t Identifier)
+```
