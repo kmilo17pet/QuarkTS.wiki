@@ -284,14 +284,14 @@ qSM_Status_t C_State(qSM_t* Machine){
 
 If you have a multiple task environment, you can perform multiple FSM
 
-### Task Coroutines
-Coroutines are generalizations of the normal "subroutines". The main difference is that each invocation of a subroutine has the same starting point and the same end point all the time, while a coroutine, has multiple entry points and multiple pathways. The rigurous definitions are not easy to understand, so, to put it simple, a coroutine is routine that allows multiple entry points for suspending and resuming execution at certain locations.
+### Task with Coroutine behavior 
+A task with Coroutine-behavior is just a task that allows multiple entry points for suspending and resuming execution at certain locations, this feature can bring benefits by improving the task cooperative scheme, for example by when creating producer-consumer patterns.
 
 **Limitations and Restrictions:**
-- You need only surround the coroutine body  'qCoroutineBegin' and 'qCoroutineBegin', and then you can do 'qCoroutineYield' within the function and on the next call control will resume just after the 'qCoroutineYield' statement.
+- You need only surround the coroutine body  '_qCoroutineBegin_' and '_qCoroutineBegin_', and then you can do '_qCoroutineYield_' within the function and on the next call control will resume just after the '_qCoroutineYield_' statement.
  - The stack of a co-routine is not maintained when a co-routine yields. This means variables allocated on the stack will  loose their values. To overcome this, a variable that must maintain its value across a blocking call must be declared as static.
 - Another consequence of sharing a stack is that calls to API functions that could cause the co-routine to block can only be made from the co-routine function itself - not from within a function called by the co-routine.
-- Never put 'qCoroutineYield' within an explicit 'switch'.
+- Never put '_qCoroutineYield_' within an explicit 'switch'.
 
 ```c
 
