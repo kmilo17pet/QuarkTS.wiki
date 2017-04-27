@@ -1,10 +1,14 @@
+### Setup
 * [qSetup](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qsetup)
 * [qISRHandler](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qisrhandler)
 * [qSchedule](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qschedule)
+### Task creation
 * [qCreateTask](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qcreatetask)
 * [qCreateEventTask](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qcreateeventtask)
+### Task Asyncronous events
 * [qSendEvent](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qsendevent)
 * [qQueueEvent](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qqueueevent)
+### Task handling
 * [qSetIdleTask](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qsetidletask)
 * [qSetTime](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qsettime)
 * [qSetIterations](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qsetiterations)
@@ -18,10 +22,13 @@
 * [qIsEnabled](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qisenabled)
 * [qGetCycles](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qgetcycles)
 * [qIgnoreOverruns](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qignoreoverruns)
+### 
 * [qReleaseSchedule](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qreleaseschedule)
 * [qReleaseScheduleCallback](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qsetreleaseschedcallback)
+### Finite State machines (FSM)
 * [qStateMachine_Init](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qstatemachine_init)
 * [qStateMachine_Run](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qstatemachine_run)
+### Coroutines
 * [qCoroutineBegin & qCoroutineEnd](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qcoroutinebegin-and-qcoroutineend)
 * [qCoroutineYield](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qcoroutineyield)
 * [qCoroutineRestart](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qcoroutinerestart)
