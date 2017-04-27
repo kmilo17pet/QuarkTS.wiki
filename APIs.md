@@ -325,3 +325,9 @@ Defines a Coroutine segment. Only one segment is allowed inside a task;
 This statement is only allowed inside a Coroutine segment. qCoroutineYield return the CPU control back to the scheduler but saving the execution progress. With the next task activation,  the Coroutine will resume the execution  after the last 'qCoroutineYield' statement.
 
 # qCoroutineRestart
+
+# qCoroutineWaitUntil
+```c
+qCoroutineWaitUntil(_CONDITION_)
+```
+Yields until the logical condition being true
