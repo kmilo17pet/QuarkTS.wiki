@@ -335,20 +335,36 @@ unsigned char qIsEnabled(qTask_t Identifier)
 unsigned long qGetCycles(qTask_t Identifier)
 ```
 
+
+***
+
+
 # qIgnoreOverruns
 ```c
 void qIgnoreOverruns(qTask_t Identifier, unsigned char Value)
 ```
+
+
+***
+
 
 # qReleaseSchedule
 ```c
 void qReleaseSchedule(void)
 ```
 
+
+***
+
+
 # qSetReleaseSchedCallback
 ```c
 void qSetReleaseSchedCallback(qTask_t Identifier, qTaskFcn_t Callback)
 ```
+
+
+***
+
 
 # qStateMachine_Init
 ```c
@@ -368,6 +384,10 @@ Initializes a finite state machine (FSM).
 
 * **UnexpectedState** - State performed after a state finish with return status value between -32766 and 32767. This argument is a pointer to a callback function, returning qSM_Status_t and with a qFSM_t pointer as input argument.
 
+
+***
+
+
 # qStateMachine_Run
 ```c
 void qStateMachine_Run(qSM_t FSM, void* UserData)
@@ -380,6 +400,10 @@ Execute the Finite State Machine (FSM).
 
 * **USERDATA** - Represents the FSM arguments. All arguments must be passed by reference and cast to (void *). Only one argument is allowed, so, for multiple arguments, create a structure that contains all of the arguments and pass a pointer to that structure. 
 
+
+***
+
+
 # qCoroutineBegin and qCoroutineEnd
 ```c
 qCoroutineBegin{
@@ -388,10 +412,22 @@ qCoroutineBegin{
 ```
 Defines a Coroutine segment. Only one segment is allowed inside a task;
 
+
+***
+
+
 # qCoroutineYield
 This statement is only allowed inside a Coroutine segment. qCoroutineYield return the CPU control back to the scheduler but saving the execution progress. With the next task activation,  the Coroutine will resume the execution  after the last 'qCoroutineYield' statement.
 
+
+***
+
+
 # qCoroutineRestart
+
+
+***
+
 
 # qCoroutineWaitUntil
 ```c
