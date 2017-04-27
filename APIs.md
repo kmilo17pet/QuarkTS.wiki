@@ -213,6 +213,8 @@ Insert an asyncrohous event in the FIFO priority queue. The task will be ready f
 * **eventdata** - Specific event user-data.
 
 ### Return value:
+Return 0 if the event has been inserted in the queue, or -1 if an error occurred (The queue exceeds the size).
+
 
 
 ***
