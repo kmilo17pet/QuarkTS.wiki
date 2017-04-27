@@ -410,7 +410,7 @@ void qSetReleaseSchedCallback(qTask_t Identifier, qTaskFcn_t Callback)
 
 # qStateMachine_Init
 ```c
-int _qStateMachine_Init(qSM_t FSM, qSM_State_t InitState, qSM_State_t SuccessState, qSM_State_t FailureState, qSM_State_t UnexpectedState);
+int qStateMachine_Init(qSM_t FSM, qSM_State_t InitState, qSM_State_t SuccessState, qSM_State_t FailureState, qSM_State_t UnexpectedState);
 ```
 Initializes a finite state machine (FSM).
 
