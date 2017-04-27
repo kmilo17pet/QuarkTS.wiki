@@ -52,11 +52,19 @@ void main(void){
 }
 ```
 
+
+***
+
+
 # qSchedule
 ```c
 void qSchedule(void)
 ```
 Execute the task-scheduler algorithm. It must be called once, after all tasks are created.
+
+
+***
+
 
 # qCreateTask
 ```c
@@ -111,6 +119,11 @@ void main(void){
      */
 }
 ```
+
+
+***
+
+
 # qCreateEventTask
 ```c
 int qCreateEventTask(qTask_t Identifier, qTaskFcn_t Callback, qPriority_t pValue, void* USERDATA)
@@ -127,6 +140,10 @@ Creates a task defined by **Identifier** that is scheduled with **pValue** Prior
 
 * **USERDATA** - Represents the task arguments. All arguments must be passed by reference and cast to (void *). Only one argument is allowed, so, for multiple arguments, create a structure that contains all of the arguments and pass a pointer to that structure. 
 
+
+***
+
+
 # qSendEvent
 ```c
 void qSendEvent(qTask_t Identifier, void* eventdata)
@@ -138,6 +155,10 @@ Sends a simple asyncrohous event. This method marks the task as ready for execut
 * **Identifier** - The task node identifier.
 
 * **eventdata** - Specific event user-data.
+
+
+***
+
 
 # qQueueEvent
 ```c
@@ -154,6 +175,8 @@ Insert an asyncrohous event in the FIFO priority queue. The task will be ready f
 ### Return value:
 
 
+***
+
 
 # qSetIdleTask
 ```c
@@ -164,6 +187,10 @@ Establish the IDLE Task Callback
 ### Parameters:
 
 * **IDLE_Callback** -  A pointer to a void callback method with a qEvent_t parameter as input argument.
+
+
+***
+
 
 # qSetTime
 ```c
@@ -176,6 +203,10 @@ Set/Change the Task execution interval
 * **Identifier** - The task node identifier.
 
 * **Value** - Execution interval defined in seconds (floating-point format). For inmediate execution (tValue = *TIME_INMEDIATE*).
+
+
+***
+
 
 # qSetIterations
 ```c
@@ -190,6 +221,10 @@ Set/Change the number of task iterations
 * **Value** - Number of task executions (Integer value).  For indefinite execution (iValue = *PERIODIC* or *INDEFINITE*). 
 Tasks do not remember the number of iteration set initially. After the iterations are done, internal iteration counter is 0. If you need to perform another set of iterations, you need to set the number of iterations again.
 
+
+***
+
+
 # qSetPriority
 ```c
 void qSetPriority(qTask_t Identifier, qPriority_t Value)
@@ -202,6 +237,8 @@ Set/Change the task priority value
 
 * **Value** - Priority Value. [0(min) - 255(max)]
 
+
+***
 
 
 # qSetCallback
@@ -216,6 +253,10 @@ Set/Change the task priority value
 
 * **Callback** - A pointer to a void callback method with a qEvent_t parameter as input argument.
 
+
+***
+
+
 # qEnable
 ```c
 void qEnable(qTask_t Identifier)
@@ -225,6 +266,10 @@ void qEnable(qTask_t Identifier)
 
 * **Identifier** - The task node identifier.
 
+
+***
+
+
 # qDisable
 ```c
 void qDisable(qTask_t Identifier)
@@ -233,6 +278,10 @@ void qDisable(qTask_t Identifier)
 ### Parameters:
 
 * **Identifier** - The task node identifier.
+
+
+***
+
 
 # qSetSpec
 ```c
@@ -250,20 +299,36 @@ Set/Change the task time-interval and the number of task iterations.
 Tasks do not remember the number of iteration set initially. After the iterations are done, internal iteration counter is 0. If you need to perform another set of iterations, you need to set the number of iterations again.
 
 
+
+***
+
+
 # qSetUserData
 ```c
 void qSetUserData(qTask_t Identifier, void* UserData)
 ```
+
+
+***
+
 
 # qClearTimeElapsed
 ```c
 void qClearTimeElapsed(qTask_t Identifier)
 ```
 
+
+***
+
+
 # qIsEnabled
 ```c
 unsigned char qIsEnabled(qTask_t Identifier)
 ```
+
+
+***
+
 
 # qGetCycles
 ```c
