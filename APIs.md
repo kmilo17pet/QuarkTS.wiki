@@ -415,17 +415,34 @@ void qSetReleaseSchedCallback(qTask_t Identifier, qTaskFcn_t Callback)
 ```c
 int qSTimerSet(qSTimer_t OBJ, qTime_t Time)
 ```
-Set the timer value 
+Set the expiration time for a timer. On success, the timer gets armed immediately 
 
 ### Parameters:
 
 * **OBJ** - The Timer object.
 
-* **Time** - The timer value (Must be specified in seconds).
+* **Time** - The expiration time(Must be specified in seconds).
 
 
 ***
 
+
+# qSTimerExpired
+```c
+unsigned char qSTimerSet(qSTimer_t OBJ)
+```
+Non-Blocking timer delay
+
+### Parameters:
+
+* **OBJ** - The Timer object.
+
+### Return value:
+Returns true when timer expires, otherwise, returns false.
+
+
+
+***
 
 # qStateMachine_Init
 ```c
