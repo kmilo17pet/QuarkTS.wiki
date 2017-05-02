@@ -1,7 +1,10 @@
-### Setup
+### Scheduler Handling
 * [qSetup](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qsetup)
 * [qISRHandler](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qisrhandler)
 * [qSchedule](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qschedule)
+* [qReleaseSchedule](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qreleaseschedule)
+* [qReleaseScheduleCallback](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qsetreleaseschedcallback)
+
 ### Task creation
 * [qCreateTask](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qcreatetask)
 * [qCreateEventTask](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qcreateeventtask)
@@ -22,9 +25,9 @@
 * [qIsEnabled](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qisenabled)
 * [qGetCycles](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qgetcycles)
 * [qIgnoreOverruns](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qignoreoverruns)
-### 
-* [qReleaseSchedule](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qreleaseschedule)
-* [qReleaseScheduleCallback](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qsetreleaseschedcallback)
+### Soft-Timers (ST)
+* [qSTimerSet]
+* [qSTimerExpired]
 ### Finite State machines (FSM)
 * [qStateMachine_Init](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qstatemachine_init)
 * [qStateMachine_Run](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qstatemachine_run)
@@ -403,6 +406,22 @@ void qReleaseSchedule(void)
 ```c
 void qSetReleaseSchedCallback(qTask_t Identifier, qTaskFcn_t Callback)
 ```
+
+
+***
+
+
+# qSTimerSet
+```c
+int qSTimerSet(qSTimer_t OBJ, qTime_t Time)
+```
+Set the timer value 
+
+### Parameters:
+
+* **OBJ** - The Timer object.
+
+* **Time** - The timer value (Must be specified in seconds).
 
 
 ***
