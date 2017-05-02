@@ -416,34 +416,47 @@ void qSetReleaseSchedCallback(qTask_t Identifier, qTaskFcn_t Callback)
 ```c
 int qSTimerSet(qSTimer_t OBJ, qTime_t Time)
 ```
-Set the expiration time for a timer. On success, the timer gets armed immediately 
+Set the expiration time for a Stimer. On success, the Stimer gets armed immediately 
 
 ### Parameters:
 
-* **OBJ** - The Timer object.
+* **OBJ** - The STimer object.
 
 * **Time** - The expiration time(Must be specified in seconds).
-
+Note 1: The scheduler must be running before using STimers.
+Note 2: The expiration time should be at least, two times greather than the scheduler-Tick.
 
 ***
 
 
 # qSTimerExpired
 ```c
-unsigned char qSTimerSet(qSTimer_t OBJ)
+unsigned char qSTimerExpired(qSTimer_t OBJ)
 ```
-Non-Blocking timer delay
+Non-Blocking Stimer check
 
 ### Parameters:
 
-* **OBJ** - The Timer object.
+* **OBJ** - The STimer object.
 
 ### Return value:
-Returns true when timer expires, otherwise, returns false.
+Returns true when Stimer expires, otherwise, returns false. 
+- Note 1: A disarmed STimer also returns false when disarmed
 
+
+# qSTimerDisarm
+```c
+void qSTimerDisarm(qSTimer_t OBJ)
+```
+Disarms the Stimer
+
+### Parameters:
+
+* **OBJ** - The STimer object.
 
 
 ***
+
 
 # qStateMachine_Init
 ```c
