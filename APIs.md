@@ -25,9 +25,10 @@
 * [qIsEnabled](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qisenabled)
 * [qGetCycles](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qgetcycles)
 * [qIgnoreOverruns](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qignoreoverruns)
-### Soft-Timers (ST)
-* [qSTimerSet]
-* [qSTimerExpired]
+### Non-Blocking timer-based delays
+* [qSTimerSet](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qstimerset)
+* [qSTimerExpired](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qstimerexpired)
+* [qSTimerDisarm](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qSTimerDisarm)
 ### Finite State machines (FSM)
 * [qStateMachine_Init](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qstatemachine_init)
 * [qStateMachine_Run](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qstatemachine_run)
