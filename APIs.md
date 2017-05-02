@@ -25,7 +25,7 @@
 * [qIsEnabled](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qisenabled)
 * [qGetCycles](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qgetcycles)
 * [qIgnoreOverruns](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qignoreoverruns)
-### Non-Blocking timer-based delays
+### STimers (Software-based timers)
 * [qSTimerSet](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qstimerset)
 * [qSTimerExpired](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qstimerexpired)
 * [qSTimerDisarm](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qstimerdisarm)
