@@ -426,6 +426,8 @@ Set the expiration time for a Stimer. On success, the Stimer gets armed immediat
 Note 1: The scheduler must be running before using STimers.
 Note 2: The expiration time should be at least, two times greather than the scheduler-Tick.
 
+
+
 ***
 
 
@@ -442,6 +444,10 @@ Non-Blocking Stimer check
 ### Return value:
 Returns true when Stimer expires, otherwise, returns false. 
 - Note 1: A disarmed STimer also returns false when disarmed
+
+
+
+***
 
 
 # qSTimerDisarm
