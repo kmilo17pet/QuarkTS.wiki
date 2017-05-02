@@ -27,7 +27,7 @@ Following the previous specification, is required to configure a hardware timer,
 It is recommended that the reserved ISR should only by used QuarkTS. Additional code instructions, can significantly increase latency in timed tasks. 
 
 # Tasks
-A task in QuakTS, is a node concept that links together:
+A task in QuarkTS, is a node concept that links together:
 * Program code performing specific task activities (callback function)
 * Execution interval (Time)
 * Number of execution iterations
