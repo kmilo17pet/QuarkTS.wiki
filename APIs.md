@@ -509,6 +509,7 @@ qCoroutineBegin{
 }qCoroutineEnd;
 ```
 Defines a Coroutine segment. Only one segment is allowed inside a task;
+The qCoroutineBegin statement is used to declare the starting point of a Coroutine. It should be placed at the start of the function in which the Coroutine runs. qCoroutineEnd declare the end of the Coroutine. It must always be used together with a matching qCoroutineBegin statement.
 
 
 ***
@@ -522,7 +523,7 @@ This statement is only allowed inside a Coroutine segment. qCoroutineYield retur
 
 
 # qCoroutineRestart
-
+This statement cause the running Coroutine to restart its execution at the place of the qCoroutineBegin statement.
 
 ***
 
