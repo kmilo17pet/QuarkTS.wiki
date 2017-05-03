@@ -320,3 +320,28 @@ void CoroutineTask_Callback(qEvent_t eventdata){
 
 ```
 
+```c
+void TaskX_Callback(qEvent_t Data){
+    qCoroutineBegin{
+        printf("a");
+        qCoroutineYield;
+        printf("b");
+        qCoroutineYield;
+        printf("c");
+    }qCoroutineEnd;
+}
+
+void TaskY_Callback(qEvent_t Data){
+    qCoroutineBegin{
+        printf("1");
+        qCoroutineYield;
+        printf("2");
+        qCoroutineYield;
+        printf("3");        
+    }qCoroutineEnd;    
+}
+
+int main(void){
+
+}
+```
