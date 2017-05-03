@@ -125,7 +125,7 @@ However, TASK-A also enqueues a string to Task_C and Task_D.
 As mentioned previously, this is a priority-queue, so the scheduler makes a new reordering. In this context, the next queue extraction will be for Task_D, Task_C, and Task_B sequentially. 
 
 Any queue extraction, involves an activation to the asociated task and the extracted data will be passed as argument to the callback function inside the qEvent_t structure.
-![](https://sites.google.com/site/grupoicaro/output_9sLpSa.gif?attredirects=0&d=1)
+![](https://sites.google.com/site/grupoicaro/event_cooperative_queue.png?attredirects=0&d=1)
 
 ## How to use?
 Unpack the source files (QuarkTS.h, QuarkTS.c) and copy it into your project folder. Then include the header file and setup the instance of QuarkTS using the [qSetup](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qsetup) function inside the main thread,
