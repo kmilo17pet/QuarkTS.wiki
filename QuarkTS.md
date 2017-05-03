@@ -321,7 +321,7 @@ void CoroutineTask_Callback(qEvent_t eventdata){
 ```
 
 Consider the next example, here **TaskX** and **TaskY** have been scheduled and both have a Coroutine behavior.  
-Since both task have the same priority, **TaskX** will be activated first because it was the first task added to the planner.
+Since both task have the same priority, **TaskX** will be activated first because it was the last task added to the planner.
 **TaskX** prints "a" and then yields saving their state, next the scheduler activates **TaskY**, printing "1" and also, yields saving their state. Next, **TaskX** will be activated again but here, **TaskX** will resume their execution after the last yield, so **TaskX** will print "b". The same behavior occurs, when **TaskY** being activated next and it will print "2". According to the task scheduling, this will be repeated indefinitely.
 
 ```c
@@ -338,6 +338,7 @@ void TaskX_Callback(qEvent_t Data){
         printf("b");
         qCoroutineYield;
         printf("c");
+        qCoroutineYield;
     }qCoroutineEnd;
 }
 
@@ -347,7 +348,8 @@ void TaskY_Callback(qEvent_t Data){
         qCoroutineYield;
         printf("2");
         qCoroutineYield;
-        printf("3");        
+        printf("3");   
+        qCoroutineYield;     
     }qCoroutineEnd;    
 }
 
@@ -359,8 +361,8 @@ void main(void){
     HardwareSetup();  //hardware specific code
     Configure_Periodic_Timer_Interrupt_10ms(); // hardware specific code
     qSetup(0.01, NULL, 10); 
-    qCreateTask(TaskX, TaskX_Callback, HIGH_Priority, TIME_INMEDIATE, PERIODIC, ENABLE, NULL);
     qCreateTask(TaskY, TaskY_Callback, HIGH_Priority, TIME_INMEDIATE, PERIODIC, ENABLE, NULL);
+    qCreateTask(TaskX, TaskX_Callback, HIGH_Priority, TIME_INMEDIATE, PERIODIC, ENABLE, NULL);    
     qSchedule();
     for(;;){}
 }
