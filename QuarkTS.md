@@ -321,6 +321,8 @@ void CoroutineTask_Callback(qEvent_t eventdata){
 ```
 
 ```c
+#include <stdio.h>
+#include <stdlib.h>
 #include "QuarkTS.h"
 
 qTask_t TaskX, TaskY;
