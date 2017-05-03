@@ -322,7 +322,7 @@ void CoroutineTask_Callback(qEvent_t eventdata){
 
 Consider the next example, here **TaskX** and **TaskY** have been scheduled and both have a Coroutine behavior.  
 Since both task have the same priority, **TaskX** will be activated first because it was the first task added to the planner.
-**TaskX** prints "a" and then yields saving their state, next the scheduler activates **TaskY**, printing "1" and also, yields saving their state. Next, **TaskX** will be activated again but here, **TaskX** will resume their execution after the last yield, so **TaskX** will print "b". The same behavior occurs, when **TaskY** being activated next, and it will print "2". According to the task scheduling, this will be repeated until indefinitely.
+**TaskX** prints "a" and then yields saving their state, next the scheduler activates **TaskY**, printing "1" and also, yields saving their state. Next, **TaskX** will be activated again but here, **TaskX** will resume their execution after the last yield, so **TaskX** will print "b". The same behavior occurs, when **TaskY** being activated next and it will print "2". According to the task scheduling, this will be repeated indefinitely.
 
 ```c
 #include <stdio.h>
