@@ -405,7 +405,7 @@ void qReleaseSchedule(void)
 
 # qSetReleaseSchedCallback
 ```c
-void qSetReleaseSchedCallback(qTask_t Identifier, qTaskFcn_t Callback)
+void qSetReleaseSchedCallback(qTaskFcn_t Callback)
 ```
 
 
