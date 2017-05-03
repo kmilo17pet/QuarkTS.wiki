@@ -320,6 +320,8 @@ void CoroutineTask_Callback(qEvent_t eventdata){
 
 ```
 
+Consider the next example, here TaskX and TaskY has been scheduled and both haave a Coroutine behavior. 
+
 ```c
 #include <stdio.h>
 #include <stdlib.h>
@@ -363,4 +365,4 @@ void main(void){
 
 ```
 
-Program Output: a1b2c3a1b2c3a1b2c3a1b2c3.....
+**Program Output**: a1b2c3a1b2c3a1b2c3a1b2c3.....
