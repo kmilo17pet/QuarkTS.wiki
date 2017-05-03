@@ -321,6 +321,10 @@ void CoroutineTask_Callback(qEvent_t eventdata){
 ```
 
 ```c
+#include "QuarkTS.h"
+
+qTask_t TaskX, TaskY;
+
 void TaskX_Callback(qEvent_t Data){
     qCoroutineBegin{
         printf("a");
@@ -341,7 +345,18 @@ void TaskY_Callback(qEvent_t Data){
     }qCoroutineEnd;    
 }
 
-int main(void){
-
+void interrupt OnTimerInterrupt(){ //hardware specific code
+    qISRHandler(); // 
 }
+
+void main(void){
+    HardwareSetup();  //hardware specific code
+    Configure_Periodic_Timer_Interrupt_10ms(); // hardware specific code
+    qSetup(0.01, NULL, 10); 
+    qCreateTask(TaskX, TaskX_Callback, HIGH_Priority, TIME_INMEDIATE, PERIODIC, ENABLE, NULL);
+    qCreateTask(TaskY, TaskY_Callback, HIGH_Priority, TIME_INMEDIATE, PERIODIC, ENABLE, NULL);
+    qSchedule();
+    for(;;){}
+}
+
 ```
