@@ -362,3 +362,5 @@ void main(void){
 }
 
 ```
+
+Program Output: a1b2c3a1b2c3a1b2c3a1b2c3.....
