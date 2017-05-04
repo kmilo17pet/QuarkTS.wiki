@@ -137,6 +137,8 @@ Note 2: Asynchronous triggers do not affect the iteration counter.
 
 * **USERDATA** - Represents the task arguments. All arguments must be passed by reference and cast to (void *). Only one argument is allowed, so, for multiple arguments, create a structure that contains all of the arguments and pass a pointer to that structure. 
 
+### Return value:
+Returns 0 on successs, otherwise returns -1;
 
 Usage Example:
 ```c
