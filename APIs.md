@@ -419,7 +419,7 @@ A unsigned long value containing the number of task activations.
 ```c
 void qIgnoreOverruns(qTask_t Identifier)
 ```
-Disable the task activations when its behind the schedule
+Disable delayed activations when the task is behind the schedule.
 
 ### Parameters:
 
