@@ -353,7 +353,14 @@ Tasks do not remember the number of iteration set initially. After the iteration
 ```c
 void qSetUserData(qTask_t Identifier, void* UserData)
 ```
+Retrieve the task user data
 
+### Parameters:
+
+* **Identifier** - The task node identifier.
+
+### Return value:
+A void pointer to the task user data.
 
 ***
 
@@ -362,6 +369,11 @@ void qSetUserData(qTask_t Identifier, void* UserData)
 ```c
 void qClearTimeElapsed(qTask_t Identifier)
 ```
+Clear the elapsed time of the task. Restart the internal task tick;
+
+### Parameters:
+
+* **Identifier** - The task node identifier.
 
 
 ***
@@ -371,7 +383,14 @@ void qClearTimeElapsed(qTask_t Identifier)
 ```c
 unsigned char qIsEnabled(qTask_t Identifier)
 ```
+Retrieve the enabled/disabled state
 
+### Parameters:
+
+* **Identifier** - The task node identifier.
+
+### Return value:
+True if the task in on Enabled state, otherwise returns false.
 
 ***
 
@@ -380,6 +399,15 @@ unsigned char qIsEnabled(qTask_t Identifier)
 ```c
 unsigned long qGetCycles(qTask_t Identifier)
 ```
+Retrieve the number of task activations.
+
+### Parameters:
+
+* **Identifier** - The task node identifier.
+
+### Return value:
+A unsigned long value containing the number of task activations. 
+
 
 
 ***
@@ -387,8 +415,13 @@ unsigned long qGetCycles(qTask_t Identifier)
 
 # qIgnoreOverruns
 ```c
-void qIgnoreOverruns(qTask_t Identifier, unsigned char Value)
+void qIgnoreOverruns(qTask_t Identifier)
 ```
+Disable the task activations when its behind the schedule
+
+### Parameters:
+
+* **Identifier** - The task node identifier.
 
 
 ***
@@ -398,6 +431,7 @@ void qIgnoreOverruns(qTask_t Identifier, unsigned char Value)
 ```c
 void qReleaseSchedule(void)
 ```
+Disables the QuarkTS scheduling. The main thread will continue after the qSchedule() call.
 
 
 ***
@@ -426,6 +460,8 @@ Set the expiration time for a Stimer. On success, the Stimer gets armed immediat
 - Note 1: The scheduler must be running before using STimers.
 - Note 2: The expiration time should be at least, two times greather than the scheduler-Tick.
 
+### Return value:
+Returns 0 on success, otherwise, returns -1. 
 
 
 ***
@@ -443,7 +479,7 @@ Non-Blocking Stimer check
 
 ### Return value:
 Returns true when Stimer expires, otherwise, returns false. 
-- Note 1: A disarmed STimer also returns false.
+* Note 1: A disarmed STimer also returns false.
 
 
 
@@ -481,6 +517,9 @@ Initializes a finite state machine (FSM).
 * **FailureState** - State performed after a state finish with return status qSM_EXIT_FAILURE. This argument is a pointer to a callback function, returning qSM_Status_t and with a qFSM_t pointer as input argument.
 
 * **UnexpectedState** - State performed after a state finish with return status value between -32766 and 32767. This argument is a pointer to a callback function, returning qSM_Status_t and with a qFSM_t pointer as input argument.
+
+### Return value:
+Returns 0 on successs, otherwise returns -1; 
 
 
 ***
