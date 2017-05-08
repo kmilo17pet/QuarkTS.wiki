@@ -529,15 +529,15 @@ Returns 0 on successs, otherwise returns -1;
 
 # qStateMachine_Run
 ```c
-void qStateMachine_Run(qSM_t FSM, void* UserData)
+void qStateMachine_Run(qSM_t FSM, void* Data)
 ```
 Execute the Finite State Machine (FSM).
 
 ### Parameters:
 
-* **OBJ** - The FSM object.
+* **FSM** - The FSM object.
 
-* **USERDATA** - Represents the FSM arguments. All arguments must be passed by reference and cast to (void *). Only one argument is allowed, so, for multiple arguments, create a structure that contains all of the arguments and pass a pointer to that structure. 
+* **Data** - Represents the FSM arguments. All arguments must be passed by reference and cast to (void *). Only one argument is allowed, so, for multiple arguments, create a structure that contains all of the arguments and pass a pointer to that structure. 
 
 
 ***
