@@ -294,7 +294,7 @@ qSM_Status_t C_State(qSM_t* Machine){
 }
 ```
 
-A state can jump to another by changing the **NextState** field of the FSM pointer. Also, aditional information can be retreived, as the **UserData**, the **PreviousState** and its corresponding **PreviousReturnStatus**.  
+A state can jump to another by changing the **NextState** field of the FSM pointer. Also, aditional information can be retreived, as the **Data**, the **PreviousState** and its corresponding **PreviousReturnStatus**.  
 
 If you have a multiple task environment, you can perform multiple FSMs
 
