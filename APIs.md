@@ -293,7 +293,7 @@ Set/Change the task priority value
 ```c
 void qSetCallback(qTask_t Identifier, qTaskFcn_t Callback)
 ```
-Set/Change the task priority value
+Set/Change the task callback function
 
 ### Parameters:
 
@@ -309,6 +309,7 @@ Set/Change the task priority value
 ```c
 void qEnable(qTask_t Identifier)
 ```
+Enable the task
 
 ### Parameters:
 
@@ -322,6 +323,7 @@ void qEnable(qTask_t Identifier)
 ```c
 void qDisable(qTask_t Identifier)
 ```
+Disable the task
 
 ### Parameters:
 
