@@ -186,6 +186,8 @@ Creates a task defined by **Identifier** that is scheduled with **pValue** Prior
 
 * **USERDATA** - Represents the task arguments. All arguments must be passed by reference and cast to (void *). Only one argument is allowed, so, for multiple arguments, create a structure that contains all of the arguments and pass a pointer to that structure. 
 
+### Return value:
+Returns 0 on successs, otherwise returns -1;
 
 ***
 
@@ -445,6 +447,11 @@ Disables the QuarkTS scheduling. The main thread will continue after the qSchedu
 ```c
 void qSetReleaseSchedCallback(qTaskFcn_t Callback)
 ```
+Set/Change the scheduler release callback function
+
+### Parameters:
+
+* **Callback** - A pointer to a void callback method with a qEvent_t parameter as input argument.
 
 
 ***
@@ -454,7 +461,7 @@ void qSetReleaseSchedCallback(qTaskFcn_t Callback)
 ```c
 int qSTimerSet(qSTimer_t OBJ, qTime_t Time)
 ```
-Set the expiration time for a Stimer. On success, the Stimer gets armed immediately 
+Set the expiration time for a STimer . On success, the STimer gets armed immediately 
 
 ### Parameters:
 
@@ -482,7 +489,7 @@ Non-Blocking Stimer check
 * **OBJ** - The STimer object.
 
 ### Return value:
-Returns true when Stimer expires, otherwise, returns false. 
+Returns true when STimer expires, otherwise, returns false. 
 * Note 1: A disarmed STimer also returns false.
 
 
@@ -516,11 +523,11 @@ Initializes a finite state machine (FSM).
 
 * **InitState** - The first state to be performed. This argument is a pointer to a callback function, returning qSM_Status_t and with a qFSM_t pointer as input argument.
 
-* **SuccessState** - State performed after a state finish with return status qSM_EXIT_SUCCESS. This argument is a pointer to a callback function, returning qSM_Status_t and with a qFSM_t pointer as input argument.
+* **SuccessState** - State performed after a state finish with return status qSM_EXIT_SUCCESS. This argument is a pointer to a callback function  with a qFSM_t pointer as input argument.
 
-* **FailureState** - State performed after a state finish with return status qSM_EXIT_FAILURE. This argument is a pointer to a callback function, returning qSM_Status_t and with a qFSM_t pointer as input argument.
+* **FailureState** - State performed after a state finish with return status qSM_EXIT_FAILURE. This argument is a pointer to a callback function with a qFSM_t pointer as input argument.
 
-* **UnexpectedState** - State performed after a state finish with return status value between -32766 and 32767. This argument is a pointer to a callback function, returning qSM_Status_t and with a qFSM_t pointer as input argument.
+* **UnexpectedState** - State performed after a state finish with return status value between -32766 and 32767. This argument is a pointer to a callback function with a qFSM_t pointer as input argument.
 
 ### Return value:
 Returns 0 on successs, otherwise returns -1; 
