@@ -4,7 +4,7 @@
 * [qSchedule](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qschedule)
 * [qReleaseSchedule](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qreleaseschedule)
 * [qReleaseScheduleCallback](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qsetreleaseschedcallback)
-
+* [qSetInterruptsED](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qsetinterruptsed)
 ### Task creation
 * [qCreateTask](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qcreatetask)
 * [qCreateEventTask](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qcreateeventtask)
@@ -108,6 +108,17 @@ Execute the task-scheduler algorithm. It must be called once, after all tasks ar
 
 
 ***
+
+# qSetInterruptsED
+```c
+void qCreateTask(void (*Enabler)(void), void (*Disabler)(void))
+```
+Set the hardware-specific code for global interrupt enable/disable. Setting this allows you push Interrupt-safe data in the priority queue with _qQueueEvent_
+
+### Parameters:
+
+* **Enabler** - The function with hardware specific code that enables interrupts.
+* **Disabler** - The function with hardware specific code that disables interrupts.
 
 
 # qCreateTask
