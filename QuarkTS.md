@@ -128,6 +128,8 @@ Any queue extraction, involves an activation to the asociated task and the extra
 
 ![](https://sites.google.com/site/grupoicaro/event_cooperative_queue.png?attredirects=0&d=1)
 
+Note: If your application notifies interrupt-based events using the priority-queue, you must setup the scheduler using [qSetInterruptsED](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qsetinterruptsed)
+
 ## How to use?
 Unpack the source files (QuarkTS.h, QuarkTS.c) and copy it into your project folder. Then include the header file and setup the instance of QuarkTS using the [qSetup](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qsetup) function inside the main thread,
 by adding the following code at the top of your main source file:
