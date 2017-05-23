@@ -23,6 +23,8 @@ Is a simple [non-Preemtive](https://en.wikipedia.org/wiki/Cooperative_multitaski
 
 The most significant feature of the QuarkTS tasks is that they are NOT preemptable. Once a task starts its execution, it 'owns' the CPU in Base Level (non-Interrupt) until it returns. In other words, except when the CPU is servicing an interrupt in interrupt-level, the CPU will be executing the task until returns, then, the control back to the task-scheduler. This has, however, significant benefits: you don't need to worry about concurrency inside the callback method, since only one callback method runs at a time, and could not be interrupted. All resources are yours for that period of time, no one can switch the value of variables (except interrupt functions of course...). It is a stable and predictable environment, and it helps a lot with writing stable code.
 
+Note: QuarkTS has no direct hardware dependencies, so it is portable to many platforms.
+
 ### Timing approach
 QuarkTS uses a Time-Triggered Co-operative (TTC) approach (also called [TTA](https://en.wikipedia.org/wiki/Time-triggered_architecture)), in which the tasks are triggered by comparing the corresponding task-time, with a monotonic real-time clock. To meet the real-time requirements, the clock must be fed with a constant tick generated with a periodic background timer. 
 Following the previous specification, is required to configure a hardware timer, such that it generates an interrupt at the desired frequency (at least *F ≥ 20Hz*).  After the Interrupt Service Routine (ISR) has been implemented using the platform dependent code, the [qISRHandler](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qisrhandler) API must be called inside.
