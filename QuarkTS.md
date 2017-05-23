@@ -390,3 +390,4 @@ Features:
 - STimers uses the same QuarkTS clock source, so the time resolution depends of the base-time established in the scheduler when using qSetup
 - Provides a non-blocking equivalent to delay function.
 - Each STimer encapsulate its own expiration (timeout) time.
+- Provides elapsed time and remaining time APIs.
