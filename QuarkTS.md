@@ -15,6 +15,7 @@
 * [Additional tools](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#additional-tools)
     * [Quark Finite State Machines (QFSM)](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#quark-finite-state-machines-qfsm)
     * [Task Coroutines](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#task-with-coroutine-behavior)
+    * [STimers](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#stimers)
 * [APIS](https://github.com/kmilo17pet/QuarkTS/wiki/APIs)
 
 ## What is QuarkTS? 
