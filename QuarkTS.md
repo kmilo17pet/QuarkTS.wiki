@@ -12,6 +12,7 @@
         * [Dequeue (Queue extraction)](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#dequeue-queue-extraction)
 * [How to use?](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#how-to-use)
     * [Programming style example](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#programing-style-example)
+* [Additional tools](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#additional-tools)
     * [Quark Finite State Machines (QFSM)](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#quark-finite-state-machines-qfsm)
     * [Task Coroutines](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#task-with-coroutine-behavior)
 * [APIS](https://github.com/kmilo17pet/QuarkTS/wiki/APIs)
