@@ -45,10 +45,10 @@
 # qSetup
 
 ```c
-void qSetup(qTime_t ISRTick, qTaskFcn_t IDLE_Callback, unsigned char QueueSize)
+void qSetup(qTime_t ISRTick, qTaskFcn_t IDLE_Callback, uint8_t QueueSize)
 ```
 
-Task Scheduler Setup. This function is required and must be called once in the application main thread befone any tasks creation.
+Task Scheduler Setup. This function is mandatory and must be called once in the application main thread befone any tasks creation.
 
 ### Parameters:
 
@@ -80,7 +80,7 @@ void main(void){
 ```c
 void qISRHandler(void)
 ```
-Feed the scheduler tick and triggers time-elapsed tasks. This function is required, and must be called once inside the dedicated timer interrupt service routine. 
+Feed the scheduler tick and triggers time-elapsed tasks. This function is mandatory, and must be called once inside the dedicated timer interrupt service routine. 
 
 Usage Example:
 ```c
