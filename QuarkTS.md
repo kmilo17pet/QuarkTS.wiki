@@ -55,7 +55,7 @@ void UserTask_Callback(qEvent_t eventdata){
 ```
 The task callback is defined as a function that returns void and takes a **qEvent_t** data structure as its only parameter (This input argument can be used get event information).
 
-**Note:** All the QuarkTS tasks must ensure their completion to return the CPU control back to the scheduler, otherwise, the scheduler will hold the execution-state for that task, preventing the activation of other scheduled tasks.
+**Note:** _All the QuarkTS tasks must ensure their completion to return the CPU control back to the scheduler, otherwise, the scheduler will hold the execution-state for that task, preventing the activation of other scheduled tasks._
 
 ### Event data
 In a multitasking environment, when the level of interaction of the tasks is high, it is necessary to know the information of the event that triggered the task. Such information can be found inside the **qEvent_t** structure.
@@ -114,9 +114,9 @@ Applications existing in heavy environments, like handling multiple peripherals 
 ### Simple send
 This event can be triggered calling the [qSendEvent](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qsendevent).
 This method marks the task as ready for execution, therefore, the planner launch the task immediately according to the execution chain.
-**Note:** Sending simple events using qSendEvent is interrupt-safe, however, this only catch one event per task because
-qSendEvent overwrites the trigger and the event asociated data.
-So, if your applications notifies multiple events to the same task simultaneus, try usign the priority-queue with qQueueEvent.
+**Note:** _Sending simple events using [qSendEvent](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qsendevent) is interrupt-safe, however, this only catch one event per task because_
+_[qSendEvent](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qsendevent) overwrites the trigger and the event asociated data._
+_So, if your applications notifies multiple events to the same task simultaneus, try usign the priority-queue with [qQueueEvent](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qqueueevent)._
 
 ### Dequeue (Queue extraction)
 QuarkTs provides an event based approach for cooperative multitasking using a FIFO priority queue.
@@ -135,7 +135,7 @@ Any queue extraction, involves an activation to the asociated task and the extra
 
 ![](https://sites.google.com/site/grupoicaro/event_cooperative_queue.png?attredirects=0&d=1)
 
-**Note:** If your application notifies interrupt-based events using the priority-queue, you must setup the scheduler using [qSetInterruptsED](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qsetinterruptsed)
+**Note:** _If your application notifies interrupt-based events using the priority-queue, you must setup the scheduler using [qSetInterruptsED](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qsetinterruptsed)_
 
 ## How to use?
 Unpack the source files (QuarkTS.h, QuarkTS.c) and copy it into your project folder. Then include the header file and setup the instance of QuarkTS using the [qSetup](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qsetup) function inside the main thread,
