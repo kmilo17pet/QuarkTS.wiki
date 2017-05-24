@@ -158,7 +158,7 @@ void main(void){
 
 ```
 
-**Note:** the fuction  [qSetup](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qsetup)  must be called before any interaction with the scheduler.
+**Note:** _the fuction  [qSetup](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qsetup)  must be called before any interaction with the scheduler._
 
 Now you can add a task by simply call the function [qCreateTask](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qcreatetask)
 
