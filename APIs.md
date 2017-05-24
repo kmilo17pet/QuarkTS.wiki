@@ -398,7 +398,7 @@ Clear the elapsed time of the task. Restart the internal task tick;
 
 # qIsEnabled
 ```c
-unsigned char qIsEnabled(qTask_t Identifier)
+qBool_t qIsEnabled(qTask_t Identifier)
 ```
 Retrieve the enabled/disabled state
 
@@ -491,7 +491,7 @@ Returns 0 on success, otherwise, returns -1.
 
 # qSTimerExpired
 ```c
-unsigned char qSTimerExpired(qSTimer_t OBJ)
+qBool_t qSTimerExpired(qSTimer_t OBJ)
 ```
 Non-Blocking Stimer check
 
