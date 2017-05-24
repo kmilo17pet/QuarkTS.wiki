@@ -23,7 +23,7 @@ Is a simple [non-Preemtive](https://en.wikipedia.org/wiki/Cooperative_multitaski
 
 The most significant feature of the QuarkTS tasks is that they are NOT preemptable. Once a task starts its execution, it 'owns' the CPU in Base Level (non-Interrupt) until it returns. In other words, except when the CPU is servicing an interrupt in interrupt-level, the CPU will be executing the task until returns, then, the control back to the task-scheduler. This has, however, significant benefits: you don't need to worry about concurrency inside the callback method, since only one callback method runs at a time, and could not be interrupted. All resources are yours for that period of time, no one can switch the value of variables (except interrupt functions of course...). It is a stable and predictable environment, and it helps a lot with writing stable code.
 
-Note: QuarkTS has no direct hardware dependencies, so it is portable to many platforms.
+**Note:** QuarkTS has no direct hardware dependencies, so it is portable to many platforms.
 
 ### Timing approach
 QuarkTS uses a Time-Triggered Co-operative (TTC) approach (also called [TTA](https://en.wikipedia.org/wiki/Time-triggered_architecture)), in which the tasks are triggered by comparing the corresponding task-time, with a monotonic real-time clock. To meet the real-time requirements, the clock must be fed with a constant tick generated with a periodic background timer. 
@@ -55,7 +55,7 @@ void UserTask_Callback(qEvent_t eventdata){
 ```
 The task callback is defined as a function that returns void and takes a **qEvent_t** data structure as its only parameter (This input argument can be used get event information).
 
-Note: All the QuarkTS tasks must ensure their completion to return the CPU control back to the scheduler, otherwise, the scheduler will hold the execution-state for that task, preventing the activation of other scheduled tasks.
+**Note:** All the QuarkTS tasks must ensure their completion to return the CPU control back to the scheduler, otherwise, the scheduler will hold the execution-state for that task, preventing the activation of other scheduled tasks.
 
 ### Event data
 In a multitasking environment, when the level of interaction of the tasks is high, it is necessary to know the information of the event that triggered the task. Such information can be found inside the **qEvent_t** structure.
@@ -114,7 +114,7 @@ Applications existing in heavy environments, like handling multiple peripherals 
 ### Simple send
 This event can be triggered calling the [qSendEvent](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qsendevent).
 This method marks the task as ready for execution, therefore, the planner launch the task immediately according to the execution chain.
-Note: Sending simple events using qSendEvent is interrupt-safe, however, this only catch one event per task because
+**Note:** Sending simple events using qSendEvent is interrupt-safe, however, this only catch one event per task because
 qSendEvent overwrites the trigger and the event asociated data.
 So, if your applications notifies multiple events to the same task simultaneus, try usign the priority-queue with qQueueEvent.
 
@@ -135,7 +135,7 @@ Any queue extraction, involves an activation to the asociated task and the extra
 
 ![](https://sites.google.com/site/grupoicaro/event_cooperative_queue.png?attredirects=0&d=1)
 
-Note: If your application notifies interrupt-based events using the priority-queue, you must setup the scheduler using [qSetInterruptsED](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qsetinterruptsed)
+**Note:** If your application notifies interrupt-based events using the priority-queue, you must setup the scheduler using [qSetInterruptsED](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qsetinterruptsed)
 
 ## How to use?
 Unpack the source files (QuarkTS.h, QuarkTS.c) and copy it into your project folder. Then include the header file and setup the instance of QuarkTS using the [qSetup](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qsetup) function inside the main thread,
@@ -158,7 +158,7 @@ void main(void){
 
 ```
 
-Note: the fuction  [qSetup](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qsetup)  must be called before any interaction with the scheduler.
+**Note:** the fuction  [qSetup](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qsetup)  must be called before any interaction with the scheduler.
 
 Now you can add a task by simply call the function [qCreateTask](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qcreatetask)
 
