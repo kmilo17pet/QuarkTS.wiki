@@ -168,7 +168,7 @@ void main(void){
     TODO: Setup hardware 
      */
     qSetup( 0.005, NULL, 10); //set QuarkTS with a ISR tick of 5ms
-    qCreateTask(MyTask1, MyTask1_Callback, 120, 0.5, PERIODIC, ENABLE, "my task argument");
+    qCreateTask(MyTask1, MyTask1_Callback, 120, 0.5, PERIODIC, qEnabled, "my task argument");
      /*
     TODO: create more task and start the scheduler 
      */
