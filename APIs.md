@@ -21,10 +21,8 @@
 * [qDisable](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qdisable)
 * [qSetSpec](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qsetspec)
 * [qSetUserData](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qsetuserdata)
-* [qClearTimeElapsed](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qcleartimeelapsed)
 * [qIsEnabled](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qisenabled)
 * [qGetCycles](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qgetcycles)
-* [qIgnoreOverruns](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qignoreoverruns)
 ### STimers - Software-based timers
 * [qSTimerSet](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qstimerset)
 * [qSTimerExpired](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qstimerexpired)
@@ -425,20 +423,6 @@ Retrieve the number of task activations.
 ### Return value:
 A unsigned long value containing the number of task activations. 
 
-
-
-***
-
-
-# qIgnoreOverruns
-```c
-void qIgnoreOverruns(qTask_t Identifier)
-```
-Disable delayed activations when the task is behind the schedule.
-
-### Parameters:
-
-* **Identifier** - The task node identifier.
 
 
 ***
