@@ -78,7 +78,7 @@ void main(void){
 ```c
 void qISRHandler(void)
 ```
-Feed the scheduler tick and triggers time-elapsed tasks. This function is mandatory, and must be called once inside the dedicated timer interrupt service routine. 
+Feed the scheduler system tick. This callis mandatory, and must be called once inside the dedicated timer interrupt service routine (ISR). 
 
 Usage Example:
 ```c
