@@ -115,7 +115,7 @@ Set the hardware-specific code for global interrupt enable/disable. Setting this
 
 ### Parameters:
 
-* **Enabler** - The function with hardware specific code that enables and restores interrupts.
+* **Restorer** - The function with hardware specific code that enables and restores interrupts.
 * **Disabler** - The function with hardware specific code that disables interrupts (Optionally can return the interrupt flags).
 
 
