@@ -109,14 +109,14 @@ Execute the task-scheduler algorithm. It must be called once, after all tasks ar
 
 # qSetInterruptsED
 ```c
-void qCreateTask(void (*Enabler)(void), void (*Disabler)(void))
+void qCreateTask(void (*Restorer)(uint32_t), uint32_t(*Disabler)(void))
 ```
 Set the hardware-specific code for global interrupt enable/disable. Setting this allows you push Interrupt-safe data in the priority queue with _qQueueEvent_
 
 ### Parameters:
 
-* **Enabler** - The function with hardware specific code that enables interrupts.
-* **Disabler** - The function with hardware specific code that disables interrupts.
+* **Enabler** - The function with hardware specific code that enables and restores interrupts.
+* **Disabler** - The function with hardware specific code that disables interrupts (Optionally can return the interrupt flags).
 
 
 # qCreateTask
