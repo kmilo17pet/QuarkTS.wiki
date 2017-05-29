@@ -76,7 +76,7 @@ void main(void){
 ```c
 void qSchedulerSysTick(void)
 ```
-Feed the scheduler system tick. This callis mandatory, and must be called once inside the dedicated timer interrupt service routine (ISR). 
+Feed the scheduler system tick. This call is mandatory, and must be called once inside the dedicated timer interrupt service routine (ISR). 
 
 Usage Example:
 ```c
