@@ -29,7 +29,7 @@ The most significant feature of the QuarkTS tasks is that they are NOT preemptab
 
 ### Timing approach
 QuarkTS uses a Time-Triggered Co-operative (TTC) approach (also called [TTA](https://en.wikipedia.org/wiki/Time-triggered_architecture)), in which the tasks are triggered by comparing the corresponding task-time, with a monotonic real-time clock. To meet the real-time requirements, the clock must be fed with a constant tick generated with a periodic background timer. 
-Following the previous specification, is required to configure a hardware timer, such that it generates an interrupt at the desired frequency (at least *F ≥ 20Hz*).  After the Interrupt Service Routine (ISR) has been implemented using the platform dependent code, the [qISRHandler](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qisrhandler) API must be called inside.
+Following the previous specification, is required to configure a hardware timer, such that it generates an interrupt at the desired frequency (at least *F ≥ 20Hz*).  After the Interrupt Service Routine (ISR) has been implemented using the platform dependent code, the [qSchedulerSysTick](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qschedulersystick) API must be called inside.
 It is recommended that the reserved ISR should only by used QuarkTS. Additional code instructions, can significantly increase latency in timed tasks. 
 
 # Tasks
@@ -76,7 +76,7 @@ Every field of the structure are described as follows
    1. *byTimeElapsed* : When the time specified for the task elapsed.
    2. *byPriority*: When the execution chain does, according to the priority value
    3. *byQueueExtraction*: When the scheduler performs extraction of task-associated data at the beginning of the priority-queue.
-   4. *byAsyncEvent*: When the execution chain does, according to a requirement of asynchronous event prompted by *qSendEvent*
+   4. *byAsyncEvent*: When the execution chain does, according to a requirement of asynchronous event prompted by *qTaskSendEvent*
 * **UserData**: Task arguments defined at the time of its creation.
 * **EventData**: Associated data of the event. Only available when the trigger is *byQueueExtraction* or *byAsyncEvent* . Otherwise, this field is NULL.  
 * **FirstCall** :This flag indicates that a task is running for the first time. This flag can be used for data initialization purposes. 
@@ -104,7 +104,7 @@ The following example, illustrates the lifetime of a task scheduled to run 4 ite
 
 ```c
     // ...
-    qCreateTask(ExampleTask, ExampleTask_Callback, MEDIUM_Priority, 2.0, 4, qEnabled, NULL);
+    qSchedulerAddxTask(ExampleTask, ExampleTask_Callback, MEDIUM_Priority, 2.0, 4, qEnabled, NULL);
     // ...
 ```
 ![Timed task example](https://sites.google.com/site/grupoicaro/timed_task_example_3PZ22Z.gif?attredirects=0&d=1)
@@ -114,11 +114,11 @@ Figure 3 – Timed task life time illustration
 Applications existing in heavy environments, like handling multiple peripherals and I/Os, must implement some event model. Events are characterized by changes in the environment at an undetermined time. In embedded systems, "interrupts" is the best method to catch this kind of events. However, sometimes the event-handling requires heavy processing that can overload the ISR and consequently, the system reaches the hang. For this kind of applications, we can assign tasks to handle events that need high processing, taking the notification from the interrupt-level and making the actions in the base-level. 
 
 ### Simple send
-This event can be triggered calling the [qSendEvent](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qsendevent).
+This event can be triggered calling the [qTaskSendEvent](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qtasksendevent).
 This method marks the task as ready for execution, therefore, the planner launch the task immediately according to the execution chain.
-**Note:** _Sending simple events using [qSendEvent](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qsendevent) is interrupt-safe, however, this only catch one event per task because_
-_[qSendEvent](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qsendevent) overwrites the trigger and the event asociated data._
-_So, if your applications notifies multiple events to the same task simultaneus, try usign the priority-queue with [qQueueEvent](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qqueueevent)._
+**Note:** _Sending simple events using [qTaskSendEvent](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qtasksendevent) is interrupt-safe, however, this only catch one event per task because_
+_[qTaskSendEvent](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qtasksendevent) overwrites the trigger and the event asociated data._
+_So, if your applications notifies multiple events to the same task simultaneus, try usign the priority-queue with [qTaskQueueEvent](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qtaskqueueevent)._
 
 ### Dequeue (Queue extraction)
 QuarkTs provides an event based approach for cooperative multitasking using a FIFO priority queue.
@@ -128,7 +128,7 @@ This kind of queue, is somewhat similar to a standard queue, with an important d
 
 QuarkTS always checks  the queue state. If the queue has elements (a data associated with a task), the scheduler algorithm will extract the data and the corresponding task will be launched with the Trigger flag established in *byQueueExtraction*. 
 
-The following image, shows a cooperative environment of 5 tasks. Initially, the scheduler activates TASK-E, then, this task enqueues a string to Task_A and Task_E respectively using the [qQueueEvent](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qqueueevent) function.
+The following image, shows a cooperative environment of 5 tasks. Initially, the scheduler activates TASK-E, then, this task enqueues a string to Task_A and Task_E respectively using the [qtaskQueueEvent](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qtaskqueueevent) function.
 In the next scheduler cycle, the scheduler realizes that the  priority-queue is not empty, generating an activation over the task located at the begining of the queue. In this case, TASK-A will be launched and its respective data("Hi") will be extracted from the queue.
 However, TASK-A also enqueues a string to Task_C and Task_D.
 As mentioned previously, this is a priority-queue, so the scheduler makes a new reordering. In this context, the next queue extraction will be for Task_D, Task_C, and Task_B sequentially. 
@@ -137,10 +137,10 @@ Any queue extraction, involves an activation to the asociated task and the extra
 
 ![](https://sites.google.com/site/grupoicaro/event_cooperative_queue.png?attredirects=0&d=1)
 
-**Note:** _If your application notifies interrupt-based events using the priority-queue, you must setup the scheduler using [qSetInterruptsED](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qsetinterruptsed)_
+**Note:** _If your application notifies interrupt-based events using the priority-queue, you must setup the scheduler using [qSchedulerSetInterruptsED](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qschedulersetinterruptsed)_
 
 ## How to use?
-Unpack the source files (QuarkTS.h, QuarkTS.c) and copy it into your project folder. Then include the header file and setup the instance of QuarkTS using the [qSetup](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qsetup) function inside the main thread,
+Unpack the source files (QuarkTS.h, QuarkTS.c) and copy it into your project folder. Then include the header file and setup the instance of QuarkTS using the [qSchedulerSetup](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qschedulersetup) function inside the main thread,
 by adding the following code at the top of your main source file:
 
 File: **main.c**
@@ -152,7 +152,7 @@ File: **main.c**
 void main(void){
     HardwareSetup();  //hardware specific code
     Configure_Periodic_Timer_Interrupt_1ms(); // hardware specific code
-    qSetup(TIMER_TICK, IdleTask_Callback, 10); 
+    qSchedulerSetup(TIMER_TICK, IdleTask_Callback, 10); 
     /*
     TODO: add Tasks and start the scheduler
     */
@@ -160,9 +160,9 @@ void main(void){
 
 ```
 
-**Note:** _the fuction  [qSetup](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qsetup)  must be called before any interaction with the scheduler._
+**Note:** _the fuction  [qSchedulerSetup](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qschedulersetup)  must be called before any interaction with the scheduler._
 
-Now you can add a task by simply call the function [qCreateTask](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qcreatetask)
+Now you can add a task by simply call the function [qSchedulerAddxTask](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qscheduleraddxtask)
 
 
 ### Programing style example
@@ -226,18 +226,18 @@ File: **main.c**
 #include "MyAppTasks.h"
 
 void interrupt OnTimerInterrupt(){ //hardware specific code
-    qISRHandler(); // 
+    qSchedulerSysTick(); // 
 }
 
 void main(void){
     HardwareSetup();  //hardware specific code
     Configure_Periodic_Timer_Interrupt_10ms(); // hardware specific code
-    qSetup(0.01, IdleTask_Callback, 10); 
-    qCreateTask(HardwareCheckTask, HardwareCheckTask_Callback, 120, 0.25, PERIODIC, qEnabled, NULL);
-    qCreateTask(SignalAnalisysTask, SignalAnalisysTask_Callback, HIGH_Priority, 0.1, 200, qEnabled, NULL);
-    qCreateEventTask(CheckUserEventsTask, CheckUserEventsTask_Callback, MEDIUM_Priority, NULL); 
-    qCreateTask(CommunicationTask, CommunicationTask_Callback, HIGH_Priority, TIME_INMEDIATE, PERIODIC, qEnabled, NULL);
-    qSchedule();
+    qSchedulerSetup(0.01, IdleTask_Callback, 10); 
+    qSchedulerAddxTask(HardwareCheckTask, HardwareCheckTask_Callback, 120, 0.25, PERIODIC, qEnabled, NULL);
+    qSchedulerAddxTask(SignalAnalisysTask, SignalAnalisysTask_Callback, HIGH_Priority, 0.1, 200, qEnabled, NULL);
+    qSchedulerAddeTask(CheckUserEventsTask, CheckUserEventsTask_Callback, MEDIUM_Priority, NULL); 
+    qSchedulerAddxTask(CommunicationTask, CommunicationTask_Callback, HIGH_Priority, TIME_INMEDIATE, PERIODIC, qEnabled, NULL);
+    qSchedulerRun();
     for(;;){}
 }
 
