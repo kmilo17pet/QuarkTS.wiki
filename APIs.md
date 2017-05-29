@@ -219,7 +219,7 @@ void main(void){
 ```c
 int qSchedulerAddeTask(qTask_t *Task, qTaskFcn_t Callback, qPriority_t pValue, void* USERDATA)
 ```
-Add a task to the scheduling scheme. The task is scheduled with **pValue** Priority, executing **Callback** method on every pass. This API creates a task with qDisabled state by default , so this task will be oriented to be executed only, when asynchronous events occurs. However, this behavior can be changed in execution time using *qTaskSetTime* or *qTaskSetIterations*.
+Add a task to the scheduling scheme. The task is scheduled with **pValue** Priority, executing **Callback** method on every pass. This API creates a task with qDisabled state by default , so this task will be oriented to be executed only, when asynchronous events occurs. However, this behavior can be changed in execution time using [qTaskSetTime](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qtasksettime) or [qTaskSetIterations](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qtasksetiterations).
 
 ### Parameters:
 
