@@ -366,16 +366,16 @@ void TaskY_Callback(qEvent_t Data){
 }
 
 void interrupt OnTimerInterrupt(){ //hardware specific code
-    qISRHandler(); // 
+    qSchedulerSysTick(); // 
 }
 
 void main(void){
     HardwareSetup();  //hardware specific code
     Configure_Periodic_Timer_Interrupt_10ms(); // hardware specific code
-    qSetup(0.01, NULL, 10); 
-    qCreateTask(TaskY, TaskY_Callback, HIGH_Priority, TIME_INMEDIATE, PERIODIC, qEnabled, NULL);
-    qCreateTask(TaskX, TaskX_Callback, HIGH_Priority, TIME_INMEDIATE, PERIODIC, qEnabled, NULL);    
-    qSchedule();
+    qSchedulerSetup(0.01, NULL, 10); 
+    qSchedulerAddxTask(TaskY, TaskY_Callback, HIGH_Priority, TIME_INMEDIATE, PERIODIC, qEnabled, NULL);
+    qSchedulerAddxTask(TaskX, TaskX_Callback, HIGH_Priority, TIME_INMEDIATE, PERIODIC, qEnabled, NULL);    
+    qSchedulerRun();
     for(;;){}
 }
 
