@@ -417,7 +417,7 @@ A unsigned long value containing the number of task activations.
 
 # qSTimerSet
 ```c
-int qSTimerSet(qSTimer_t *obj, qTime_t Time)
+qBool_t qSTimerSet(qSTimer_t *obj, qTime_t Time)
 ```
 Set the expiration time for a STimer . On success, the STimer gets armed immediately 
 
@@ -430,7 +430,7 @@ Set the expiration time for a STimer . On success, the STimer gets armed immedia
 - Note 2: The expiration time should be at least, two times greather than the scheduler-Tick.
 
 ### Return value:
-Returns 0 on success, otherwise, returns -1. 
+Returns qFalse on success, otherwise, returns qError. 
 
 
 ***
@@ -447,8 +447,8 @@ Non-Blocking Stimer check
 * **obj** - A pointer to the STimer object.
 
 ### Return value:
-Returns true when STimer expires, otherwise, returns false. 
-* Note 1: A disarmed STimer also returns false.
+Returns qTrue when STimer expires, otherwise, returns qFalse. 
+* Note 1: A disarmed STimer also returns qFalse.
 
 
 
