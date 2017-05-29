@@ -471,13 +471,13 @@ Disarms the Stimer
 
 # qStateMachine_Init
 ```c
-int qStateMachine_Init(qSM_t FSM, qSM_State_t InitState, qSM_State_t SuccessState, qSM_State_t FailureState, qSM_State_t UnexpectedState);
+int qStateMachine_Init(qSM_t *obj, qSM_State_t InitState, qSM_State_t SuccessState, qSM_State_t FailureState, qSM_State_t UnexpectedState);
 ```
 Initializes a finite state machine (FSM).
 
 ### Parameters:
 
-* **OBJ** - The FSM object.
+* **obj** - a pointer to the FSM object.
 
 * **InitState** - The first state to be performed. This argument is a pointer to a callback function, returning qSM_Status_t and with a qFSM_t pointer as input argument.
 
@@ -496,13 +496,13 @@ Returns 0 on successs, otherwise returns -1;
 
 # qStateMachine_Run
 ```c
-void qStateMachine_Run(qSM_t FSM, void* Data)
+void qStateMachine_Run(qSM_t *obj, void* Data)
 ```
 Execute the Finite State Machine (FSM).
 
 ### Parameters:
 
-* **FSM** - The FSM object.
+* **obj** - a pointer to the FSM object.
 
 * **Data** - Represents the FSM arguments. All arguments must be passed by reference and cast to (void *). Only one argument is allowed, so, for multiple arguments, create a structure that contains all of the arguments and pass a pointer to that structure. 
 
