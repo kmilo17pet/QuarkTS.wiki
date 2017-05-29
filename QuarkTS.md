@@ -128,7 +128,7 @@ This kind of queue, is somewhat similar to a standard queue, with an important d
 
 QuarkTS always checks  the queue state. If the queue has elements (a data associated with a task), the scheduler algorithm will extract the data and the corresponding task will be launched with the Trigger flag established in *byQueueExtraction*. 
 
-The following image, shows a cooperative environment of 5 tasks. Initially, the scheduler activates TASK-E, then, this task enqueues a string to Task_A and Task_E respectively using the [qtaskQueueEvent](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qtaskqueueevent) function.
+The following image, shows a cooperative environment of 5 tasks. Initially, the scheduler activates TASK-E, then, this task enqueues a string to Task_A and Task_E respectively using the [qTaskQueueEvent](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qtaskqueueevent) function.
 In the next scheduler cycle, the scheduler realizes that the  priority-queue is not empty, generating an activation over the task located at the begining of the queue. In this case, TASK-A will be launched and its respective data("Hi") will be extracted from the queue.
 However, TASK-A also enqueues a string to Task_C and Task_D.
 As mentioned previously, this is a priority-queue, so the scheduler makes a new reordering. In this context, the next queue extraction will be for Task_D, Task_C, and Task_B sequentially. 
