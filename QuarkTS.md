@@ -139,6 +139,12 @@ Any queue extraction, involves an activation to the asociated task and the extra
 
 **Note:** _If your application notifies interrupt-based events using the priority-queue, you must setup the scheduler using [qSchedulerSetInterruptsED](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qschedulersetinterruptsed)_
 
+### Ring buffer
+A ring buffer is a circular software first-in-first-out (FIFO) queue that uses a single fixed-size buffer as if it were connected end-to-end. This structure lends itself easily to buffering data streams. 
+In general, this kind of queue is used to serialize data between proccess. The serialization allows some elasticity in time between the processes. In many cases, the queue is used as a data buffer in interrupt service routines. This buffer will collect the data so that at some later time another task can fetch the data for further processing. This use case is the single process to process buffering case.
+There is also anoter aplications for ring buffers as   serialize many data streams into one receiving streams (Multiple task to a single task) or viceversa (single task to multiple task)
+
+
 ## How to use?
 Unpack the source files (QuarkTS.h, QuarkTS.c) and copy it into your project folder. Then include the header file and setup the instance of QuarkTS using the [qSchedulerSetup](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qschedulersetup) function inside the main thread,
 by adding the following code at the top of your main source file:
