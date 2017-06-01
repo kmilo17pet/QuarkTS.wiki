@@ -145,6 +145,7 @@ A ring buffer is a circular software first-in-first-out (FIFO) queue that uses a
 In general, this kind of queue is used to serialize data between tasks. The serialization allows some elasticity in time between the task. In many cases, the queue is used as a data buffer in interrupt service routines. This buffer will collect the data so that at some later time another task can fetch the data for further processing. This use case is the single "task to task" buffering case.
 There is also another applications for ring buffers as   serialize many data streams into one receiving streams (Multiple task to a single task) or vice versa (single task to multiple task)
 
+In QuarkTS, ring buffers come with additional functions if they are linked to tasks; in this mode, the buffer can send specific events that can trigger a task activation.
 
 ## How to use?
 Unpack the source files (QuarkTS.h, QuarkTS.c) and copy it into your project folder. Then include the header file and setup the instance of QuarkTS using the [qSchedulerSetup](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qschedulersetup) function inside the main thread,
