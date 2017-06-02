@@ -802,7 +802,7 @@ Allocate the required memory from the specified memory heap. The allocation is r
  
 * **size** - amount of memory to allocate
  
-###Return value:
+### Return value:
  A pointer to allocated memory or null in there is no avaible memory
 
 
