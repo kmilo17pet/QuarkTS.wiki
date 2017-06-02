@@ -34,6 +34,9 @@
 * [qSTimerSet](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qstimerset)
 * [qSTimerExpired](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qstimerexpired)
 * [qSTimerDisarm](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qstimerdisarm)
+* [qSTimerFreeRun](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qstimerfreerun)
+* [qSTimerElapsed](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qstimerelapsed)
+* [qSTimerRemaining](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qstimerremaining)
 ### Finite State machines (FSM)
 * [qStateMachine_Init](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qstatemachine_init)
 * [qStateMachine_Run](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qstatemachine_run)
@@ -543,6 +546,20 @@ Disarms the Stimer
 
 ***
 
+# qSTimerFreeRun
+
+
+***
+
+# qSTimerElapsed
+
+
+***
+
+# qSTimerRemaining
+
+
+***
 
 # qStateMachine_Init
 ```c
