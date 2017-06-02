@@ -22,6 +22,13 @@
 * [qTaskSetData](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qtasksetdata)
 * [qTaskGetCycles](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qtaskgetcycles)
 * [qTaskIsEnabled](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qtaskisenabled)
+* [qTaskLinkRBuffer](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qtasklinkrbuffer)
+### Ring-Buffers
+* [qRBufferInit](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qrbufferinit)
+* [qRBufferEmpty](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qrbufferempty)
+* [qRBufferGetFront](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qrbuffergetfront)
+* [qRBufferPopFront](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qrbufferpopfront)
+* [qRBufferPush](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qrbufferpush)
 ### STimers - Software-based timers
 * [qSTimerSet](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qstimerset)
 * [qSTimerExpired](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qstimerexpired)
@@ -34,10 +41,13 @@
 * [qCoroutineYield](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qcoroutineyield)
 * [qCoroutineRestart](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qcoroutinerestart)
 * [qCoroutineWaitUntil](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qcoroutinewaituntil)
-
-
+### Memory management
+* [qRBufferPush](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qrbufferpush)
+* [qRBufferPush](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qrbufferpush)
 ***
-
+[qMemoryHeapCreate](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qmemoryheapcreate)
+[qMemoryAlloc](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qmemoryalloc)
+[qMemoryFree](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qmemoryfree)
 
 # qSchedulerSetup
 
