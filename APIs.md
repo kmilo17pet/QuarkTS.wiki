@@ -510,7 +510,7 @@ Configures the ring buffer
  
 * **ElementCount** - Max number of elements in the bufffer
 
- - Note: Element_count should be a power of two, or it will only use the next lower power of two
+ > Note: Element_count should be a power of two, or it will only use the next lower power of two
 
 
 ***
