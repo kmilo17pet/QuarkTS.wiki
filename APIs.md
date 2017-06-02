@@ -784,11 +784,36 @@ This macro creates and initilises a memory heap pool. The parameter alloc size s
 ***
 
 # qMemoryAlloc
+```c
+void* qMemoryAlloc(qMemoryPool_t *obj, uint16_t size)
+```
+Allocate the required memory from the specified memory heap. The allocation is rounded to the memory block size.
+ 
+### Parameters:
+
+* **obj** - a pointer to the memory pool object
+ 
+* **size** - amount of memory to allocate
+ 
+###Return value:
+ A pointer to allocated memory or null in there is no avaible memory
 
 
 ***
 
 # qMemoryFree
+```c
+void* qMemoryFree(qMemoryPool_t *obj, void* pmem)
+```
+Free the previously allocated memory by returning it to the specified memory pool.
+ 
+###Parameters:
+
+* **obj** - a pointer to the memory pool object
+ 
+* **pmem** - pointer to the previously allocated memory
+ 
+ > Note: The memory must be returned to the pool from where was allocated
 
 
 ***
