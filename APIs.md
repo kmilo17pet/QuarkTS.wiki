@@ -390,7 +390,7 @@ Enable the task
 ```c
 void qTaskSetUserData(qTask_t *Task, void* UserData)
 ```
-Retrieve the task user data
+Set the task data/argument
 
 ### Parameters:
 
