@@ -465,6 +465,30 @@ A unsigned long value containing the number of task activations.
 
 ***
 
+# qRBufferInit
+
+
+***
+
+# qRBufferEmpty
+
+
+***
+
+# qRBufferGetFront
+
+
+***
+
+# qRBufferPopFront
+
+
+***
+
+# qRBufferPush
+
+
+***
 
 # qSTimerSet
 ```c
