@@ -157,30 +157,30 @@ Set/Change the scheduler release callback function
 
 # qSchedulerAddxTask
 ```c
-int qSchedulerAddxTask(qTask_t *Task, qTaskFcn_t Callback, qPriority_t pValue, qTime_t tValue, qIteration_t iValue, qState_t  InitValue, void* USERDATA)
+int qSchedulerAddxTask(qTask_t *Task, qTaskFcn_t CallbackFcn, qPriority_t Priority, qTime_t Time, qIteration_t nExecutions, qState_t  InitialState, void* arg)
 ```
-Add a task to the scheduling scheme. The task is scheduled to run every **tValue** seconds, **iValue** times and executing **Callback** method on every pass with **pValue** Priority.
+Add a task to the scheduling scheme. The task is scheduled to run every **Time** seconds, **nExecutions** times and executing **CallbackFcn** method on every pass.
 
 ### Parameters:
 
 * **Task** -  A pointer to the task node.
 
-* **Callback** -  A pointer to a void callback method with a qEvent_t parameter as input argument.
+* **CallbackFcn** -  A pointer to a void callback method with a qEvent_t parameter as input argument.
 
-* **pValue** - Task priority Value. [0(min) - 255(max)]
+* **Priority** - Task priority Value. [0(min) - 255(max)]
 
-* **tValue** - Execution interval defined in seconds (floating-point format). For inmediate execution (tValue = *TIME_INMEDIATE*).
+* **Time** - Execution interval defined in seconds (floating-point format). For inmediate execution (Time= *TIME_INMEDIATE*).
 
-* **iValue** - Number of task executions (Integer value).  For indefinite execution (iValue = *PERIODIC* or *INDEFINITE*). 
+* **nExecutions** - Number of task executions (Integer value).  For indefinite execution (nExecutions= *PERIODIC* or *INDEFINITE*). 
 Tasks do not remember the number of iteration set initially. After the iterations are done, internal iteration counter is 0. If you need to perform another set of iterations, you need to set the number of iterations again. 
 
-Note 1: Tasks which performed all their iterations put their own state to **DISABLED**.
+Note 1: Tasks which performed all their iterations put their own state to **qDisabled**.
 
 Note 2: Asynchronous triggers do not affect the iteration counter.
 
-* **InitValue** - Specifies the initial state of the task (*qEnabled* or *qDisabled*).
+* **InitialState** - Specifies the initial state of the task (*qEnabled* or *qDisabled*).
 
-* **USERDATA** - Represents the task arguments. All arguments must be passed by reference and cast to (void *). Only one argument is allowed, so, for multiple arguments, create a structure that contains all of the arguments and pass a pointer to that structure. 
+* **arg** - Represents the task arguments. All arguments must be passed by reference and cast to (void *). Only one argument is allowed, so, for multiple arguments, create a structure that contains all of the arguments and pass a pointer to that structure. 
 
 ### Return value:
 Returns 0 on successs, otherwise returns -1;
@@ -217,19 +217,19 @@ void main(void){
 
 # qSchedulerAddeTask
 ```c
-int qSchedulerAddeTask(qTask_t *Task, qTaskFcn_t Callback, qPriority_t pValue, void* USERDATA)
+int qSchedulerAddeTask(qTask_t *Task, qTaskFcn_t CallbackFcn, qPriority_t Priority, void* arg)
 ```
-Add a task to the scheduling scheme. The task is scheduled with **pValue** Priority, executing **Callback** method on every pass. This API creates a task with qDisabled state by default , so this task will be oriented to be executed only, when asynchronous events occurs. However, this behavior can be changed in execution time using [qTaskSetTime](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qtasksettime) or [qTaskSetIterations](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qtasksetiterations).
+Add a task to the scheduling scheme. The task is scheduled executing **Callback** method when triggered. This API creates a task with qDisabled state by default , so this task will be oriented to be executed only, when asynchronous events occurs. However, this behavior can be changed in execution time using [qTaskSetTime](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qtasksettime) or [qTaskSetIterations](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qtasksetiterations).
 
 ### Parameters:
 
 * **Task** -  A pointer to the task node.
 
-* **Callback** -  A pointer to a void callback method with a qEvent_t parameter as input argument.
+* **CallbackFcn** -  A pointer to a void callback method with a qEvent_t parameter as input argument.
 
-* **pValue** - Task priority Value. [0(min) - 255(max)]
+* **Priority** - Task priority Value. [0(min) - 255(max)]
 
-* **USERDATA** - Represents the task arguments. All arguments must be passed by reference and cast to (void *). Only one argument is allowed, so, for multiple arguments, create a structure that contains all of the arguments and pass a pointer to that structure. 
+* **arg** - Represents the task arguments. All arguments must be passed by reference and cast to (void *). Only one argument is allowed, so, for multiple arguments, create a structure that contains all of the arguments and pass a pointer to that structure. 
 
 ### Return value:
 Returns 0 on successs, otherwise returns -1;
