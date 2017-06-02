@@ -397,7 +397,7 @@ Many times, we don't need such hard real-time precision in our applications. The
 Software Timers (STimers) allows you to properly time multiple events and know when each “STimer” expires meaning that an action is required.
 
 Features:
-- STimers uses the same QuarkTS clock source, so the time resolution depends of the base-time established in the scheduler when using qSetup
+- STimers uses the same QuarkTS clock source, so the time resolution depends of the base-time established in the scheduler when using [qSchedulerSetup](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qschedulersetup)
 - Provides a non-blocking equivalent to delay function.
 - Each STimer encapsulate its own expiration (timeout) time.
 - Provides elapsed time and remaining time APIs.
