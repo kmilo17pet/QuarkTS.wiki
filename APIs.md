@@ -633,3 +633,21 @@ This statement cause the running Coroutine to restart its execution at the place
 qCoroutineWaitUntil(_CONDITION_)
 ```
 Yields until the logical condition being true
+
+
+***
+
+# qMemoryHeapCreate
+
+
+***
+
+#qMemoryAlloc
+
+
+***
+
+#qMemoryFree
+
+
+***
