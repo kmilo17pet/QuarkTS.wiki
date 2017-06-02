@@ -19,7 +19,7 @@
 * [qTaskSetPriority](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qtasksetpriority)
 * [qTaskSetCallback](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qtasksetcallback)
 * [qTaskSetState](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qtasksetstate)
-* [qTaskSetUserData](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qtasksetuserdata)
+* [qTaskSetData](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qtasksetdata)
 * [qTaskGetCycles](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qtaskgetcycles)
 * [qTaskIsEnabled](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qtaskisenabled)
 ### STimers - Software-based timers
@@ -191,7 +191,7 @@ Usage Example:
 
 qTask_t MyTask1;
 
-void MyTask1_Callback(qEvent_t eventadata){
+void MyTask1_Callback(qEvent_t e){
      /*
     TODO: Task code 
      */
@@ -241,7 +241,7 @@ Returns 0 on successs, otherwise returns -1;
 ```c
 int qSchedulerAddSMTask(qTask_t *Task, qPriority_t Priority, qTime_t Time, qSM_t *StateMachine, qSM_State_t InitState, qSM_ExState_t BeforeAnyState, qSM_ExState_t SuccessState, qSM_ExState_t FailureState, qSM_ExState_t UnexpectedState, qState_t InitialTaskState, void *arg)
 ```
-Add a task to the scheduling scheme running a dedicated state-machine. The task is scheduled to run every <Time> seconds in PERIODIC mode. The event info will be available as a generic pointer inside the <Data> field of the qSM_t pointer passed as input argument inside every states.
+Add a task to the scheduling scheme running a dedicated state-machine. The task is scheduled to run every <Time> seconds in PERIODIC mode. The event info will be available as a generic pointer inside the <Data> field of the qSM_t pointer passed as input argument inside every state.
 
 ### Parameters:
 
@@ -386,7 +386,7 @@ Enable the task
 ***
 
 
-# qTaskSetUserData
+# qTaskSetData
 ```c
 void qTaskSetUserData(qTask_t *Task, void* UserData)
 ```
