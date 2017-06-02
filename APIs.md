@@ -592,8 +592,11 @@ Set the expiration time for a STimer . On success, the STimer gets armed immedia
 * **obj** - A pointer to the STimer object.
 
 * **Time** - The expiration time(Must be specified in seconds).
-- Note 1: The scheduler must be running before using STimers.
-- Note 2: The expiration time should be at least, two times greather than the scheduler-Tick.
+
+> Note 1: The scheduler must be running before using STimers.
+
+> Note 2: The expiration time should be at least, two times greather than the scheduler-Tick.
+
 
 ### Return value:
 Returns qFalse on success, otherwise, returns qError. 
@@ -614,7 +617,8 @@ Non-Blocking Stimer check
 
 ### Return value:
 Returns qTrue when STimer expires, otherwise, returns qFalse. 
-* Note 1: A disarmed STimer also returns qFalse.
+
+> Note 1: A disarmed STimer also returns qFalse.
 
 
 
@@ -646,13 +650,16 @@ Non-Blocking STimer check with automatic arming
   
 * **Time** - The expiration time(Must be specified in seconds).
     > Note 1: The scheduler must be running before using STimers.
-    > Note 2: The expiration time should be at least, two times greather than  
-              the scheduler-Tick.
+ 
+    > Note 2: The expiration time should be at least, two times greather than the scheduler-Tick.
+ 
     > Note 3: Time parameter is only taken when the STimer is re-armed
   
 ### Return value:
 Returns qTrue when STimer expires, otherwise, returns qFalse.
+  
     > Note 4: A disarmed STimer also returns qFalse.
+  
     > Note 5: After the STimer expiration,  qSTimerFreeRun re-arms the STimer
 
 
