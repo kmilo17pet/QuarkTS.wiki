@@ -460,7 +460,7 @@ Links the Task with a Ring Buffer.
 
 * **RingBuffer** - A pointer to a Ring Buffer object
 
-* **Mode** -  Linking mode. This implies the event that will trigger the task The one of the following available modes:
+* **Mode** -  Linking mode. This implies the event that will trigger the task according to one of the following modes:
 
 > RB_AUTOPOP: The task will be triggered if there is elements in the Ring Buffer. Data data will be popped                          automatically in every trigger and will be available in the _EventData_ field of qEvent_t structure.
      
@@ -635,16 +635,57 @@ Disarms the Stimer
 ***
 
 # qSTimerFreeRun
+```c
+unsigned char qSTimerFreeRun(qSTimer_t *obj, qTime_t Time)
+``
+Non-Blocking STimer check with automatic arming
+
+### Parameters:
+
+* **obj** - A pointer to the STimer object.
+  
+* **Time** - The expiration time(Must be specified in seconds).
+    > Note 1: The scheduler must be running before using STimers.
+    > Note 2: The expiration time should be at least, two times greather than  
+              the scheduler-Tick.
+    > Note 3: Time parameter is only taken when the STimer is re-armed
+  
+### Return value:
+Returns qTrue when STimer expires, otherwise, returns qFalse.
+    > Note 4: A disarmed STimer also returns qFalse.
+    > Note 5: After the STimer expiration,  qSTimerFreeRun re-arms the STimer
 
 
 ***
 
 # qSTimerElapsed
+```c
+qTime_t qSTimerElapsed(qSTimer_t *obj)
+``
+Query the elapsed time
+
+### Parameters:
+
+* **obj** - A pointer to the STimer object.
+   
+### Return value:
+The Elapsed time specified in epochs
 
 
 ***
 
 # qSTimerRemaining
+```c
+qTime_t qSTimerRemaining(qSTimer_t *obj)
+``
+Query the remaining time
+
+### Parameters:
+
+* **obj** - A pointer to the STimer object.
+   
+### Return value:
+The remaining time specified in epochs
 
 
 ***
