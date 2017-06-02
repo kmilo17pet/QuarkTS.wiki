@@ -767,6 +767,18 @@ Yields until the logical condition being true
 ***
 
 # qMemoryHeapCreate
+```c
+qMemoryHeapCreate(NAME, N, ALLOC_SIZE)
+```
+This macro creates and initilises a memory heap pool. The parameter alloc size should be of type _qMEM_size_t_.
+
+### Parameters:
+
+* **NAME** - Name of the memory heap pool 
+ 
+* **N** - Number of memory blocks
+ 
+* **ALLOC_SIZE** - Size of each memory block
 
 
 ***
