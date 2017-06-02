@@ -637,7 +637,7 @@ Disarms the Stimer
 # qSTimerFreeRun
 ```c
 unsigned char qSTimerFreeRun(qSTimer_t *obj, qTime_t Time)
-``
+```
 Non-Blocking STimer check with automatic arming
 
 ### Parameters:
@@ -661,7 +661,7 @@ Returns qTrue when STimer expires, otherwise, returns qFalse.
 # qSTimerElapsed
 ```c
 qTime_t qSTimerElapsed(qSTimer_t *obj)
-``
+```
 Query the elapsed time
 
 ### Parameters:
@@ -677,7 +677,7 @@ The Elapsed time specified in epochs
 # qSTimerRemaining
 ```c
 qTime_t qSTimerRemaining(qSTimer_t *obj)
-``
+```
 Query the remaining time
 
 ### Parameters:
