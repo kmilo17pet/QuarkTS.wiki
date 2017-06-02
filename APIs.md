@@ -42,12 +42,12 @@
 * [qCoroutineRestart](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qcoroutinerestart)
 * [qCoroutineWaitUntil](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qcoroutinewaituntil)
 ### Memory management
-* [qRBufferPush](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qrbufferpush)
-* [qRBufferPush](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qrbufferpush)
-***
 [qMemoryHeapCreate](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qmemoryheapcreate)
 [qMemoryAlloc](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qmemoryalloc)
 [qMemoryFree](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qmemoryfree)
+
+
+***
 
 # qSchedulerSetup
 
