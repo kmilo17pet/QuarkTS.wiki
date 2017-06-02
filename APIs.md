@@ -1,7 +1,7 @@
 ### Scheduler Handling
 * [qSchedulerSetup](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qschedulersetup)
 * [qSchedulerSysTick](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qschedulersystick)
-* [qScheduleRun](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qschedulerun)
+* [qSchedulerRun](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qschedulerrun)
 * [qSchedulerRelease](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qschedulerrelease)
 * [qSchedulerSetReleaseCallback](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qschedulersetreleasecallback)
 * [qSchedulerSetInterruptsED](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qschedulersetinterruptsed)
@@ -115,7 +115,9 @@ void main(void){
 ```c
 void qSchedulerRun(void)
 ```
-Execute the task-scheduler algorithm. It must be called once, after all tasks are created.
+Executes the task-scheduler scheme. It must be called once after the taskpool has been defined.
+
+   - Note : qSchedule keeps the application in an infifine loop
 
 
 ***
