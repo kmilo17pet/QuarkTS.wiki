@@ -642,12 +642,12 @@ Yields until the logical condition being true
 
 ***
 
-#qMemoryAlloc
+# qMemoryAlloc
 
 
 ***
 
-#qMemoryFree
+# qMemoryFree
 
 
 ***
