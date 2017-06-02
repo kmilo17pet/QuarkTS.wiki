@@ -442,6 +442,11 @@ True if the task in on Enabled state, otherwise returns false.
 ***
 
 
+# qTaskLinkRBuffer
+
+***
+
+
 # qTaskGetCycles
 ```c
 uint32_t qTaskGetCycles(qTask_t *Task)
