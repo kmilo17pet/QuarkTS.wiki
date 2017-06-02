@@ -576,7 +576,7 @@ Adds an element of data to the ring buffer
 * **data** - a pointer to the element who needs to be added to the ring-buffer
 
 ### Return value:
-Pointer to the data, or NULL if nothing in the list
+qTrue on succesful add, qFalse if not added
 
 
 ***
