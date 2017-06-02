@@ -21,6 +21,7 @@
 * [qTaskSetState](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qtasksetstate)
 * [qTaskSetData](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qtasksetdata)
 * [qTaskGetCycles](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qtaskgetcycles)
+* [qTaskClearTimeElapsed](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qtaskcleartimeelapsed)
 * [qTaskIsEnabled](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qtaskisenabled)
 * [qTaskLinkRBuffer](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qtasklinkrbuffer)
 ### Ring-Buffers
