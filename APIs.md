@@ -67,7 +67,7 @@ Task Scheduler Setup. This function is mandatory and must be called once in the 
 
 * **IDLE_Callback** - Callback function to the Idle Task. To disable the Idle Task functionality, pass NULL as argument.
 
-* **QueueSize**- Size of the priority queue. This argument should be an integer number greater than zero
+* **QueueSize**- Size of the priority queue. This argument should be an integer number greater than zero.
 
 Usage Example:
 ```c
@@ -117,7 +117,7 @@ void qSchedulerRun(void)
 ```
 Executes the task-scheduler scheme. It must be called once after the taskpool has been defined.
 
-   - Note : qSchedule keeps the application in an endless loop
+   - Note : qSchedule keeps the application in an endless loop.
 
 
 ***
@@ -126,7 +126,7 @@ Executes the task-scheduler scheme. It must be called once after the taskpool ha
 ```c
 void qSchedulerSetInterruptsED(void (*Restorer)(uint32_t), uint32_t(*Disabler)(void))
 ```
-Set the hardware-specific code for global interrupt enable/disable. Setting this allows you push Interrupt-safe data in the priority queue with _qTaskQueueEvent_
+Set the hardware-specific code for global interrupt enable/disable. Setting this allows you push Interrupt-safe data in the priority queue with _qTaskQueueEvent_.
 
 ### Parameters:
 
@@ -138,7 +138,7 @@ Set the hardware-specific code for global interrupt enable/disable. Setting this
 ```c
 void qSchedulerSetIdleTask(qTaskFcn_t IDLE_Callback)
 ```
-Establish the IDLE Task Callback
+Establish the IDLE Task Callback.
 
 ### Parameters:
 
@@ -152,7 +152,7 @@ Establish the IDLE Task Callback
 ```c
 void qSchedulerRelease(void)
 ```
-Disables the QuarkTS scheduling. The main thread will continue after the qSchedule() call.
+Disables the QuarkTS scheduling. The main thread will continue after the qSchedulerRun() call.
 
 
 ***
@@ -162,7 +162,7 @@ Disables the QuarkTS scheduling. The main thread will continue after the qSchedu
 ```c
 void qSchedulerSetReleaseCallback(qTaskFcn_t Callback)
 ```
-Set/Change the scheduler release callback function
+Set/Change the scheduler release callback function.
 
 ### Parameters:
 
@@ -244,7 +244,7 @@ Add a task to the scheduling scheme. The task is scheduled executing **Callback*
 
 * **CallbackFcn** -  A pointer to a void callback method with a qEvent_t parameter as input argument.
 
-* **Priority** - Task priority Value. [0(min) - 255(max)]
+* **Priority** - Task priority Value. [0(min) - 255(max)].
 
 * **arg** - Represents the task arguments. All arguments must be passed by reference and cast to (void *). Only one argument is allowed, so, for multiple arguments, create a structure that contains all of the arguments and pass a pointer to that structure. 
 
@@ -263,15 +263,15 @@ Add a task to the scheduling scheme running a dedicated state-machine. The task 
 
 * **Task** -  A pointer to the task node.
 
-* **Priority** - Task priority Value. [0(min) - 255(max)]
+* **Priority** - Task priority Value. [0(min) - 255(max)].
 
 * **Time** - Execution interval defined in seconds (floating-point format). For inmediate execution (Time= *TIME_INMEDIATE*).
 
-* **StateMachine** - A pointer to Finite State-Machine (FSM) object
+* **StateMachine** - A pointer to Finite State-Machine (FSM) object.
 
 * **InitState** - The first state to be performed. This argument is a pointer to a callback function, returning qSM_Status_t and with a qFSM_t pointer as input argument.
 
-* **BeforeAnyState** - A state called before the normal state machine execution. This argument is a pointer to a callback function,  with a qSM_t pointer as input argument..
+* **BeforeAnyState** - A state called before the normal state machine execution. This argument is a pointer to a callback function,  with a qSM_t pointer as input argument.
 
 * **SuccessState** - State performed after a state finish with return status qSM_EXIT_SUCCESS. This argument is a pointer to a callback function  with a qFSM_t pointer as input argument.
 
@@ -327,7 +327,7 @@ Return 0 if the event has been inserted in the queue, or -1 if an error occurred
 ```c
 void qTaskSetTime(qTask_t *Task, qTime_t Value)
 ```
-Set/Change the Task execution interval
+Set/Change the Task execution interval.
 
 ### Parameters:
 
@@ -343,7 +343,7 @@ Set/Change the Task execution interval
 ```c
 void qTaskSetIterations(qTask_t *Task, qIteration_t Value)
 ```
-Set/Change the number of task iterations
+Set/Change the number of task iterations.
 
 ### Parameters:
 
@@ -360,13 +360,13 @@ Tasks do not remember the number of iteration set initially. After the iteration
 ```c
 void qTaskSetPriority(qTask_t *Task, qPriority_t Value)
 ```
-Set/Change the task priority value
+Set/Change the task priority value.
 
 ### Parameters:
 
 * **Task** -  A pointer to the task node.
 
-* **Value** - Priority Value. [0(min) - 255(max)]
+* **Value** - Priority Value. [0(min) - 255(max)].
 
 
 ***
@@ -376,7 +376,7 @@ Set/Change the task priority value
 ```c
 void qTaskSetCallback(qTask_t *Task, qTaskFcn_t Callback)
 ```
-Set/Change the task callback function
+Set/Change the task callback function.
 
 ### Parameters:
 
@@ -392,12 +392,12 @@ Set/Change the task callback function
 ```c
 void qTaskSetState(qTask_t *Task, qState_t State)
 ```
-Enable the task
+Enable or disable the task.
 
 ### Parameters:
 
 * **Task** -  A pointer to the task node.
-* **State** -  qEnabled or qDisabled 
+* **State** -  _qEnabled_ or _qDisabled_.
 
 ***
 
@@ -406,7 +406,7 @@ Enable the task
 ```c
 void qTaskSetUserData(qTask_t *Task, void* UserData)
 ```
-Set the task data/argument
+Set the task data/argument.
 
 ### Parameters:
 
@@ -422,7 +422,7 @@ A void pointer to the task user data.
 ```c
 void qTaskClearTimeElapsed(qTask_t *Task)
 ```
-Clear the elapsed time of the task. Restart the internal task tick;
+Clear the elapsed time of the task (Restart the internal task tick).
 
 ### Parameters:
 
@@ -436,7 +436,7 @@ Clear the elapsed time of the task. Restart the internal task tick;
 ```c
 qBool_t qIsEnabled(qTask_t *Task)
 ```
-Retrieve the enabled/disabled state
+Retrieve the enabled/disabled state.
 
 ### Parameters:
 
@@ -458,11 +458,11 @@ Links the Task with a Ring Buffer.
 
 * **Task** -  A pointer to the task node.
 
-* **RingBuffer** - A pointer to a Ring Buffer object
+* **RingBuffer** - A pointer to a Ring Buffer object.
 
 * **Mode** -  Linking mode. This implies the event that will trigger the task according to one of the following modes:
 
-> RB_AUTOPOP: The task will be triggered if there is elements in the Ring Buffer. Data data will be popped                          automatically in every trigger and will be available in the _EventData_ field of qEvent_t structure.
+> RB_AUTOPOP: The task will be triggered if there is elements in the Ring Buffer. Data data will be popped automatically in every trigger and will be available in the _EventData_ field of qEvent_t structure.
      
 > RB_FULL: the task will be triggered if the Ring Buffer is full. The pointer to the Ring Buffer will be available in the <EventData> field of _qEvent_t_ structure.
 
@@ -471,8 +471,7 @@ Links the Task with a Ring Buffer.
 * **arg** - This argument defines if the Ring buffer will be linked (qLINK) or unlinked (qUNLINK) from the task. If the _RB_COUNT_ mode is specified, this will be the value used to check the element count of the Ring Buffer. A zero value will act as an unlink action. 
 
 ### Return value:
-
-Returns 0 on successs, otherwise returns -1
+Returns 0 on successs, otherwise returns -1.
 
 
 ***
@@ -498,19 +497,19 @@ A unsigned long value containing the number of task activations.
 ```c
 void qRBufferInit(qRBuffer_t *obj, void* DataBlock, uint16_t ElementSize, uint16_t ElementCount)
 ```
-Configures the ring buffer
+Configures the ring buffer.
 
 ### Parameters:
 
-* **obj** - a pointer to the Ring Buffer object
+* **obj** - a pointer to the Ring Buffer object.
  
-* **DataBlock** -  data block or array of data
+* **DataBlock** -  data block or array of data.
 
-* **ElementSize** - size of one element in the data block
+* **ElementSize** - size of one element in the data block.
  
-* **ElementCount** - Max number of elements in the bufffer
+* **ElementCount** - Max number of elements in the bufffer.
 
- > Note: Element_count should be a power of two, or it will only use the next lower power of two
+ > Note: Element_count should be a power of two, or it will only use the next lower power of two.
 
 
 ***
@@ -519,11 +518,11 @@ Configures the ring buffer
 ```c
 qBool_t qRBufferEmpty(qRBuffer_t *obj)
 ```
-Returns the empty/full status of the ring buffer
+Returns the empty/full status of the ring buffer.
 
 ### Parameters:
 
-* **obj** - a pointer to the Ring Buffer object
+* **obj** - a pointer to the Ring Buffer object.
 
 ### Return value:
 qTrue if the ring buffer is empty, qFalse if it is not.
@@ -535,14 +534,14 @@ qTrue if the ring buffer is empty, qFalse if it is not.
 ```c
 void* qRBufferGetFront(qRBuffer_t *obj)
 ```
-Looks at the data from the head of the list without removing it
+Looks at the data from the head of the list without removing it.
 
 ### Parameters:
 
-* **obj** - a pointer to the Ring Buffer object
+* **obj** - a pointer to the Ring Buffer object.
 
 ### Return value:
-Pointer to the data, or NULL if nothing in the list
+Pointer to the data, or NULL if nothing in the list.
 
 
 ***
@@ -555,10 +554,10 @@ Extract the data from the front of the list, and removes it.
 
 ### Parameters:
 
-* **obj** - a pointer to the Ring Buffer object
+* **obj** - a pointer to the Ring Buffer object.
 
 ### Return value:
-Pointer to the data, or NULL if nothing in the list
+Pointer to the data, or NULL if nothing in the list.
 
 
 ***
@@ -567,16 +566,16 @@ Pointer to the data, or NULL if nothing in the list
 ```c
 qBool_t qRBufferPush(qRBuffer_t *obj, void *data)
 ```
-Adds an element of data to the ring buffer
+Adds an element of data to the ring buffer.
 
 ### Parameters:
 
-* **obj** - a pointer to the Ring Buffer object
+* **obj** - a pointer to the Ring Buffer object.
 
-* **data** - a pointer to the element who needs to be added to the ring-buffer
+* **data** - a pointer to the element who needs to be added to the ring-buffer.
 
 ### Return value:
-qTrue on succesful add, qFalse if not added
+qTrue on succesful add, qFalse if not added.
 
 
 ***
@@ -585,7 +584,7 @@ qTrue on succesful add, qFalse if not added
 ```c
 qBool_t qSTimerSet(qSTimer_t *obj, qTime_t Time)
 ```
-Set the expiration time for a STimer . On success, the STimer gets armed immediately 
+Set the expiration time for a STimer . On success, the STimer gets armed immediately .
 
 ### Parameters:
 
@@ -609,7 +608,7 @@ Returns qFalse on success, otherwise, returns qError.
 ```c
 qBool_t qSTimerExpired(qSTimer_t obj)
 ```
-Non-Blocking Stimer check
+Non-Blocking Stimer check.
 
 ### Parameters:
 
@@ -629,7 +628,7 @@ Returns qTrue when STimer expires, otherwise, returns qFalse.
 ```c
 void qSTimerDisarm(qSTimer_t *obj)
 ```
-Disarms the Stimer
+Disarms the Stimer.
 
 ### Parameters:
 
@@ -642,7 +641,7 @@ Disarms the Stimer
 ```c
 unsigned char qSTimerFreeRun(qSTimer_t *obj, qTime_t Time)
 ```
-Non-Blocking STimer check with automatic arming
+Non-Blocking STimer check with automatic arming.
 
 ### Parameters:
 
@@ -653,13 +652,15 @@ Non-Blocking STimer check with automatic arming
  
     > Note 2: The expiration time should be at least, two times greather than the scheduler-Tick.
  
-    > Note 3: Time parameter is only taken when the STimer is re-armed
+    > Note 3: Time parameter is only taken when the STimer is re-armed.
   
 ### Return value:
-Returns qTrue when STimer expires, otherwise, returns qFalse. 
+Returns qTrue when STimer expires, otherwise, returns qFalse.
+
     > Note 4: A disarmed STimer also returns qFalse.
-  
-    > Note 5: After the STimer expiration,  qSTimerFreeRun re-arms the STimer
+
+    > Note 5: After the STimer expiration,  qSTimerFreeRun re-arms the STimer.
+
 
 
 ***
@@ -668,14 +669,14 @@ Returns qTrue when STimer expires, otherwise, returns qFalse.
 ```c
 qTime_t qSTimerElapsed(qSTimer_t *obj)
 ```
-Query the elapsed time
+Query the elapsed time.
 
 ### Parameters:
 
 * **obj** - A pointer to the STimer object.
    
 ### Return value:
-The Elapsed time specified in epochs
+The Elapsed time specified in epochs.
 
 
 ***
@@ -684,14 +685,14 @@ The Elapsed time specified in epochs
 ```c
 qTime_t qSTimerRemaining(qSTimer_t *obj)
 ```
-Query the remaining time
+Query the remaining time.
 
 ### Parameters:
 
 * **obj** - A pointer to the STimer object.
    
 ### Return value:
-The remaining time specified in epochs
+The remaining time specified in epochs.
 
 
 ***
@@ -715,7 +716,7 @@ Initializes a finite state machine (FSM).
 * **UnexpectedState** - State performed after a state finish with return status value between -32766 and 32767. This argument is a pointer to a callback function with a qFSM_t pointer as input argument.
 
 ### Return value:
-Returns 0 on successs, otherwise returns -1; 
+Returns 0 on successs, otherwise returns -1. 
 
 
 ***
@@ -743,7 +744,8 @@ qCoroutineBegin{
   
 }qCoroutineEnd;
 ```
-Defines a Coroutine segment. Only one segment is allowed inside a task;
+Defines a Coroutine segment. Only one segment is allowed inside a task.
+
 The qCoroutineBegin statement is used to declare the starting point of a Coroutine. It should be placed at the start of the function in which the Coroutine runs. qCoroutineEnd declare the end of the Coroutine. It must always be used together with a matching qCoroutineBegin statement.
 
 
@@ -767,7 +769,7 @@ This statement cause the running Coroutine to restart its execution at the place
 ```c
 qCoroutineWaitUntil(_CONDITION_)
 ```
-Yields until the logical condition being true
+Yields until the logical condition being true.
 
 
 ***
@@ -780,11 +782,11 @@ This macro creates and initilises a memory heap pool. The parameter alloc size s
 
 ### Parameters:
 
-* **NAME** - Name of the memory heap pool 
+* **NAME** - Name of the memory heap pool.
  
-* **N** - Number of memory blocks
+* **N** - Number of memory blocks.
  
-* **ALLOC_SIZE** - Size of each memory block
+* **ALLOC_SIZE** - Size of each memory block.
 
 
 ***
@@ -797,12 +799,12 @@ Allocate the required memory from the specified memory heap. The allocation is r
  
 ### Parameters:
 
-* **obj** - a pointer to the memory pool object
+* **obj** - a pointer to the memory pool object.
  
-* **size** - amount of memory to allocate
+* **size** - amount of memory to allocate.
  
 ### Return value:
- A pointer to allocated memory or null in there is no avaible memory
+ A pointer to allocated memory or null in there is no avaible memory.
 
 
 ***
@@ -815,11 +817,11 @@ Free the previously allocated memory by returning it to the specified memory poo
  
 ### Parameters:
 
-* **obj** - a pointer to the memory pool object
+* **obj** - a pointer to the memory pool object.
  
-* **pmem** - pointer to the previously allocated memory
+* **pmem** - pointer to the previously allocated memory.
  
- > Note: The memory must be returned to the pool from where was allocated
+ > Note: The memory must be returned to the pool from where was allocated.
 
 
 ***
