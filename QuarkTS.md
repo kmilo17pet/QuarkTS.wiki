@@ -162,7 +162,7 @@ void main(void){
     Configure_Periodic_Timer_Interrupt_1ms(); // hardware specific code
     qSchedulerSetup(TIMER_TICK, IdleTask_Callback, 10); 
     /*
-    TODO: add Tasks and start the scheduler
+    TODO: add Tasks to the scheduler scheme and run the scheduler
     */
 }
 
@@ -195,31 +195,31 @@ File: **MyAppTasks.c**
 
 qTask_t CommunicationTask, HardwareCheckTask, CheckUserEventsTask, SignalAnalisysTask;
 
-void CommunicationTask_Callback(qEvent_t eventdata){
+void CommunicationTask_Callback(qEvent_t e){
     /*
     TODO: Communication Task code
     */
 }
 
-void HardwareCheckTask_Callback(qEvent_t eventdata){
+void HardwareCheckTask_Callback(qEvent_t e){
     /*
     TODO: Hardware Check Task code
     */
 }
 
-void CheckUserEventsTask_Callback(qEvent_t eventdata){
+void CheckUserEventsTask_Callback(qEvent_t e){
     /*
     TODO: Check User Events Task code
     */
 }
 
-void SignalAnalisysTask_Callback(qEvent_t eventdata){
+void SignalAnalisysTask_Callback(qEvent_t e){
     /*
     TODO: Signal Analisys Task code
     */
 }
 
-void IdleTask_Callback(qEvent_t eventdata){ //this task doesnt need an Identifier
+void IdleTask_Callback(qEvent_t e){ //this task doesnt need an Identifier
     /*
     TODO: Communication Task code
     */
@@ -252,7 +252,7 @@ void main(void){
 ```
 ## Additional tools
 
-### Quark Finite State Machines (QFSM)
+### Quark Finite State Machines (qSM)
 The state machine is one of the fundamental programming patterns. Designers use this aproach frequently for solving complex engineering problems.
 State machines break down the design into a series of finite steps called "states". Each state performs some narrowly defined actions. Events, on the other hand, are the stimuli wich cause the state to move, or produce a transition between states.
 
@@ -260,7 +260,7 @@ Consider this example where "FSM_example_Task" is just a periodic task running a
 Then, the [qStateMachine_Run](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qstatemachine_run) API is called in every task call to handle the FSM.
 
 ```c
-void FSM_example_Task(qEvent_t Data){
+void FSM_example_Task(qEvent_t e){
     static qSM_t mySequence;
     if(Data.FirstCall){
         qStateMachine_Init(mySequence, A_State, mySequence_OK, mySequence_Error, NULL);
@@ -329,7 +329,7 @@ You only need to surround the coroutine body with [qCoroutineBegin](https://gith
 
 ```c
 
-void CoroutineTask_Callback(qEvent_t eventdata){
+void CoroutineTask_Callback(qEvent_t e){
     qCoroutineBegin{                  
         /*
         TODO: Coroutine code
@@ -351,7 +351,7 @@ Since both task have the same priority, **TaskX** will be activated first becaus
 
 qTask_t TaskX, TaskY;
 
-void TaskX_Callback(qEvent_t Data){
+void TaskX_Callback(qEvent_t e){
     qCoroutineBegin{
         printf("a");
         qCoroutineYield;
@@ -362,7 +362,7 @@ void TaskX_Callback(qEvent_t Data){
     }qCoroutineEnd;
 }
 
-void TaskY_Callback(qEvent_t Data){
+void TaskY_Callback(qEvent_t e){
     qCoroutineBegin{
         printf("1");
         qCoroutineYield;
