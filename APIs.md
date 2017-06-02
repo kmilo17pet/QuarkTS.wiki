@@ -656,8 +656,7 @@ Non-Blocking STimer check with automatic arming
     > Note 3: Time parameter is only taken when the STimer is re-armed
   
 ### Return value:
-Returns qTrue when STimer expires, otherwise, returns qFalse.
-  
+Returns qTrue when STimer expires, otherwise, returns qFalse. 
     > Note 4: A disarmed STimer also returns qFalse.
   
     > Note 5: After the STimer expiration,  qSTimerFreeRun re-arms the STimer
@@ -814,7 +813,7 @@ void* qMemoryFree(qMemoryPool_t *obj, void* pmem)
 ```
 Free the previously allocated memory by returning it to the specified memory pool.
  
-###Parameters:
+### Parameters:
 
 * **obj** - a pointer to the memory pool object
  
