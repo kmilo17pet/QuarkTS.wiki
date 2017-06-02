@@ -9,6 +9,7 @@
 ### Adding task to the scheduling scheme
 * [qSchedulerAddxTask](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qscheduleraddxtask)
 * [qSchedulerAddeTask](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qscheduleraddetask)
+* [qSchedulerAddSMTask](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qscheduleraddsmtask)
 ### Task Asyncronous events
 * [qTaskSendEvent](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qtasksendevent)
 * [qTaskQueueEvent](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qtaskqueueevent)
@@ -236,6 +237,40 @@ Returns 0 on successs, otherwise returns -1;
 
 ***
 
+# qSchedulerAddSMTask
+```c
+int qSchedulerAddSMTask(qTask_t *Task, qPriority_t Priority, qTime_t Time, qSM_t *StateMachine, qSM_State_t InitState, qSM_ExState_t BeforeAnyState, qSM_ExState_t SuccessState, qSM_ExState_t FailureState, qSM_ExState_t UnexpectedState, qState_t InitialTaskState, void *arg)
+```
+Add a task to the scheduling scheme running a dedicated state-machine. The task is scheduled to run every <Time> seconds in PERIODIC mode. The event info will be available as a generic pointer inside the <Data> field of the qSM_t pointer passed as input argument inside every states.
+
+### Parameters:
+
+* **Task** -  A pointer to the task node.
+
+* **Priority** - Task priority Value. [0(min) - 255(max)]
+
+* **Time** - Execution interval defined in seconds (floating-point format). For inmediate execution (Time= *TIME_INMEDIATE*).
+
+* **StateMachine** - A pointer to Finite State-Machine (FSM) object
+
+* **InitState** - The first state to be performed. This argument is a pointer to a callback function, returning qSM_Status_t and with a qFSM_t pointer as input argument.
+
+* **BeforeAnyState** - A state called before the normal state machine execution. This argument is a pointer to a callback function,  with a qSM_t pointer as input argument..
+
+* **SuccessState** - State performed after a state finish with return status qSM_EXIT_SUCCESS. This argument is a pointer to a callback function  with a qFSM_t pointer as input argument.
+
+* **FailureState** - State performed after a state finish with return status qSM_EXIT_FAILURE. This argument is a pointer to a callback function with a qFSM_t pointer as input argument.
+
+* **UnexpectedState** - State performed after a state finish with return status value between -32766 and 32767. This argument is a pointer to a callback function with a qFSM_t pointer as input argument.
+
+* **InitialState** - Specifies the initial state of the task (*qEnabled* or *qDisabled*).
+
+* **arg** - Represents the task arguments. All arguments must be passed by reference and cast to (void *). Only one argument is allowed, so, for multiple arguments, create a structure that contains all of the arguments and pass a pointer to that structure. 
+
+### Return value:
+Returns 0 on successs, otherwise returns -1;
+
+***
 
 # qTaskSendEvent
 ```c
