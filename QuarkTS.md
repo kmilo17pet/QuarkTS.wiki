@@ -136,7 +136,7 @@ As mentioned previously, this is a priority-queue, so the scheduler makes a new 
 
 Any queue extraction, involves an activation to the asociated task and the extracted data will be passed as argument to the callback function inside the qEvent_t structure.
 
-![](https://sites.google.com/site/grupoicaro/event_cooperative_queue.png?attredirects=0&d=1)
+![](https://sites.google.com/site/grupoicaro/qtaskqueueevent.jpg?attredirects=0&d=1)
 
 **Note:** _If your application notifies interrupt-based events using the priority-queue, you must setup the scheduler using [qSchedulerSetInterruptsED](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qschedulersetinterruptsed)_
 
