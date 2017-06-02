@@ -126,7 +126,7 @@ Executes the task-scheduler scheme. It must be called once after the taskpool ha
 ```c
 void qSchedulerSetInterruptsED(void (*Restorer)(uint32_t), uint32_t(*Disabler)(void))
 ```
-Set the hardware-specific code for global interrupt enable/disable. Setting this allows you push Interrupt-safe data in the priority queue with _qQueueEvent_
+Set the hardware-specific code for global interrupt enable/disable. Setting this allows you push Interrupt-safe data in the priority queue with _qTaskQueueEvent_
 
 ### Parameters:
 
