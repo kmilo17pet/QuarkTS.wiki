@@ -495,26 +495,88 @@ A unsigned long value containing the number of task activations.
 ***
 
 # qRBufferInit
+```c
+void qRBufferInit(qRBuffer_t *obj, void* DataBlock, uint16_t ElementSize, uint16_t ElementCount)
+```
+Configures the ring buffer
+
+### Parameters:
+
+* **obj** - a pointer to the Ring Buffer object
+ 
+* **DataBlock** -  data block or array of data
+
+* **ElementSize** - size of one element in the data block
+ 
+* **ElementCount** - Max number of elements in the bufffer
+
+ - Note: Element_count should be a power of two, or it will only use the next lower power of two
 
 
 ***
 
 # qRBufferEmpty
+```c
+qBool_t qRBufferEmpty(qRBuffer_t *obj)
+```
+Returns the empty/full status of the ring buffer
+
+### Parameters:
+
+* **obj** - a pointer to the Ring Buffer object
+
+### Return value:
+qTrue if the ring buffer is empty, qFalse if it is not.
 
 
 ***
 
 # qRBufferGetFront
+```c
+void* qRBufferGetFront(qRBuffer_t *obj)
+```
+Looks at the data from the head of the list without removing it
+
+### Parameters:
+
+* **obj** - a pointer to the Ring Buffer object
+
+### Return value:
+Pointer to the data, or NULL if nothing in the list
 
 
 ***
 
 # qRBufferPopFront
+```c
+void* qRBufferPopFront(qRBuffer_t *obj)
+```
+Extract the data from the front of the list, and removes it.
+
+### Parameters:
+
+* **obj** - a pointer to the Ring Buffer object
+
+### Return value:
+Pointer to the data, or NULL if nothing in the list
 
 
 ***
 
 # qRBufferPush
+```c
+qBool_t qRBufferPush(qRBuffer_t *obj, void *data)
+```
+Adds an element of data to the ring buffer
+
+### Parameters:
+
+* **obj** - a pointer to the Ring Buffer object
+
+* **data** - a pointer to the element who needs to be added to the ring-buffer
+
+### Return value:
+Pointer to the data, or NULL if nothing in the list
 
 
 ***
