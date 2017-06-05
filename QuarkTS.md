@@ -256,30 +256,14 @@ void main(void){
 The state machine is one of the fundamental programming patterns. Designers use this aproach frequently for solving complex engineering problems.
 State machines break down the design into a series of finite steps called "states". Each state performs some narrowly defined actions. Events, on the other hand, are the stimuli wich cause the state to move, or produce a transition between states.
 
-
-
-Consider this example where "FSM_example_Task" is just a periodic task running at 100mS and handling "mySequence" state machine. Here, the FSM is created and initialized in the first iteration of the task, before running the FSM.
-Then, the [qStateMachine_Run](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qstatemachine_run) API is called in every task call to handle the FSM.
-
-```c
-void FSM_example_Task(qEvent_t e){
-    static qSM_t mySequence;
-    if(Data.FirstCall){
-        qStateMachine_Init(mySequence, A_State, mySequence_OK, mySequence_Error, NULL);
-    }
-    qStateMachine_Run(mySequence, NULL);
-}
-```
-
 The best strategy for running an FSM in QuarkTS, is to assign a task the execution of it exclusively. 
 For this, the [qSchedulerAddSMTask](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qscheduleraddsmtask) API should be used. Here, the task doesnt have a specific callback, instead, the task will evaluate the active state of FSM, and later, all the other possible states in response to events that mark their own transition.
 
-According to the [qSchedulerAddSMTask](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qscheduleraddsmtask) prototype, SMTask will run the mySequense FSM with a rate of 100mS, with "A_State" as the entry state.  
+Consider this example where "FSM_example_Task" is just a periodic task running at 100mS and handling "mySequence" state machine. According to the [qSchedulerAddSMTask](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qscheduleraddsmtask) prototype, "A_State" will be performed as the entry state.  
 
 ```c
-qSchedulerAddSMTask(&SMTask, HIGH_Priority, 0.1, &mySequence, A_State, NULL, NULL, NULL, NULL, qEnabled, "smtask");
+qSchedulerAddSMTask(&FSM_example_Task, HIGH_Priority, 0.1, &mySequence, A_State, NULL, mySequence_OK , mySequence_Error , NULL, qEnabled, NULL);
 ```
-
 In QuarkTS, states must be defined as functions taking a pointer to the FSM, and returning the fininsh status of the state.
 
 ```c
