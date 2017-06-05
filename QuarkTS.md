@@ -256,6 +256,8 @@ void main(void){
 The state machine is one of the fundamental programming patterns. Designers use this aproach frequently for solving complex engineering problems.
 State machines break down the design into a series of finite steps called "states". Each state performs some narrowly defined actions. Events, on the other hand, are the stimuli wich cause the state to move, or produce a transition between states.
 
+
+
 Consider this example where "FSM_example_Task" is just a periodic task running at 100mS and handling "mySequence" state machine. Here, the FSM is created and initialized in the first iteration of the task, before running the FSM.
 Then, the [qStateMachine_Run](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qstatemachine_run) API is called in every task call to handle the FSM.
 
@@ -269,8 +271,16 @@ void FSM_example_Task(qEvent_t e){
 }
 ```
 
-According to the [qStateMachine_Init](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qstatemachine_init) API, "A_State" is the first state to be performed,  
-States must be defined as functions taking a pointer to the FSM, and returning the fininsh status of the state.
+The best strategy for running an FSM in QuarkTS, is to assign a task the execution of it exclusively. 
+For this, the [qSchedulerAddSMTask](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qscheduleraddsmtask) API should be used. Here, the task doesnt have a specific callback, instead, the task will evaluate the active state of FSM, and later, all the other possible states in response to events that mark their own transition.
+
+According to the [qSchedulerAddSMTask](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qscheduleraddsmtask) prototype, SMTask will run the mySequense FSM with a rate of 100mS, with "A_State" as the entry state.  
+
+```c
+qSchedulerAddSMTask(&SMTask, HIGH_Priority, 0.1, &mySequence, A_State, NULL, NULL, NULL, NULL, qEnabled, "smtask");
+```
+
+In QuarkTS, states must be defined as functions taking a pointer to the FSM, and returning the fininsh status of the state.
 
 ```c
 qSM_Status_t Example_State(qSM_t* Machine){
@@ -316,7 +326,6 @@ qSM_Status_t C_State(qSM_t* Machine){
 
 A state can jump to another by changing the **NextState** field of the FSM pointer. Also, aditional information can be retreived, as the **Data**, the **PreviousState** and its corresponding **PreviousReturnStatus**.  
 
-If you have a multiple task environment, you can perform multiple FSMs
 
 ### Task with Coroutine behavior 
 A task with Coroutine-behavior is just a task that allows multiple entry points for suspending and resuming execution at certain locations, this feature can bring benefits by improving the task cooperative scheme, for example, when creating producer-consumer patterns.
