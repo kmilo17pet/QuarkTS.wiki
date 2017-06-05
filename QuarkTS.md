@@ -275,7 +275,7 @@ qSM_Status_t Example_State(qSM_t* Machine){
 }
 ```
 
-The finish status of the State can be _qSM_EXIT_SUCCESS_(-32768), _qSM_EXIT_FAILURE_(-32767) or any other integer value between -32766 and 32767). The finish status can be handled with additional states stablished in the [qStateMachine_Init](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qstatemachine_init) arguments. As you can see in the example,  the  mySequence_OK and  mySequence_Error state where defined for this purpose . (Please read the API documentation).
+The finish status of the State can be _qSM_EXIT_SUCCESS_(-32768), _qSM_EXIT_FAILURE_(-32767) or any other integer value between -32766 and 32767). The finish status can be handled with additional states stablished in the [qSchedulerAddSMTask](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qscheduleraddsmtask) arguments. As you can see in the example,  the  mySequence_OK and  mySequence_Error state where defined for this purpose . (Please read the API documentation).
 
 ```c
 qSM_Status_t A_State(qSM_t* Machine){
