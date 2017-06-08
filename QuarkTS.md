@@ -314,6 +314,7 @@ qSM_Status_t C_State(qSM_t* Machine){
 
 A state can jump to another by changing the **NextState** field of the FSM pointer. Also, aditional information can be retreived, as the **Data**, the **PreviousState** and its corresponding **PreviousReturnStatus**.  
 
+#### Obtain task-EventData from a state machine
 
 ### Task with Coroutine behavior 
 A task with Coroutine-behavior is just a task that allows multiple entry points for suspending and resuming execution at certain locations, this feature can bring benefits by improving the task cooperative scheme, for example, when creating producer-consumer patterns.
