@@ -464,9 +464,9 @@ Links the Task with a Ring Buffer.
 
 > RB_AUTOPOP: The task will be triggered if there is elements in the Ring Buffer. Data data will be popped automatically in every trigger and will be available in the _EventData_ field of qEvent_t structure.
      
-> RB_FULL: the task will be triggered if the Ring Buffer is full. The pointer to the Ring Buffer will be available in the <EventData> field of _qEvent_t_ structure.
+> RB_FULL: the task will be triggered if the Ring Buffer is full. The pointer to the Ring Buffer will be available in the _EventData_ field of _qEvent_t_ structure.
 
-> RB_COUNT: the task will be triggered if the count of elements in the Ring Buffer reach the specified value. The pointer to the RingBuffer will be available in the <EventData> field of _qEvent_t_ structure.
+> RB_COUNT: the task will be triggered if the count of elements in the Ring Buffer reach the specified value. The pointer to the RingBuffer will be available in the _EventData_ field of _qEvent_t_ structure.
  
 * **arg** - This argument defines if the Ring buffer will be linked (qLINK) or unlinked (qUNLINK) from the task. If the _RB_COUNT_ mode is specified, this will be the value used to check the element count of the Ring Buffer. A zero value will act as an unlink action. 
 
