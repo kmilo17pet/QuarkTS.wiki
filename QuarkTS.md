@@ -66,7 +66,7 @@ In a multitasking environment, when the level of interaction of the tasks is hig
 ```c
    typedef struct{
         qTrigger_t Trigger;
-        void *UserData;
+        void *TaskData;
         void *EventData;
         qBool_t FirstCall;
     }qEvent_t;
