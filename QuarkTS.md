@@ -89,7 +89,7 @@ Every field of the structure are described as follows
 # Activation Events
 ## Time elapsed
 Running tasks at pre-determined rates is desirable in many situations, like sensory data acquisition, low-level servoing,
-control loops, action planning and system monitoring.  With QuarkTS, you can schedule tasks at an interval your design demands. When an application consists of several periodic tasks with individual timing constraints, a few points must be taken:
+control loops, action planning and system monitoring.  With QuarkTS, you can schedule tasks at an interval your design demands (at least if the time specification if lower than the scheduler tick). When an application consists of several periodic tasks with individual timing constraints, a few points must be taken:
 * When the time interval of a task has elapsed, the scheduler triggers an event that generates its execution (*byTimeElapsed*) (see Figure 1). 
 * If a task has a finite number iterations, the scheduler will disable the task when the  number of iterations 
 reaches the programed value.
