@@ -73,7 +73,7 @@ In a multitasking environment, when the level of interaction of the tasks is hig
 ```
 
 Every field of the structure are described as follows
-* **Trigger**: This flag indicates the event source that triggers the task execution. This flag can only have  4 possible values:
+* **Trigger**: This flag indicates the event source that triggers the task execution. This flag can only have 8 possible values:
    1. *byTimeElapsed* : When the time specified for the task elapsed.
    2. *byPriority*: When the execution chain does, according to the priority value
    3. *byQueueExtraction*: When the scheduler performs extraction of task-associated data at the beginning of the priority-queue.
