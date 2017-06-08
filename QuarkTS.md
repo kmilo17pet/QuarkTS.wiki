@@ -316,6 +316,39 @@ A state can jump to another by changing the **NextState** field of the FSM point
 
 #### Obtain task-EventData from a state machine
 
+```c
+qSM_Status_t Example_State(qSM_t* Machine){
+    qEvent_t *e = (qEvent_t*)fsm->Data;
+    if(e->FirstCall){
+        /*
+        TODO: Task initialization
+        */
+    }
+    switch(e->Trigger){
+        case byTimeElapsed:
+        /*
+        TODO: Code for this case
+        */
+        break;
+        case byQueueExtraction:
+        /*
+        TODO: Code for this case
+        */
+        break;
+        case byAsyncEvent:
+        /*
+        TODO: Code for this case
+        */
+        break;
+        default: break;
+    }
+    /*
+    TODO: State code
+    */
+    return qSM_EXIT_SUCCESS;
+}
+```
+
 ### Task with Coroutine behavior 
 A task with Coroutine-behavior is just a task that allows multiple entry points for suspending and resuming execution at certain locations, this feature can bring benefits by improving the task cooperative scheme, for example, when creating producer-consumer patterns.
 You only need to surround the coroutine body with [qCoroutineBegin](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qcoroutinebegin-and-qcoroutineend) and [qCoroutineEnd](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qcoroutinebegin-and-qcoroutineend), then,  you can do [qCoroutineYield](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qcoroutineyield) inside the coroutine segment, consequently, the next call control will resume just after the [qCoroutineYield](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qcoroutineyield) statement.
