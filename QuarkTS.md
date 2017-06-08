@@ -271,7 +271,7 @@ qSchedulerAddSMTask(&FSM_example_Task, HIGH_Priority, 0.1, &mySequence, A_State,
 In QuarkTS, states must be defined as functions taking a pointer to the FSM, and returning the fininsh status of the state.
 
 ```c
-qSM_Status_t Example_State(qSM_t* Machine){
+qSM_Status_t Example_State(qSM_t* fsm){
     /*
     TODO: State code
     */
@@ -282,28 +282,28 @@ qSM_Status_t Example_State(qSM_t* Machine){
 The finish status of the State can be _qSM_EXIT_SUCCESS_(-32768), _qSM_EXIT_FAILURE_(-32767) or any other integer value between -32766 and 32767). The finish status can be handled with additional states stablished in the [qSchedulerAddSMTask](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qscheduleraddsmtask) arguments. As you can see in the example,  the  mySequence_OK and  mySequence_Error state where defined for this purpose . (Please read the API documentation).
 
 ```c
-qSM_Status_t A_State(qSM_t* Machine){
-    if(Machine->PreviousState == NULL){
+qSM_Status_t A_State(qSM_t* fsm){
+    if(fsm->PreviousState == NULL){
         puts("Running by first time.");
     }
-    if(Machine->PreviousState == C_State){
+    if(fsm->PreviousState == C_State){
         puts("Sequence started again.");
     }
     puts("1");
-    Machine->NextState = B_State;
+    fsm->NextState = B_State;
     return qSM_EXIT_SUCCESS;
 }
 
-qSM_Status_t B_State(qSM_t* Machine){
+qSM_Status_t B_State(qSM_t* fsm){
     puts("2");
-    Machine->NextState = C_State;
+    fsm->NextState = C_State;
     return qSM_EXIT_SUCCESS;
 }
 
-qSM_Status_t C_State(qSM_t* Machine){
+qSM_Status_t C_State(qSM_t* fsm){
     static int count = 0;
     puts("3");
-    Machine->NextState = A_State;
+    fsm->NextState = A_State;
     if(++count>=3){
         x = 0;
         return qSM_EXIT_FAILURE;
@@ -317,7 +317,7 @@ A state can jump to another by changing the **NextState** field of the FSM point
 #### Obtain task-EventData from a state machine
 
 ```c
-qSM_Status_t Example_State(qSM_t* Machine){
+qSM_Status_t Example_State(qSM_t* fsm){
     qEvent_t *e = (qEvent_t*)fsm->Data;
     if(e->FirstCall){
         /*
