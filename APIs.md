@@ -1,3 +1,4 @@
+![](https://sites.google.com/site/grupoicaro/quarkts.jpg?attredirects=0&d=1)
 ### Scheduler Handling
 * [qSchedulerSetup](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qschedulersetup)
 * [qSchedulerSysTick](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qschedulersystick)
