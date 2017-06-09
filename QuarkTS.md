@@ -11,7 +11,7 @@
     * [Asynchronous](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#asynchronous)
         * [Simple send](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#simple-send)
         * [Dequeue (Queue extraction)](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#dequeue-queue-extraction)
-        * [Ring-Buffer](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#ring-buffer)
+        * [Lined Ring-Buffers](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#liring-buffer)
     * [Implementing your first QuarkTS-powered firmware](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#implementing-your-first-quarkts-powered-firmware)
     * [Programming style example](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#programing-style-example)
 * [Additional tools](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#additional-tools)
