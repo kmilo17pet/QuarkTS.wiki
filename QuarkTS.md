@@ -148,7 +148,7 @@ Any queue extraction, involves an activation to the asociated task and the extra
 A ring buffer is a circular software first-in-first-out (FIFO) queue that uses a single fixed-size buffer as if it were connected end-to-end. This structure lends itself easily to buffering data streams. 
 ![](https://sites.google.com/site/grupoicaro/ringbuff.jpg?attredirects=0&d=1)
 
-In general, this kind of queue is used to serialize data between tasks. The serialization allows some elasticity in time between the task. In many cases, the queue is used as a data buffer in interrupt service routines. This buffer will collect the data so that at some later time another task can fetch the data for further processing. This use case is the single "task to task" buffering case.
+In general, this kind of queue is used to serialize data between tasks, allowing some elasticity in time. In many cases, the queue is used as a data buffer in interrupt service routines. This buffer will collect the data so that at some later time another task can fetch the data for further processing. This use case is the single "task to task" buffering case.
 There is also another applications for ring buffers as   serialize many data streams into one receiving streams (Multiple task to a single task) or vice versa (single task to multiple task)
 
 In QuarkTS, ring buffers come with additional functions if they are linked to tasks; in this mode, the buffer can send specific events that can trigger a task activation.
