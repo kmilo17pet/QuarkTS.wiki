@@ -118,7 +118,7 @@ void qSchedulerRun(void)
 ```
 Executes the task-scheduler scheme. It must be called once after the taskpool has been defined.
 
-   - Note : qSchedule keeps the application in an endless loop.
+   - Note : qSchedulerRunkeeps the application in an endless loop.
 
 
 ***
