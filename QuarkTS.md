@@ -320,7 +320,7 @@ A state can jump to another by changing the **NextState** field of the FSM point
 
 ```c
 qSM_Status_t Example_State(qSM_t* fsm){
-    qEvent_t *e = (qEvent_t*)fsm->Data;
+    qEvent_t e = fsm->Data;
     if(e->FirstCall){
         /*
         TODO: Task initialization
