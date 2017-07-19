@@ -26,7 +26,7 @@ The most significant feature of the QuarkTS tasks is that they are NOT preemptab
 
 **Note 1:** _QuarkTS has no direct hardware dependencies, so it is portable to many platforms._
 
-**Note 2:** _QuarkTS is a static scheduler , consequently, it don't use the dynamic memory allocation and the assignment of tasks must is done before program execution begins. Information regarding task execution times and processing resources is assumed to be known at compile time._ 
+**Note 2:** _QuarkTS is a static scheduler , consequently, it don't use the dynamic memory allocation and the assignment of tasks must be done before program execution begins. Information regarding task execution times and processing resources is assumed to be known at compile time._ 
 
 ### Timing approach
 QuarkTS uses a Time-Triggered Co-operative (TTC) approach (also called [TTA](https://en.wikipedia.org/wiki/Time-triggered_architecture)), in which the tasks are triggered by comparing the corresponding task-time, with a monotonic real-time clock. To meet the real-time requirements, the clock must be fed with a constant tick generated with a periodic background timer. 
