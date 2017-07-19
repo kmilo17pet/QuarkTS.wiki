@@ -61,7 +61,7 @@ The task callback is defined as a function that returns void and takes a **qEven
 **Note:** _All the QuarkTS tasks must ensure their completion to return the CPU control back to the scheduler, otherwise, the scheduler will hold the execution-state for that task, preventing the activation of other scheduled tasks._
 
 ### Event data
-In a multitasking environment, when the level of interaction of the tasks is high, it is necessary to know the information of the event that triggered the task. Such information can be found inside the **qEvent_t** structure.
+In a multitasking environment, when the level of interaction is high, it is necessary to know the information of the event that triggered the task. Such information can be found inside the **qEvent_t** structure.
 
 ```c
    typedef struct{
