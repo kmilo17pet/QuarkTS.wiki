@@ -11,7 +11,7 @@
     * [Asynchronous](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#asynchronous)
         * [Simple send](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#simple-send)
         * [Dequeue (Queue extraction)](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#dequeue-queue-extraction)
-        * [Linked Ring-Buffers](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#linked-ring-buffers)
+        * [Ring-Buffers](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#linked-ring-buffers)
     * [Implementing your first QuarkTS-powered firmware](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#implementing-your-first-quarkts-powered-firmware)
     * [Programming style example](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#programing-style-example)
 * [Additional tools](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#additional-tools)
@@ -118,9 +118,9 @@ Figure 3 – Timed task life time illustration
 ## Asynchronous 
 Applications existing in heavy environments, like handling multiple peripherals and I/Os, must implement some event model. Events are characterized by changes in the environment at an undetermined time. In embedded systems, "interrupts" is the best method to catch this kind of events. However, sometimes the event-handling requires heavy processing that can overload the ISR and consequently, the system reaches the hang. For this kind of applications, we can assign tasks to handle events that need high processing, taking the notification from the interrupt-level and making the actions in the base-level. For this purpose, the following mechanisms are provided:
 
-- Simple events
-- Queueded events
-- Ring-Buffers events
+- Simple send
+- Dequeue (Queue extraction)
+- Linked Ring-Buffers
 
 ### Simple send
 This event can be triggered calling the [qTaskSendEvent](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qtasksendevent).
