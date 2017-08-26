@@ -1,23 +1,5 @@
 ### A Non-Preemptive Task Scheduler for low-range MCUs
 
-### Contents:
-* [What is QuarkTS?](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#what-is-quarkts)
-    * [Timing Approach](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#timing-approach)
-* [Tasks](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#tasks)
-* [Activation Events](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#activation-events)
-    * [Time Elapse](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#time-elapsed)
-    * [Asynchronous](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#asynchronous)
-        * [Simple send](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#simple-send)
-        * [Dequeue (Queue extraction)](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#dequeue-queue-extraction)
-        * [Ring-Buffers](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#linked-ring-buffers)
-    * [Event Data](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#event-data)
-    * [Implementing your first QuarkTS-powered firmware](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#implementing-your-first-quarkts-powered-firmware)
-    * [Programming style example](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#programing-style-example)
-* [Additional tools](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#additional-tools)
-    * [Quark Finite State Machines (QFSM)](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#quark-finite-state-machines-qsm)
-    * [Task Coroutines](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#task-with-coroutine-behavior)
-    * [STimers](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#stimers)
-* [APIS](https://github.com/kmilo17pet/QuarkTS/wiki/APIs)
 ## What is QuarkTS? 
 Is a simple [non-Preemtive](https://en.wikipedia.org/wiki/Cooperative_multitasking) Real-Time static scheduler for cooperative task applications. The scheduler algorithm is essentially a cyclic-executive loop that dispatches control of the CPU to tasks that have been scheduled for execution. In short, the task scheduler will either use a linked execution chain approach, and a queue to provide true FIFO priority-scheduling. QuarkTS is suitable for small-footprint embedded system because it consumes little memory of the system.
 
