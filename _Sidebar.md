@@ -1,6 +1,6 @@
 ### Contents:
-* [What is QuarkTS?](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#what-is-quarkts)
-    * [Timing Approach](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#timing-approach)
+* [What is QuarkTS?](https://github.com/kmilo17pet/QuarkTS/wiki/#what-is-quarkts)
+    * [Timing Approach](https://github.com/kmilo17pet/QuarkTS/wiki/#timing-approach)
 * [Tasks](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#tasks)
 * [Activation Events](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#activation-events)
     * [Time Elapse](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#time-elapsed)
