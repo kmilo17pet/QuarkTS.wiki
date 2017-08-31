@@ -25,6 +25,7 @@
 * [qTaskClearTimeElapsed](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qtaskcleartimeelapsed)
 * [qTaskIsEnabled](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qtaskisenabled)
 * [qTaskLinkRBuffer](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qtasklinkrbuffer)
+* [qTaskSelf](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qtaskself)
 ### Ring-Buffers
 * [qRBufferInit](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qrbufferinit)
 * [qRBufferEmpty](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qrbufferempty)
@@ -562,7 +563,7 @@ Pointer to the data, or NULL if nothing in the list.
 
 # qRBufferPopFront
 ```c
-void* qRBufferPopFront(qRBuffer_t *obj)
+void* qRBufferPopFront(qRBuffer_t *obj, void* dest)
 ```
 Extract the data from the front of the list, and removes it.
 
