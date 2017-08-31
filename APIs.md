@@ -479,6 +479,18 @@ Returns 0 on successs, otherwise returns -1.
 
 ***
 
+# qTaskSelf
+```c
+qTask_t* qTaskSelf(void)
+```
+Get current running task handle.
+
+### Return value:
+A pointer to the current running task. NULL when the scheduler it's in a busy state or when IDLE Task is running.
+
+
+***
+
 # qTaskGetCycles
 ```c
 uint32_t qTaskGetCycles(qTask_t *Task)
@@ -492,14 +504,6 @@ Retrieve the number of task activations.
 ### Return value:
 A unsigned long value containing the number of task activations. 
 
-# qTaskSelf
-```c
-qTask_t* qTaskSelf(void)
-```
-Get current running task handle.
-
-### Return value:
-A pointer to the current running task. NULL when the scheduler it's in a busy state or when IDLE Task is running.
 
 ***
 
