@@ -115,6 +115,8 @@ In QuarkTS, ring buffers come with additional functions if they are linked to ta
 - Element count
 - Buffer empty 
 
+Take a look to the example below:
+
 ```c
 #include <stdio.h>
 #include <stdlib.h>
@@ -196,7 +198,10 @@ int main(void) {
 ```
 
 ### Event data
-In a multitasking environment, when the level of interaction is high, it is necessary to know the information of the event that triggered the task. Such information can be found inside the **qEvent_t** structure.
+In a multitasking environment, when the level of interaction is high, it is necessary to know the information of the event that triggered execution of the task. QuarkTS provides a simple approach for this, a data structure as input argument in the task callback, with all the necesary information for this purpose.
+As you could see in the previous example of RBuffer, we query the event that triggered the the producer task.
+
+The data structure is defined as:
 
 ```c
    typedef struct{
@@ -208,7 +213,7 @@ In a multitasking environment, when the level of interaction is high, it is nece
 ```
 
 Every field of the structure are described as follows
-* **Trigger**: This flag indicates the event source that triggers the task execution. This flag can only have 8 possible values:
+* **Trigger**: The flag that indicates the event source that triggers the task execution. This flag can only have eigh(8) possible values:
    1. *byTimeElapsed* : When the time specified for the task elapsed.
    2. *byPriority*: When the execution chain does, according to the priority value
    3. *byQueueExtraction*: When the scheduler performs extraction of task-associated data at the beginning of the priority-queue.
