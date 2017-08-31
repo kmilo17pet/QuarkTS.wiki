@@ -198,8 +198,8 @@ int main(void) {
 ```
 
 ### Event data
-In a multitasking environment, when the level of interaction is high, it is necessary to know the information of the event that triggered execution of the task. QuarkTS provides a simple approach for this, a data structure as input argument in the task callback, with all the necesary information for this purpose.
-As you could see in the previous example of RBuffer, we query the event that triggered the the producer task.
+In a multitasking environment, when the level of interaction is high, it is necessary to know the information of the event that triggered the task execution. QuarkTS provides a simple approach for this, a data structure as input argument in the task callback, with all the necesary information for this purpose.
+As you could see in the previous example of RBuffer, we query the event that triggered the producer task.
 
 The data structure is defined as:
 
