@@ -141,7 +141,6 @@ Every field of the structure are described as follows
 * **EventData**: Associated data of the event. Only available when the trigger is *byQueueExtraction* or *byAsyncEvent* . Otherwise, this field is NULL.  
 * **FirstCall** :This flag indicates that a task is running for the first time. This flag can be used for data initialization purposes. 
 
-
 ## Implementing your first QuarkTS-powered firmware
 Unpack the source files (QuarkTS.h, QuarkTS.c) and copy it into your project folder. Then include the header file and setup the instance of QuarkTS using the [qSchedulerSetup](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qschedulersetup) function inside the main thread,
 by adding the following code at the top of your main source file:
