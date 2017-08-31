@@ -558,9 +558,10 @@ Extract the data from the front of the list, and removes it.
 ### Parameters:
 
 * **obj** - a pointer to the Ring Buffer object.
+* **dest** - a pointer to where the data will be written
 
 ### Return value:
-Pointer to the data, or NULL if nothing in the list.
+qTrue if data was retrived from Rbuffer, otherwise returns qFalse
 
 
 ***
