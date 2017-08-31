@@ -223,7 +223,7 @@ Every field of the structure are described as follows
    7. *byRBufferCount*: When the element-count of the linked ring-buffer reaches the specified value. A pointer to the RingBuffer will  be available in the _EventData_ field of qEvent_t structure.
    8. *byRBufferEmpty*: When the linked ring-buffer is empty.  A pointer to the RingBuffer will be available in the _EventData_ field of qEvent_t structure.
 * **UserData**: Task arguments defined at the time of its creation.
-* **EventData**: Associated data of the event. Only available when the trigger is *byQueueExtraction* or *byAsyncEvent* . Otherwise, this field is NULL.  
+* **EventData**: Associated data of the event. Specific data will reside here according to the event source. This field will only have a NULL value when the trigger is _byTimeElapsed_ or _byPriority_.  
 * **FirstCall** :This flag indicates that a task is running for the first time. This flag can be used for data initialization purposes. 
 
 ## Implementing your first QuarkTS-powered firmware
