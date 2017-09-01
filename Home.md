@@ -148,12 +148,12 @@ void TSK_Producer_Callback(qEvent_t e) {
     unData++;	
     /*Buffer is empty, enable the producer if it was disabled*/
     if(e->Trigger == byRBufferEmpty){
-        qTaskSetState(qTaskSelf(), qEnabled);
+        qTaskResume(qTaskSelf());
     }
 
     if (!qRBufferPush(&handler_RBuffer, &unData)){ /*insert data into the buffer*/
         /*if the data insertion fails, the buffer is full and the task disables itself*/
-	qTaskSetState(qTaskSelf(), qDisabled); 
+	qTaskSuspend(qTaskSelf()); 
     }
 }
 /*-------------------------------------------------------------------------------*/
