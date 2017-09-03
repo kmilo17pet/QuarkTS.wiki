@@ -174,11 +174,11 @@ void IdleTask_Callback(qEvent_t e){
 }	
 /*-------------------------------------------------------------------------------*/
 int main(void) {    
-    uint8_t BufferMem[20] = {0};  
+    uint8_t BufferMem[16*sizeof(uint16_t)] = {0};  
     HardwareSetup();  //hardware specific code
     Configure_Periodic_Timer0_Interrupt_1ms(); // hardware specific code to fire interrupts at 1ms - timer tick
     
-    qRBufferInit(&handler_RBuffer, BufferMem /*Memory block used*/, sizeof(uint16_t) /*element size*/, 10 /* element count*/);  
+    qRBufferInit(&handler_RBuffer, BufferMem /*Memory block used*/, sizeof(uint16_t) /*element size*/, 16 /* element count*/);  
     qSchedulerSetup(TIMER_TICK, IdleTask_Callback, 10);     
    
     /*  Append the producer task with 100mS rate. */
