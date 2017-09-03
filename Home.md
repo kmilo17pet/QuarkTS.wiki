@@ -191,7 +191,7 @@ int main(void) {
     /* the ring-buffer will be linked with the producer task in RB_EMPTY mode. This mode
     * sends an event to the producer  task when the rbuffer is empty*/
     qTaskLinkRBuffer(&TSK_PRODUCER, &handler_RBuffer, RB_EMPTY, qLINK);
-    qSchedulerRun()
+    qSchedulerRun();
 	
     return 0;
 }
