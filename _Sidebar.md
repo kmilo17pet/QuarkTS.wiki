@@ -1,4 +1,4 @@
-### Contents:
+## Contents:
 * [What is QuarkTS?](https://github.com/kmilo17pet/QuarkTS/wiki#what-is-quarkts)
     * [Timing Approach](https://github.com/kmilo17pet/QuarkTS/wiki#timing-approach)
 * [Tasks](https://github.com/kmilo17pet/QuarkTS/wiki#tasks)
