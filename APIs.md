@@ -176,7 +176,7 @@ Set/Change the scheduler release callback function.
 
 # qSchedulerAddxTask
 ```c
-int qSchedulerAddxTask(qTask_t *Task, qTaskFcn_t CallbackFcn, qPriority_t Priority, qTime_t Time, qIteration_t nExecutions, qState_t  InitialState, void* arg)
+qBool_t qSchedulerAddxTask(qTask_t *Task, qTaskFcn_t CallbackFcn, qPriority_t Priority, qTime_t Time, qIteration_t nExecutions, qState_t  InitialState, void* arg)
 ```
 Add a task to the scheduling scheme. The task is scheduled to run every **Time** seconds, **nExecutions** times and executing **CallbackFcn** method on every pass.
 
@@ -202,7 +202,7 @@ Tasks do not remember the number of iteration set initially. After the iteration
 * **arg** - Represents the task arguments. All arguments must be passed by reference and cast to (void *). Only one argument is allowed, so, for multiple arguments, create a structure that contains all of the arguments and pass a pointer to that structure. 
 
 ### Return value:
-Returns 0 on successs, otherwise returns -1;
+Returns qTrue on successs, otherwise returns qFalse;
 
 Usage Example:
 ```c
@@ -236,7 +236,7 @@ void main(void){
 
 # qSchedulerAddeTask
 ```c
-int qSchedulerAddeTask(qTask_t *Task, qTaskFcn_t CallbackFcn, qPriority_t Priority, void* arg)
+qBool_t qSchedulerAddeTask(qTask_t *Task, qTaskFcn_t CallbackFcn, qPriority_t Priority, void* arg)
 ```
 Add a task to the scheduling scheme. The task is scheduled executing **Callback** method when triggered. This API creates a task with qDisabled state by default , so this task will be oriented to be executed only, when asynchronous events occurs. However, this behavior can be changed in execution time using [qTaskSetTime](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qtasksettime) or [qTaskSetIterations](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qtasksetiterations).
 
@@ -251,13 +251,13 @@ Add a task to the scheduling scheme. The task is scheduled executing **Callback*
 * **arg** - Represents the task arguments. All arguments must be passed by reference and cast to (void *). Only one argument is allowed, so, for multiple arguments, create a structure that contains all of the arguments and pass a pointer to that structure. 
 
 ### Return value:
-Returns 0 on successs, otherwise returns -1;
+Returns qTrue on successs, otherwise returns qFalse;
 
 ***
 
 # qSchedulerAddSMTask
 ```c
-int qSchedulerAddSMTask(qTask_t *Task, qPriority_t Priority, qTime_t Time, qSM_t *StateMachine, qSM_State_t InitState, qSM_ExState_t BeforeAnyState, qSM_ExState_t SuccessState, qSM_ExState_t FailureState, qSM_ExState_t UnexpectedState, qState_t InitialTaskState, void *arg)
+qBool_t qSchedulerAddSMTask(qTask_t *Task, qPriority_t Priority, qTime_t Time, qSM_t *StateMachine, qSM_State_t InitState, qSM_ExState_t BeforeAnyState, qSM_ExState_t SuccessState, qSM_ExState_t FailureState, qSM_ExState_t UnexpectedState, qState_t InitialTaskState, void *arg)
 ```
 Add a task to the scheduling scheme running a dedicated state-machine. The task is scheduled to run every <Time> seconds in PERIODIC mode. The event info will be available as a generic pointer inside the <Data> field of the qSM_t pointer passed as input argument inside every state.
 
@@ -286,7 +286,7 @@ Add a task to the scheduling scheme running a dedicated state-machine. The task 
 * **arg** - Represents the task arguments. All arguments must be passed by reference and cast to (void *). Only one argument is allowed, so, for multiple arguments, create a structure that contains all of the arguments and pass a pointer to that structure. 
 
 ### Return value:
-Returns 0 on successs, otherwise returns -1;
+Returns qTrue on successs, otherwise returns qFalse;
 
 ***
 
@@ -308,7 +308,7 @@ Sends a simple asyncrohous event. This method marks the task as ready for execut
 
 # qTaskQueueEvent
 ```c
-int qTaskQueueEvent(qTask_t *Task, void* eventdata)
+qBool_t qTaskQueueEvent(qTask_t *Task, void* eventdata)
 ```
 Insert an asyncrohous event in the FIFO priority queue. The task will be ready for execution according to the queue extraction (determined by priority), even if task is disabled (More info [here](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#dequeue-queue-extraction)). When extracted, the scheduler will set Trigger flag  to "byQueueExtraction". Specific user-data can be passed through, and will be available inside the [EventData field](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#event-data), only in corresponding launch. 
 
@@ -319,7 +319,7 @@ Insert an asyncrohous event in the FIFO priority queue. The task will be ready f
 * **eventdata** - Specific event user-data.
 
 ### Return value:
-Return 0 if the event has been inserted in the queue, or -1 if an error occurred (The queue exceeds the size).
+Return qTrue if the event has been inserted in the queue, or qFalse if an error occurred or the queue exceeds the size.
 
 
 
@@ -445,14 +445,14 @@ Retrieve the enabled/disabled state.
 * **Task** -  A pointer to the task node.
 
 ### Return value:
-True if the task in on Enabled state, otherwise returns false.
+qTrue if the task in on Enabled state, otherwise returns qFalse.
 
 ***
 
 
 # qTaskLinkRBuffer
 ```c
-int qTaskLinkRBuffer(qTask_t *Task, qRBuffer_t *RingBuffer, qRBLinkMode_t Mode, uint8_t arg)
+qBool_t qTaskLinkRBuffer(qTask_t *Task, qRBuffer_t *RingBuffer, qRBLinkMode_t Mode, uint8_t arg)
 ```
 Links the Task with a Ring Buffer. 
 
@@ -475,7 +475,7 @@ Links the Task with a Ring Buffer.
 * **arg** - This argument defines if the Ring buffer will be linked (qLINK) or unlinked (qUNLINK) from the task. If the _RB_COUNT_ mode is specified, this will be the value used to check the element count of the Ring Buffer. A zero value will act as an unlink action. 
 
 ### Return value:
-Returns 0 on successs, otherwise returns -1.
+Returns qTrue on successs, otherwise returns qFalse.
 
 
 ***
@@ -563,7 +563,7 @@ Pointer to the data, or NULL if nothing in the list.
 
 # qRBufferPopFront
 ```c
-void* qRBufferPopFront(qRBuffer_t *obj, void* dest)
+qBool_t qRBufferPopFront(qRBuffer_t *obj, void* dest)
 ```
 Extract the data from the front of the list, and removes it.
 
@@ -614,7 +614,7 @@ Set the expiration time for a STimer . On success, the STimer gets armed immedia
 
 
 ### Return value:
-Returns qFalse on success, otherwise, returns qError. 
+Returns qTrue on success, otherwise, returns qFalse. 
 
 
 ***
@@ -655,7 +655,7 @@ Disarms the Stimer.
 
 # qSTimerFreeRun
 ```c
-unsigned char qSTimerFreeRun(qSTimer_t *obj, qTime_t Time)
+qBool_t qSTimerFreeRun(qSTimer_t *obj, qTime_t Time)
 ```
 Non-Blocking STimer check with automatic arming.
 
@@ -715,7 +715,7 @@ The remaining time specified in epochs.
 
 # qStateMachine_Init
 ```c
-int qStateMachine_Init(qSM_t *obj, qSM_State_t InitState, qSM_State_t SuccessState, qSM_State_t FailureState, qSM_State_t UnexpectedState);
+qBool_t qStateMachine_Init(qSM_t *obj, qSM_State_t InitState, qSM_State_t SuccessState, qSM_State_t FailureState, qSM_State_t UnexpectedState);
 ```
 Initializes a finite state machine (FSM).
 
@@ -732,7 +732,7 @@ Initializes a finite state machine (FSM).
 * **UnexpectedState** - State performed after a state finish with return status value between -32766 and 32767. This argument is a pointer to a callback function with a qFSM_t pointer as input argument.
 
 ### Return value:
-Returns 0 on successs, otherwise returns -1. 
+Returns qTrue on successs, otherwise returns qFalse. 
 
 
 ***
