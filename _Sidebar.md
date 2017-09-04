@@ -1,4 +1,5 @@
-## Contents:
+# Contents:
+### General info:
 * [What is QuarkTS?](https://github.com/kmilo17pet/QuarkTS/wiki#what-is-quarkts)
     * [Timing Approach](https://github.com/kmilo17pet/QuarkTS/wiki#timing-approach)
 * [Tasks](https://github.com/kmilo17pet/QuarkTS/wiki#tasks)
@@ -15,7 +16,8 @@
     * [Quark Finite State Machines (QFSM)](https://github.com/kmilo17pet/QuarkTS/wiki#quark-finite-state-machines-qsm)
     * [Task Coroutines](https://github.com/kmilo17pet/QuarkTS/wiki#task-with-coroutine-behavior)
     * [STimers](https://github.com/kmilo17pet/QuarkTS/wiki#stimers)
-* [APIS](https://github.com/kmilo17pet/QuarkTS/wiki/APIs)
+
+### [APIS](https://github.com/kmilo17pet/QuarkTS/wiki/APIs)
 
 ### Scheduler Handling
 * [qSchedulerSetup](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qschedulersetup)
