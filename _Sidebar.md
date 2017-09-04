@@ -17,8 +17,7 @@
     * [Task Coroutines](https://github.com/kmilo17pet/QuarkTS/wiki#task-with-coroutine-behavior)
     * [STimers](https://github.com/kmilo17pet/QuarkTS/wiki#stimers)
 
-### [APIS](https://github.com/kmilo17pet/QuarkTS/wiki/APIs)
-
+## APIS
 ### Scheduler Handling
 * [qSchedulerSetup](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qschedulersetup)
 * [qSchedulerSysTick](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qschedulersystick)
