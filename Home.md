@@ -329,7 +329,7 @@ void main(void){
 }
 
 ```
-## Additional tools
+## Core extensions
 
 ### Quark Finite State Machines (qSM)
 The state machine is one of the fundamental programming patterns. Designers use this aproach frequently for solving complex engineering problems.
