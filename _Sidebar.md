@@ -12,10 +12,12 @@
     * [Event Data](https://github.com/kmilo17pet/QuarkTS/wiki#event-data)
     * [Implementing your first QuarkTS-powered firmware](https://github.com/kmilo17pet/QuarkTS/wiki#implementing-your-first-quarkts-powered-firmware)
     * [Programming style example](https://github.com/kmilo17pet/QuarkTS/wiki#programing-style-example)
-* [Additional tools](https://github.com/kmilo17pet/QuarkTS/wiki#additional-tools)
+* [Core extensions](https://github.com/kmilo17pet/QuarkTS/wiki#core-extensions)
     * [Quark Finite State Machines (QFSM)](https://github.com/kmilo17pet/QuarkTS/wiki#quark-finite-state-machines-qsm)
     * [Task Coroutines](https://github.com/kmilo17pet/QuarkTS/wiki#task-with-coroutine-behavior)
     * [STimers](https://github.com/kmilo17pet/QuarkTS/wiki#stimers)
+
+***
 
 ## APIS
 ### Scheduler Handling
