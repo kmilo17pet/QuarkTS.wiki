@@ -499,8 +499,8 @@ void main(void){
 
 
 ### STimers
-There are several situations were the application don't need such hard real-time precision for timing actions. There are many instances where we just wish to make sure a section of code will execute when "at least" some amount of time has elapsed.
-Software Timers (STimers) allows you to properly time multiple events and know when each “STimer” expires meaning that an action is required.
+There are several situations were the application don't need such hard real-time precision for timing actions and we just need that a section of code will execute when "at least" some amount of time has elapsed.
+For this purposes, STIMERS (Software-Timers) is the right extension to use
 
 Features:
 - STimers uses the same QuarkTS clock source, so the time resolution depends of the base-time established in the scheduler when using [qSchedulerSetup](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qschedulersetup)
