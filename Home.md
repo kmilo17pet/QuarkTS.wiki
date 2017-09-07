@@ -335,7 +335,7 @@ void main(void){
 The state machine is one of the fundamental programming patterns. Designers use this aproach frequently for solving complex engineering problems.
 State machines break down the design into a series of finite steps called "states". Each state performs some narrowly defined actions. Events, on the other hand, are the stimuli wich cause the state to move, or produce a transition between states.
 
-The best strategy for running an FSM in QuarkTS, is to assign a task the execution of it exclusively. 
+The best FSM running strategy is delegating it to a task. 
 For this, the [qSchedulerAddSMTask](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qscheduleraddsmtask) API should be used. Here, the task doesnt have a specific callback, instead, the task will evaluate the active state of FSM, and later, all the other possible states in response to events that mark their own transition.
 
 Consider this example where "FSM_example_Task" is just a periodic task running at 100mS and handling "mySequence" state machine. According to the [qSchedulerAddSMTask](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qscheduleraddsmtask) prototype, "A_State" will be performed as the entry state.  
