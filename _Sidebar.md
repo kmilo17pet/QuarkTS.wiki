@@ -14,7 +14,7 @@
     * [Programming style example](https://github.com/kmilo17pet/QuarkTS/wiki#programing-style-example)
 * [Core extensions](https://github.com/kmilo17pet/QuarkTS/wiki#core-extensions)
     * [Quark Finite State Machines (QFSM)](https://github.com/kmilo17pet/QuarkTS/wiki#quark-finite-state-machines-qsm)
-    * [Task Coroutines](https://github.com/kmilo17pet/QuarkTS/wiki#task-with-coroutine-behavior)
+    * [Co-routines](https://github.com/kmilo17pet/QuarkTS/wiki#co-routines)
     * [STimers](https://github.com/kmilo17pet/QuarkTS/wiki#stimers)
 
 ***
@@ -63,7 +63,7 @@
 ### Finite State machines (FSM)
 * [qStateMachine_Init](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qstatemachine_init)
 * [qStateMachine_Run](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qstatemachine_run)
-### Coroutines
+### Co-routines
 * [qCoroutineBegin & qCoroutineEnd](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qcoroutinebegin-and-qcoroutineend)
 * [qCoroutineYield](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qcoroutineyield)
 * [qCoroutineRestart](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qcoroutinerestart)
