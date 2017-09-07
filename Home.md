@@ -499,7 +499,7 @@ void main(void){
 
 
 ### STimers
-Many times, we don't need such hard real-time precision in our applications. There are many instances where we just wish to make sure a section of code will execute when "at least" some amount of time has elapsed.
+There are several situations were the application don't need such hard real-time precision for timing actions. There are many instances where we just wish to make sure a section of code will execute when "at least" some amount of time has elapsed.
 Software Timers (STimers) allows you to properly time multiple events and know when each “STimer” expires meaning that an action is required.
 
 Features:
