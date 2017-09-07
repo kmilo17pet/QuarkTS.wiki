@@ -41,6 +41,34 @@ The task callback is defined as a function that returns void and takes a **qEven
 
 **Note:** _All the QuarkTS tasks must ensure their completion to return the CPU control back to the scheduler, otherwise, the scheduler will hold the execution-state for that task, preventing the activation of other tasks._
 
+# Event data
+In a multitasking environment, when the level of interaction is high, it is necessary to know the information of the event that triggered the task execution. QuarkTS provides a simple approach for this, a data structure as input argument in the callback with all the regarding information of the task execution. 
+As you could see in the previous example of RBuffer, we query the event that triggered the producer task.
+
+The data structure is defined as:
+
+```c
+   typedef struct{
+        qTrigger_t Trigger;
+        void *TaskData;
+        void *EventData;
+        qBool_t FirstCall;
+    }qEvent_t;
+```
+
+Every field of the structure are described as follows
+* **Trigger**: The flag that indicates the event source that triggers the task execution. This flag can only have eight(8) possible values:
+   1. *byTimeElapsed* : When the time specified for the task elapsed.
+   2. *byPriority*: When the execution chain does, according to the priority value
+   3. *byQueueExtraction*: When the scheduler performs extraction of task-associated data at the beginning of the priority-queue.
+   4. *byAsyncEvent*: When the execution chain does, according to a requirement of asynchronous event prompted by *qTaskSendEvent*
+   5. *byRBufferPop*: When there is elements available in the linked ring-buffer, the scheduler makes a data extraction (auto-pop) from the head. A pointer to the extracted (popped) data will be available in the _EventData_field.
+   6. *byRBufferFull*: When the linked ring-buffer is full. A pointer to the RingBuffer will be available in the _EventData_ field.
+   7. *byRBufferCount*: When the element-count of the linked ring-buffer reaches the specified value. A pointer to the RingBuffer will  be available in the _EventData_ field.
+   8. *byRBufferEmpty*: When the linked ring-buffer is empty.  A pointer to the RingBuffer will be available in the _EventData_ field.
+* **UserData**: Task arguments defined at the time of its creation.
+* **EventData**: Associated data of the event. Specific data will reside here according to the event source. This field will only have a NULL value when the trigger is _byTimeElapsed_ or _byPriority_.  
+* **FirstCall** :This flag indicates that a task is running for the first time. This flag can be used for data initialization purposes.
 
 # Activation Events
 ## Time elapsed
@@ -197,34 +225,7 @@ int main(void) {
 }
 ```
 
-### Event data
-In a multitasking environment, when the level of interaction is high, it is necessary to know the information of the event that triggered the task execution. QuarkTS provides a simple approach for this, a data structure as input argument in the callback with all the regarding information of the task execution. 
-As you could see in the previous example of RBuffer, we query the event that triggered the producer task.
-
-The data structure is defined as:
-
-```c
-   typedef struct{
-        qTrigger_t Trigger;
-        void *TaskData;
-        void *EventData;
-        qBool_t FirstCall;
-    }qEvent_t;
-```
-
-Every field of the structure are described as follows
-* **Trigger**: The flag that indicates the event source that triggers the task execution. This flag can only have eight(8) possible values:
-   1. *byTimeElapsed* : When the time specified for the task elapsed.
-   2. *byPriority*: When the execution chain does, according to the priority value
-   3. *byQueueExtraction*: When the scheduler performs extraction of task-associated data at the beginning of the priority-queue.
-   4. *byAsyncEvent*: When the execution chain does, according to a requirement of asynchronous event prompted by *qTaskSendEvent*
-   5. *byRBufferPop*: When there is elements available in the linked ring-buffer, the scheduler makes a data extraction (auto-pop) from the head. A pointer to the extracted (popped) data will be available in the _EventData_field.
-   6. *byRBufferFull*: When the linked ring-buffer is full. A pointer to the RingBuffer will be available in the _EventData_ field.
-   7. *byRBufferCount*: When the element-count of the linked ring-buffer reaches the specified value. A pointer to the RingBuffer will  be available in the _EventData_ field.
-   8. *byRBufferEmpty*: When the linked ring-buffer is empty.  A pointer to the RingBuffer will be available in the _EventData_ field.
-* **UserData**: Task arguments defined at the time of its creation.
-* **EventData**: Associated data of the event. Specific data will reside here according to the event source. This field will only have a NULL value when the trigger is _byTimeElapsed_ or _byPriority_.  
-* **FirstCall** :This flag indicates that a task is running for the first time. This flag can be used for data initialization purposes. 
+ 
 
 ## Implementing your first QuarkTS-powered firmware
 Unpack the source files (QuarkTS.h, QuarkTS.c) and copy it into your project folder. Then include the header file and setup the instance of QuarkTS using the [qSchedulerSetup](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qschedulersetup) function inside the main thread,
@@ -250,7 +251,6 @@ void main(void){
 **Note:** _the fuction  [qSchedulerSetup](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qschedulersetup)  must be called before any interaction with the scheduler._
 
 Now you can add a task by simply call the function [qSchedulerAddxTask](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qscheduleraddxtask)
-
 
 ### Programing style example
 
