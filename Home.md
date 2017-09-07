@@ -43,7 +43,6 @@ The task callback is defined as a function that returns void and takes a **qEven
 
 ### Event data
 In a multitasking environment, when the level of interaction is high, it is necessary to know the information of the event that triggered the task execution. QuarkTS provides a simple approach for this, a data structure as input argument in the callback with all the regarding information of the task execution. 
-As you could see in the previous example of RBuffer, we query the event that triggered the producer task.
 
 The data structure is defined as:
 
