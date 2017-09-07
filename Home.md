@@ -3,7 +3,7 @@
 ## What is QuarkTS? 
 Is a simple [non-Preemtive](https://en.wikipedia.org/wiki/Cooperative_multitasking) Real-Time static scheduler for cooperative task applications. The scheduler algorithm is essentially a cyclic-executive loop that dispatches control of the CPU to tasks that have been scheduled for execution. In short, the task scheduler will either use a linked execution chain approach, and a queue to provide true FIFO priority-scheduling. QuarkTS is suitable for small-footprint embedded system because it consumes little memory of the system.
 
-The most significant feature of the QuarkTS tasks is that they are NOT preemptable. Once a task starts its execution, it 'owns' the CPU in Base Level (non-Interrupt) until it returns. In other words, except when the CPU is servicing an interrupt in interrupt-level, the CPU will be executing the task until returns, then, the control back to the task-scheduler. This has, however, significant benefits: you don't need to worry about concurrency inside the callback method, since only one callback method runs at a time, and could not be interrupted. All resources are yours for that period of time, no one can switch the value of variables (except interrupt functions of course...). It is a stable and predictable environment, and it helps a lot with writing stable code.
+The most significant feature of the QuarkTS tasks is that they are NOT preemptable. Once a task starts its execution, it 'owns' the CPU in Base Level (non-Interrupt) until it returns. In other words, except when the CPU is servicing an event in interrupt-level, the CPU will be executing the task until returns, then, the control back to the task-scheduler. This has however, significant benefits: you don't need to worry about concurrency inside the callback method, since only one callback method runs at a time and could not be interrupted. All resources are yours for that period of time, no one can switch the value of variables (except interrupt functions of course...). It is a stable and predictable environment and it helps a lot with writing stable code.
 
 **Note 1:** _QuarkTS has no direct hardware dependencies, so it is portable to many platforms._
 
@@ -11,7 +11,7 @@ The most significant feature of the QuarkTS tasks is that they are NOT preemptab
 
 ### Timing approach
 QuarkTS uses a Time-Triggered Co-operative (TTC) approach (also called [TTA](https://en.wikipedia.org/wiki/Time-triggered_architecture)), in which the tasks are triggered by comparing the corresponding task-time with a monotonic real-time clock. To meet the real-time requirements, the clock must be fed with a constant tick generated with a periodic background timer. 
-Following the previous specification, is required to configure a hardware timer, such it generates an interrupt at the desired frequency (at least *F ≥ 20Hz*).  After the Interrupt Service Routine (ISR) has been implemented using the platform dependent code, the [qSchedulerSysTick](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qschedulersystick) API must be called inside.
+Following the previous specification, is required to configure a hardware timer, such it generates an interrupt at the desired frequency (at least *F ≥ 100Hz*).  After the Interrupt Service Routine (ISR) has been implemented using the platform dependent code, the [qSchedulerSysTick](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qschedulersystick) API must be called inside.
 It is recommended that the reserved ISR should only be used by QuarkTS. Additional code instructions could add latency in timed tasks. 
 
 # Tasks
@@ -45,15 +45,15 @@ The task callback is defined as a function that returns void and takes a **qEven
 # Activation Events
 ## Time elapsed
 Running tasks at pre-determined rates is desirable in many situations, like sensory data acquisition, low-level servoing,
-control loops, action planning and system monitoring.  With QuarkTS, you can schedule tasks at an interval your design demands (at least if the time specification if lower than the scheduler tick). When an application consists of several periodic tasks with individual timing constraints, a few points must be taken:
+control loops, action planning and system monitoring.  With QuarkTS, you can schedule tasks at an interval your design demands (at least, if the time specification is lower than the scheduler tick). When an application consists of several periodic tasks with individual timing constraints, a few points must be taken:
 * When the time interval of a task has elapsed, the scheduler triggers an event that generates its execution (*byTimeElapsed*) (see Figure 1). 
-* If a task has a finite number iterations, the scheduler will disable the task when the  number of iterations 
+* If a task has a finite number iterations, the scheduler will disable the task when the number of iterations 
 reaches the programed value.
 * Tasks always have an inherent time-lag that can be noticed even more,  when the programmed time-interval is too low. In a real-time context, it is important to reduce this time-lag or jitter, to an acceptable level for the application. QuarkTS can generally meet a time deadline if you use lightweight code in the callbacks and there is a reduced pool of pending tasks, so it can be considered a soft real-time scheduler, however  it cannot meet a deadline deterministically like a hard real-time OS.
 ![Single timed task](https://sites.google.com/site/grupoicaro/timed_task.png?attredirects=0&d=1)
 Figure 1 – Single timed task scheduling
-* The most significant delay times are produced inside the task-callback. As mentioned before, use short efficient callback methods written for cooperative scheduling.
-* If two tasks have the same time-interval, the scheduler executes the task with the highest priority value (see Figure 2).
+* The most significant delay times are produced inside the callbacks. As mentioned before, use short efficient callback methods written for cooperative scheduling.
+* If two tasks have the same time-interval, the scheduler executes fist the task with the highest priority value (see Figure 2).
 
 ![Figure 2 – QuarkTS Non-Preemptive Priority Scheduling Example with three (3) tasks attached](https://sites.google.com/site/grupoicaro/quarkts_behavior.jpg?attredirects=0&d=1)
 Figure 2 – QuarkTS Non-Preemptive Priority Scheduling Example with three (3) tasks attached
@@ -69,8 +69,8 @@ The following example, illustrates the lifetime of a task scheduled to run 4 ite
 Figure 3 – Timed task life time illustration
 
 ## Asynchronous 
-Applications existing in heavy environments, like handling multiple peripherals and I/Os, must implement some event model. Events are characterized by changes in the environment at an undetermined time. In embedded systems, "interrupts" is the best method to catch this kind of events. However, sometimes the event-handling requires heavy processing that can overload the ISR and consequently, the system can lose future events For this kind of applications, we can assign tasks to handle events that need high processing, taking the notification from the interrupt-level and making the actions in the base-level. For this purpose, the following mechanisms are provided:
-
+Applications existing in heavy environments, like handling multiple peripherals and I/Os, must implement some event model. Events are characterized by changes in the environment at an undetermined time. In embedded systems, "interrupts" is the best method to catch this kind of events. However, sometimes the event-handling requires heavy processing that can overload the ISR and consequently, the system can lose future events. For this kind of applications, we can assign tasks to handle events that need high processing, taking the notification from the interrupt-level and making the actions in the base-level. 
+QuarkTS, can trigger asynchronous events generated by the following mechanisms:
 - Simple send
 - Dequeue (Queue extraction)
 - Linked Ring-Buffers
@@ -83,19 +83,19 @@ _[qTaskSendEvent](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qtasksendevent
 _So, if your applications notifies multiple events to the same task in the interrupt level, try usign the priority-queue with [qTaskQueueEvent](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qtaskqueueevent)._
 
 ### Dequeue (Queue extraction)
-QuarkTs provides an event based approach for cooperative multitasking using a FIFO priority queue.
+QuarkTs integrates an FIFO priority queue to handle multiple events in a cooperative multitasking environment.
 This kind of queue, is somewhat similar to a standard queue, with an important distinction: each task is added to the queue with the corresponding priority level, and will be later removed from the queue with the highest priority task first. That is, the tasks are (conceptually) stored in the queue in priority order instead of in insertion order.  If two tasks have the same priority, they are served in the FIFO form according to their order in the queue.
 
 ![FIFO Priority Queue behaivor](https://sites.google.com/site/grupoicaro/quarkts_prioqueue.jpg?attredirects=0&d=1)
 
-QuarkTS always checks  the queue state. If the queue has elements (a data associated with a task), the scheduler algorithm will extract the data and the corresponding task will be launched with the Trigger flag established in *byQueueExtraction*. 
+QuarkTS always checks  the queue state. If the queue has elements (a data associated with a task), the scheduler algorithm will extract the data and the corresponding task will be launched with the Trigger flag set in *byQueueExtraction*. 
 
 The following image, shows a cooperative environment of 5 tasks. Initially, the scheduler activates TASK-E, then, this task enqueues data to Task_A and Task_B respectively using the [qTaskQueueEvent](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qtaskqueueevent) function.
 In the next scheduler cycle, the scheduler realizes that the  priority-queue is not empty, generating an activation over the task located at the begining of the queue. In this case, TASK-A will be launched and its respective data will be extracted from the queue.
 However, TASK-A also enqueues data to Task_C and Task_D.
 As mentioned previously, this is a priority-queue, so the scheduler makes a new reordering. In this context, the next queue extraction will be for Task_D, Task_C, and Task_B sequentially. 
 
-Any queue extraction, involves an activation to the asociated task and the extracted data will be passed as argument to the callback function inside the qEvent_t structure.
+Any queue extraction involves an activation to the asociated task and the extracted data will be passed as argument to the callback function inside the qEvent_t structure.
 
 ![](https://sites.google.com/site/grupoicaro/qtaskqueueevent.jpg?attredirects=0&d=1)
 
@@ -108,7 +108,7 @@ A ring buffer is a software-based circular FIFO queue that uses a single fixed-s
 In general, this kind of queue is used to serialize data between tasks, allowing some elasticity in time. In many cases, the queue is used as a data buffer in interrupt service routines. This buffer will collect the data so at some later time, another task can fetch the data for further processing. This use case is the single "task to task" buffering case.
 There is also another applications for ring buffers as serialize many data streams into one receiving streams (Multiple tasks to a single task) or vice versa (single task to multiple tasks)
 
-In QuarkTS, ring buffers come with additional functions if they are linked to tasks; in this mode, the Scheduler passes specific Ring-buffer events to it. This events are usually responses to the ring-buffer, for example:
+In QuarkTS, ring buffers come with additional features if they are linked to tasks; in this mode, the Scheduler passes specific Ring-buffer events to it. This events are usually responses to the ring-buffer, for example:
 
 - Auto-Pop (Data extraction if available)
 - Buffer full
