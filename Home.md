@@ -153,11 +153,6 @@ State machines break down the design into a series of finite steps called "state
 The best FSM running strategy is delegating it to a task. 
 For this, the [qSchedulerAddSMTask](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qscheduleraddsmtask) API should be used. Here, the task doesnt have a specific callback, instead, the task will evaluate the active state of FSM, and later, all the other possible states in response to events that mark their own transition.
 
-Consider this example where "FSM_example_Task" is just a periodic task running at 100mS and handling "mySequence" state machine. According to the [qSchedulerAddSMTask](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qscheduleraddsmtask) prototype, "A_State" will be performed as the entry state.  
-
-```c
-qSchedulerAddSMTask(&FSM_example_Task, HIGH_Priority, 0.1, &mySequence, A_State, NULL, mySequence_OK , mySequence_Error , NULL, qEnabled, NULL);
-```
 In QuarkTS, states must be defined as functions taking a pointer to the FSM, and returning the fininsh status of the state.
 
 ```c
