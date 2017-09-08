@@ -205,7 +205,7 @@ Returns qTrue on successs, otherwise returns qFalse;
 ```c
 qBool_t qSchedulerAddSMTask(qTask_t *Task, qPriority_t Priority, qTime_t Time, qSM_t *StateMachine, qSM_State_t InitState, qSM_ExState_t BeforeAnyState, qSM_ExState_t SuccessState, qSM_ExState_t FailureState, qSM_ExState_t UnexpectedState, qState_t InitialTaskState, void *arg)
 ```
-Add a task to the scheduling scheme running a dedicated state-machine. The task is scheduled to run every <Time> seconds in PERIODIC mode. The event info will be available as a generic pointer inside the <Data> field of the qSM_t pointer passed as input argument inside every state.
+Add a task to the scheduling scheme running a dedicated state-machine. The task is scheduled to run every <Time> seconds in PERIODIC mode. The event info will be available as a generic pointer inside the "Data" field of the qSM_t pointer passed as input argument inside every state.
 
 ### Parameters:
 
