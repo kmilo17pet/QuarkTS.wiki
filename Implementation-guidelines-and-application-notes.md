@@ -113,3 +113,85 @@ qSM_Status_t Example_State(qSM_t* fsm){
     return qSM_EXIT_SUCCESS;
 }
 ```
+
+### Local Task storage pointer (UserData)
+Consider a scenario where you have to build a digital controller for many physical variables, for example a PID controller. The PID algorithm will be the same for all variables. The only difference will be the variable input, the controlled output action and the PID gains. 
+In this case each of the tasks, will utilize the same callback methods. The only difference will be the I/O parameters (specific for each PID controller).
+
+Let's define a PID data structure with the I/O variables and gains.
+
+```c
+   typedef struct{
+        float yt; /*Measured variable (Controller Input)*/
+        float ut; /*Controlled variable (Controller Output)*/
+        float ie; /*Acumulated error*/
+        float pe; /*Previuous error*/
+        float dt; /*Controller Time Step*/
+        float sp; /*Set-Point*/
+        float Kc, Ki, Kd; /*PID Gains*/ 
+    }PID_Params_t;
+    
+    PID_Params_t TemperatureControl = {
+       0,0,0,0, /*Initial IO state of yt and ut*/
+       60.0, /*time step*/
+       28.5, /*Set-Point*/
+       0.89, 0.122, 0.001 /*Kc, Ki, Kd*/
+    };
+
+    PID_Params_t HumidityControl= {
+       0,0,0,0, /*Initial IO state of yt and ut*/
+       30.0, /*time step*/
+       60.0, /*Set-Point*/
+       2.5, 0.2354, 0.0015 /*Kc, Ki, Kd*/
+    };
+
+    PID_Params_t LigthControl= {
+       0,0,0,0, /*Initial IO state of yt and ut*/
+       5.0, /*time step*/
+       45.0, /*Set-Point*/
+       5.36, 0.0891, 0.0 /*Kc, Ki, Kd*/
+    };
+
+```
+
+A task will be designed to  collect the sensor data and apply the respective control output.
+```c
+qSchedulerAddxTask(&IO_TASK, IO_TASK_Callback, MEDIUM_Priority, 0.1, PERIODIC, qEnabled, "iotask");
+```
+
+```c
+void IO_TASK_Callback(qEvent_t e){
+    TemperatureControl.yt  = SampleTemperatureSensor();
+    HumidityControl.yt  = SampleHumiditySensor();
+    LigthControl.yt  = SampleLightSensor();
+    WriteTemperatureActuatorValue( TemperatureControl.ut );
+    WriteHumidityActuatorValue( HumidityControl.ut );
+    WriteLightActuatorValue( LigthControl.ut ); 
+}
+```
+
+Then, three diferent tasks are running to apply the respective PID controller. Note that these tasks refer to the same callback methods and we assign pointers to the respective variables.
+
+```c
+qSchedulerAddxTask(&TEMPERATURE_CONTROL_TASK, PIDControl_Callback, HIGH_Priority, 60.0, PERIODIC, qEnabled, &TemperatureControl);
+qSchedulerAddxTask(&HUMIDITY_CONTROL_TASK, PIDControl_Callback, HIGH_Priority, 30.0, PERIODIC, qEnabled, &HumidityControl);
+qSchedulerAddxTask(&LIGHT_CONTROL_TASK, PIDControl_Callback, HIGH_Priority, 5.0, PERIODIC, qEnabled, &LigthControl);
+```
+
+```c
+void PIDControl_Callback(qEvent_t e){
+    /* Obtain reference to specific controller structure inside the common callback method */
+    PID_Params_t *Controller = (PID_Params_t *)e->UserData; 
+    float Error, derivative;
+    /*Compute the error*/
+    Error = Controller->sp - Controller->yt;
+    /*Compute the acumulated error usign backward integral aproximation*/
+    Controller->ie += Error*Controller->dt;
+    /*update and compute the derivative term*/
+    derivative = (Error - Controller->pe)/Controller->dt;
+    /*update the previous error*/
+    Controller->pe = Error;
+    /*compute the pid control law*/
+    Controller->ut = Controller->Kc*Error  +  Controller->Ki*Controller->ie + Controller->Kd*derivative;
+}
+```
