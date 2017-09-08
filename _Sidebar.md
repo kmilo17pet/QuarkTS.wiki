@@ -18,6 +18,8 @@
     * [STimers](https://github.com/kmilo17pet/QuarkTS/wiki#stimers)
 
 ***
+[Getting started with QuarkTS](https://github.com/kmilo17pet/QuarkTS/wiki/Getting-started-with-QuarkTS)
+***
 
 ## APIS
 ### Scheduler Handling
