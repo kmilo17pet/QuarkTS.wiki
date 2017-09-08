@@ -106,7 +106,14 @@ A task will be designed to  collect the sensor data and apply the respective con
 qSchedulerAddxTask(&IO_TASK, IO_TASK_Callback, MEDIUM_Priority, 0.1, PERIODIC, qEnabled, "iotask");
 ```
 
-Then three diferent tasks are running to apply the respective PID controller. Note that these tasks refer to the same callback methods and we assign pointers to the respective variables.
+Then, three diferent tasks are running to apply the respective PID controller. Note that these tasks refer to the same callback methods and we assign pointers to the respective variables.
+
+```c
+qSchedulerAddxTask(&TEMPERATURE_CONTROL_TASK, TEMPERATURE_CONTROL_TASK_Callback, HIGH_Priority, 60.0, PERIODIC, qEnabled, &TemperatureControl);
+qSchedulerAddxTask(&HUMIDITY_CONTROL_TASK, HUMIDITY_CONTROL_TASK_Callback, HIGH_Priority, 30.0, PERIODIC, qEnabled, &HumidityControl);
+qSchedulerAddxTask(&LIGHT_CONTROL_TASK, LIGHT_CONTROL_TASK_Callback, HIGH_Priority, 5.0, PERIODIC, qEnabled, &LigthControl);
+```
+
 
 # Activation Events
 ## Time elapsed
