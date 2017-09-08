@@ -10,8 +10,6 @@
         * [Simple send](https://github.com/kmilo17pet/QuarkTS/wiki#simple-send)
         * [Dequeue (Queue extraction)](https://github.com/kmilo17pet/QuarkTS/wiki#dequeue-queue-extraction)
         * [Ring-Buffers](https://github.com/kmilo17pet/QuarkTS/wiki#linked-ring-buffers)
-    * [Implementing your first QuarkTS-powered firmware](https://github.com/kmilo17pet/QuarkTS/wiki#implementing-your-first-quarkts-powered-firmware)
-    * [Programming style example](https://github.com/kmilo17pet/QuarkTS/wiki#programing-style-example)
 * [Core extensions](https://github.com/kmilo17pet/QuarkTS/wiki#core-extensions)
     * [Quark Finite State Machines (QFSM)](https://github.com/kmilo17pet/QuarkTS/wiki#quark-finite-state-machines-qsm)
     * [Co-routines](https://github.com/kmilo17pet/QuarkTS/wiki#co-routines)
