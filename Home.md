@@ -65,9 +65,48 @@ Every field of the structure are described as follows
    6. *byRBufferFull*: When the linked ring-buffer is full. A pointer to the RingBuffer will be available in the _EventData_ field.
    7. *byRBufferCount*: When the element-count of the linked ring-buffer reaches the specified value. A pointer to the RingBuffer will  be available in the _EventData_ field.
    8. *byRBufferEmpty*: When the linked ring-buffer is empty.  A pointer to the RingBuffer will be available in the _EventData_ field.
-* **UserData**: Task arguments defined at the time of its creation.
+* **UserData**: Task arguments defined at the time of its creation. This is the storage pointer.
 * **EventData**: Associated data of the event. Specific data will reside here according to the event source. This field will only have a NULL value when the trigger is _byTimeElapsed_ or _byPriority_.  
 * **FirstCall** :This flag indicates that a task is running for the first time. This flag can be used for data initialization purposes.
+
+### Local Task storage pointer (UserData)
+Tasks can store a pointer to specific variable, structure or array, which represents specific user data for a
+particular task. This may be needed if you plan to use same callback method for multiple tasks.
+Consider a scenario where you have to build a digital controller for many physical variables, for example a PID controller. The PID algorithm will be the same for all variables. The only difference wil be the variable input, the controlled output action and the PID gains. 
+In this case each of the tasks, will utilize the same callback methods. The only difference will be the I/O parameters (specific for each PID controller).
+
+Let's define a PID data structure with the I/O variables and gains.
+
+```c
+   typedef struct{
+        float yt; /*Measured variable (Controller Input)*/
+        float ut;; /*Controlled variable (Controller Output)*/
+        float Kc, Ki, Kd; /*PID Gains*/ 
+    }PID_Params_t;
+    
+    PID_Params_t TemperatureControl = {
+       0,0, /*Initial IO state of yt and ut*/
+       0.89, 0.122, 0.001 /*Kc, Ki, Kd*/
+    };
+
+    PID_Params_t HumidityControl= {
+       0,0, /*Initial IO state of yt and ut*/
+       2.5, 0.2354, 0.0015 /*Kc, Ki, Kd*/
+    };
+
+    PID_Params_t LigthControl= {
+       0,0, /*Initial IO state of yt and ut*/
+       5.36, 0.0891, 0.0 /*Kc, Ki, Kd*/
+    };
+
+```
+
+A task will be designed to  collect the sensor data and apply the respective control output.
+```c
+qSchedulerAddxTask(&IO_TASK, IO_TASK_Callback, MEDIUM_Priority, 0.1, PERIODIC, qEnabled, "iotask");
+```
+
+Then three diferent tasks are running to apply the respective PID controller. Note that these tasks refer to the same callback methods and we assign pointers to the respective variables.
 
 # Activation Events
 ## Time elapsed
