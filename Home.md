@@ -226,30 +226,6 @@ int main(void) {
 
  
 
-## Implementing your first QuarkTS-powered firmware
-Unpack the source files (QuarkTS.h, QuarkTS.c) and copy it into your project folder. Then include the header file and setup the instance of QuarkTS using the [qSchedulerSetup](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qschedulersetup) function inside the main thread,
-by adding the following code at the top of your main source file:
-
-File: **main.c**
-
-```c
-#include "QuarkTS.h"
-#define TIMER_TICK   0.001   /* 1ms */ 
-
-void main(void){
-    HardwareSetup();  //hardware specific code
-    Configure_Periodic_Timer_Interrupt_1ms(); // hardware specific code
-    qSchedulerSetup(TIMER_TICK, IdleTask_Callback, 10); 
-    /*
-    TODO: add Tasks to the scheduler scheme and run the scheduler
-    */
-}
-
-```
-
-**Note:** _the fuction  [qSchedulerSetup](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qschedulersetup)  must be called before any interaction with the scheduler._
-
-Now you can add a task by simply call the function [qSchedulerAddxTask](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qscheduleraddxtask)
 ## Core extensions
 
 ### Quark Finite State Machines (qSM)
