@@ -65,9 +65,10 @@ Every field of the structure are described as follows
    6. *byRBufferFull*: When the linked ring-buffer is full. A pointer to the RingBuffer will be available in the _EventData_ field.
    7. *byRBufferCount*: When the element-count of the linked ring-buffer reaches the specified value. A pointer to the RingBuffer will  be available in the _EventData_ field.
    8. *byRBufferEmpty*: When the linked ring-buffer is empty.  A pointer to the RingBuffer will be available in the _EventData_ field.
-* **UserData**: Task arguments defined at the time of its creation. This is the storage pointer.
+* **UserData**: The storage pointer. Tasks can store a pointer to specific variable, structure or array, which represents specific user data for a particular task. This may be needed if you plan to use the same callback method for multiple tasks.
 * **EventData**: Associated data of the event. Specific data will reside here according to the event source. This field will only have a NULL value when the trigger is _byTimeElapsed_ or _byPriority_.  
 * **FirstCall** :This flag indicates that a task is running for the first time. This flag can be used for data initialization purposes.
+
 
 
 # Activation Events
