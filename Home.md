@@ -80,22 +80,32 @@ Let's define a PID data structure with the I/O variables and gains.
 ```c
    typedef struct{
         float yt; /*Measured variable (Controller Input)*/
-        float ut;; /*Controlled variable (Controller Output)*/
+        float ut; /*Controlled variable (Controller Output)*/
+        float ie; /*Acumulated error*/
+        float pe; /*Previuous error*/
+        float dt; /*Controller Time Step*/
+        float sp; /*Set-Point*/
         float Kc, Ki, Kd; /*PID Gains*/ 
     }PID_Params_t;
     
     PID_Params_t TemperatureControl = {
-       0,0, /*Initial IO state of yt and ut*/
+       0,0,0,0, /*Initial IO state of yt and ut*/
+       60.0, /*time step*/
+       28.5, /*Set-Point*/
        0.89, 0.122, 0.001 /*Kc, Ki, Kd*/
     };
 
     PID_Params_t HumidityControl= {
-       0,0, /*Initial IO state of yt and ut*/
+       0,0,0,0, /*Initial IO state of yt and ut*/
+       30.0, /*time step*/
+       60.0, /*Set-Point*/
        2.5, 0.2354, 0.0015 /*Kc, Ki, Kd*/
     };
 
     PID_Params_t LigthControl= {
-       0,0, /*Initial IO state of yt and ut*/
+       0,0,0,0, /*Initial IO state of yt and ut*/
+       5.0, /*time step*/
+       45.0, /*Set-Point*/
        5.36, 0.0891, 0.0 /*Kc, Ki, Kd*/
     };
 
@@ -106,12 +116,35 @@ A task will be designed to  collect the sensor data and apply the respective con
 qSchedulerAddxTask(&IO_TASK, IO_TASK_Callback, MEDIUM_Priority, 0.1, PERIODIC, qEnabled, "iotask");
 ```
 
+```c
+void IO_TASK_Callback(qEvent_t e){
+    TemperatureControl.yt  = SampleTemperatureSensor();
+    HumidityControl.yt  = SampleHumiditySensor();
+    LigthControl.yt  = SampleLightSensor();
+    WriteTemperatureActuatorValue( TemperatureControl.ut );
+    WriteHumidityActuatorValue( HumidityControl.ut );
+    WriteLightActuatorValue( LigthControl.ut ); 
+}
+```
+
 Then, three diferent tasks are running to apply the respective PID controller. Note that these tasks refer to the same callback methods and we assign pointers to the respective variables.
 
 ```c
-qSchedulerAddxTask(&TEMPERATURE_CONTROL_TASK, TEMPERATURE_CONTROL_TASK_Callback, HIGH_Priority, 60.0, PERIODIC, qEnabled, &TemperatureControl);
-qSchedulerAddxTask(&HUMIDITY_CONTROL_TASK, HUMIDITY_CONTROL_TASK_Callback, HIGH_Priority, 30.0, PERIODIC, qEnabled, &HumidityControl);
-qSchedulerAddxTask(&LIGHT_CONTROL_TASK, LIGHT_CONTROL_TASK_Callback, HIGH_Priority, 5.0, PERIODIC, qEnabled, &LigthControl);
+qSchedulerAddxTask(&TEMPERATURE_CONTROL_TASK, PIDControl_Callback, HIGH_Priority, 60.0, PERIODIC, qEnabled, &TemperatureControl);
+qSchedulerAddxTask(&HUMIDITY_CONTROL_TASK, PIDControl_Callback, HIGH_Priority, 30.0, PERIODIC, qEnabled, &HumidityControl);
+qSchedulerAddxTask(&LIGHT_CONTROL_TASK, PIDControl_Callback, HIGH_Priority, 5.0, PERIODIC, qEnabled, &LigthControl);
+```
+
+```c
+void PIDControl_Callback(qEvent_t e){
+    PID_Params_t *Controller = (PID_Params_t *)e->UserData; /* Obtain reference to specific controller structure inside the common callback method */
+    float Error, derivative;
+    Error = Controller->sp - Controller->yt;
+    Controller->ie += Error*Controller->dt;
+    derivative = (Error - Controller->pe)/Controller->dt;
+    Controller->pe = Error;
+    Controller->ut = Controller->Kc*Error  +  Controller->Ki*Controller->ie + Controller->Kd*derivative;
+}
 ```
 
 
