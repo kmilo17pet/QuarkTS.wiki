@@ -77,3 +77,39 @@ int main(void) {
 }
 ```
  
+
+### Obtain task-EventData from a state machine
+When a task is running a dedicated state-machine, the specific task event-info can be obtained a generic pointer inside the **Data** field of the FSM pointer passed as input argument inside every state. Check the example below.
+
+```c
+qSM_Status_t Example_State(qSM_t* fsm){
+    qEvent_t e = fsm->Data;
+    if(e->FirstCall){
+        /*
+        TODO: Task initialization
+        */
+    }
+    switch(e->Trigger){
+        case byTimeElapsed:
+        /*
+        TODO: Code for this case
+        */
+        break;
+        case byQueueExtraction:
+        /*
+        TODO: Code for this case
+        */
+        break;
+        case byAsyncEvent:
+        /*
+        TODO: Code for this case
+        */
+        break;
+        default: break;
+    }
+    /*
+    TODO: State code
+    */
+    return qSM_EXIT_SUCCESS;
+}
+```
