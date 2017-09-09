@@ -20,7 +20,7 @@ qSM_Status_t State_LED_Off(qSM_t* fsm){
     }
     return qSM_EXIT_SUCCESS;
 }
-
+/*-------------------------------------------------------------------------------*/
 qSM_Status_t State_LED_On(qSM_t* fsm){
     static qSTimer_t timeout;
     if(fsm->StateFirstEntry){
@@ -35,7 +35,7 @@ qSM_Status_t State_LED_On(qSM_t* fsm){
     }
     return qSM_EXIT_SUCCESS;
 }
-
+/*-------------------------------------------------------------------------------*/
 qSM_Status_t State_LED_Blink(qSM_t* fsm){
     static qSTimer_t timeout;
     if(fsm->StateFirstEntry){
