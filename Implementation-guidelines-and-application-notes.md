@@ -12,8 +12,41 @@ Then we define our states
 
 ```c
 qSM_Status_t State_LED_Off(qSM_t* fsm){
+    if(fsm->StateFirstEntry){
+        TURN_LED_OFF();
+    }
+    if(BUTTON_PRESSED){
+        fsm->NextState = State_LED_On;
+    }
     return qSM_EXIT_SUCCESS;
 }
+
+qSM_Status_t State_LED_On(qSM_t* fsm){
+    static qSTimer_t timeout;
+    if(fsm->StateFirstEntry){
+        qSTimerSet(&timeout, 10.0);
+        TURN_LED_ON();
+    }
+    if(qSTimerExpired(&timeout)){
+        fsm->NextState = State_LED_Off;
+    }
+    if(BUTTON_PRESSED){
+        fsm->NextState = State_LED_Blink;
+    }
+    return qSM_EXIT_SUCCESS;
+}
+
+qSM_Status_t State_LED_Blink(qSM_t* fsm){
+    static qSTimer_t timeout;
+    if(fsm->StateFirstEntry){
+        qSTimerSet(&timeout, 10.0);
+    }
+    if(qSTimerExpired(&timeout) || BUTTON_PRESSED){
+        fsm->NextState = State_LED_Off;
+    }
+    return qSM_EXIT_SUCCESS;
+}
+
 ```
 First we attach a task running a dedicated state machine
 ```c
