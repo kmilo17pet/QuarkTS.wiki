@@ -125,7 +125,7 @@ Let's define our global variables...
 qTask_t LED_Task;
 qFSM_t LED_FSM;
 ```
-Then we define our states
+Then, we define our states as the flow-diagram showed above.
 
 ```c
 qSM_Status_t State_LED_Off(qSM_t* fsm){
