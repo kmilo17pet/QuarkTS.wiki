@@ -114,8 +114,8 @@ qSM_Status_t Example_State(qSM_t* fsm){
 }
 ```
 
-### A simple state machine example
-Consider an example system that contains a microcontroller connected to an LED and a push button. In this example system one press of the button turns on the LED, a second push of the button will make the LED blink, and if the button is pressed again the LED will turn off. Also, our system must turn off the LED after a period of inactivity. If the button hasn't been pressed in the last 10 seconds, the LED will turn off. 
+### A simple example demonstrating a state machine implementation and STimers usage
+In this example system, one press of the button turns on the LED, a second push of the button will make the LED blink, and if the button is pressed again the LED will turn off. Also, our system must turn off the LED after a period of inactivity. If the button hasn't been pressed in the last 10 seconds, the LED will turn off. 
 ![ Example system state diagram](https://sites.google.com/site/grupoicaro/led_fsm.jpg?attredirects=0&d=1)
 
 
