@@ -13,7 +13,7 @@ Then we define our states
 ```c
 qSM_Status_t State_LED_Off(qSM_t* fsm){
     if(fsm->StateFirstEntry){
-        TURN_LED_OFF();
+        LED_OUTPUT = 0;
     }
     if(BUTTON_PRESSED){
         fsm->NextState = State_LED_On;
@@ -25,7 +25,7 @@ qSM_Status_t State_LED_On(qSM_t* fsm){
     static qSTimer_t timeout;
     if(fsm->StateFirstEntry){
         qSTimerSet(&timeout, 10.0);
-        TURN_LED_ON();
+        LED_OUTPUT = 1;
     }
     if(qSTimerExpired(&timeout)){
         fsm->NextState = State_LED_Off;
@@ -38,11 +38,15 @@ qSM_Status_t State_LED_On(qSM_t* fsm){
 /*-------------------------------------------------------------------------------*/
 qSM_Status_t State_LED_Blink(qSM_t* fsm){
     static qSTimer_t timeout;
+    static qSTimer_t blinktime;
     if(fsm->StateFirstEntry){
         qSTimerSet(&timeout, 10.0);
     }
     if(qSTimerExpired(&timeout) || BUTTON_PRESSED){
         fsm->NextState = State_LED_Off;
+    }
+    if(qSTimerFreeRun(&blinktime, 0.5)){
+       LED_OUTPUT = !LED_OUTPUT;
     }
     return qSM_EXIT_SUCCESS;
 }
