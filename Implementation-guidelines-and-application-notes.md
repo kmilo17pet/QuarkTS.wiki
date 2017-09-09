@@ -1,64 +1,5 @@
 Read [this](https://github.com/kmilo17pet/QuarkTS/wiki/Getting-started-with-QuarkTS) to getting started with QuarkTS
 
-### A simple state machine example
-Consider an example system that contains a microcontroller connected to an LED and a push button. In this example system one press of the button turns on the LED, a second push of the button will make the LED blink, and if the button is pressed again the LED will turn off. Also, our system must turn off the LED after a period of inactivity. If the button hasn't been pressed in the last 10 seconds, the LED will turn off. 
-![ Example system state diagram](https://sites.google.com/site/grupoicaro/led_fsm.jpg?attredirects=0&d=1)
-
-
-Let's define our global variables...
-```c
-qTask_t LED_Task;
-qFSM_t LED_FSM;
-```
-Then we define our states
-
-```c
-qSM_Status_t State_LED_Off(qSM_t* fsm){
-    if(fsm->StateFirstEntry){
-        LED_OUTPUT = 0;
-    }
-    if(BUTTON_PRESSED){
-        fsm->NextState = State_LED_On;
-    }
-    return qSM_EXIT_SUCCESS;
-}
-/*-------------------------------------------------------------------------------*/
-qSM_Status_t State_LED_On(qSM_t* fsm){
-    static qSTimer_t timeout;
-    if(fsm->StateFirstEntry){
-        qSTimerSet(&timeout, 10.0); /*STimer gets armed*/
-        LED_OUTPUT = 1;
-    }
-    if(qSTimerExpired(&timeout)){ /*check if the timeout expired*/
-        fsm->NextState = State_LED_Off;
-    }
-    if(BUTTON_PRESSED){
-        fsm->NextState = State_LED_Blink;
-    }
-    return qSM_EXIT_SUCCESS;
-}
-/*-------------------------------------------------------------------------------*/
-qSM_Status_t State_LED_Blink(qSM_t* fsm){
-    static qSTimer_t timeout;
-    static qSTimer_t blinktime;
-    if(fsm->StateFirstEntry){
-        qSTimerSet(&timeout, 10.0);
-    }
-    if(qSTimerExpired(&timeout) || BUTTON_PRESSED){
-        fsm->NextState = State_LED_Off;
-    }
-    if(qSTimerFreeRun(&blinktime, 0.5)){
-       LED_OUTPUT = !LED_OUTPUT;
-    }
-    return qSM_EXIT_SUCCESS;
-}
-
-```
-Finnaly we add the task to the scheduling scheme running a dedicated state machine.
-```c
-qSchedulerAddSMTask(&LED_Task, HIGH_Priority, 0.1, &LED_FSM, A_State, NULL, NULL, NULL, NULL, qEnabled, NULL);
-```
-
 ### Linked RBuffers
 This example shows the usage of the QuarkTS RBuffers. The application is the classic producer/consumer example. The producer task puts data into the buffer. When the buffer reaches the trigger level, the consumer task is triggered to start fetching data from the buffer. 
 
@@ -171,6 +112,65 @@ qSM_Status_t Example_State(qSM_t* fsm){
     */
     return qSM_EXIT_SUCCESS;
 }
+```
+
+### A simple state machine example
+Consider an example system that contains a microcontroller connected to an LED and a push button. In this example system one press of the button turns on the LED, a second push of the button will make the LED blink, and if the button is pressed again the LED will turn off. Also, our system must turn off the LED after a period of inactivity. If the button hasn't been pressed in the last 10 seconds, the LED will turn off. 
+![ Example system state diagram](https://sites.google.com/site/grupoicaro/led_fsm.jpg?attredirects=0&d=1)
+
+
+Let's define our global variables...
+```c
+qTask_t LED_Task;
+qFSM_t LED_FSM;
+```
+Then we define our states
+
+```c
+qSM_Status_t State_LED_Off(qSM_t* fsm){
+    if(fsm->StateFirstEntry){
+        LED_OUTPUT = 0;
+    }
+    if(BUTTON_PRESSED){
+        fsm->NextState = State_LED_On;
+    }
+    return qSM_EXIT_SUCCESS;
+}
+/*-------------------------------------------------------------------------------*/
+qSM_Status_t State_LED_On(qSM_t* fsm){
+    static qSTimer_t timeout;
+    if(fsm->StateFirstEntry){
+        qSTimerSet(&timeout, 10.0); /*STimer gets armed*/
+        LED_OUTPUT = 1;
+    }
+    if(qSTimerExpired(&timeout)){ /*check if the timeout expired*/
+        fsm->NextState = State_LED_Off;
+    }
+    if(BUTTON_PRESSED){
+        fsm->NextState = State_LED_Blink;
+    }
+    return qSM_EXIT_SUCCESS;
+}
+/*-------------------------------------------------------------------------------*/
+qSM_Status_t State_LED_Blink(qSM_t* fsm){
+    static qSTimer_t timeout;
+    static qSTimer_t blinktime;
+    if(fsm->StateFirstEntry){
+        qSTimerSet(&timeout, 10.0);
+    }
+    if(qSTimerExpired(&timeout) || BUTTON_PRESSED){
+        fsm->NextState = State_LED_Off;
+    }
+    if(qSTimerFreeRun(&blinktime, 0.5)){
+       LED_OUTPUT = !LED_OUTPUT;
+    }
+    return qSM_EXIT_SUCCESS;
+}
+
+```
+Finnaly we add the task to the scheduling scheme running a dedicated state machine.
+```c
+qSchedulerAddSMTask(&LED_Task, HIGH_Priority, 0.1, &LED_FSM, A_State, NULL, NULL, NULL, NULL, qEnabled, NULL);
 ```
 
 ### Local Task storage pointer (UserData)
