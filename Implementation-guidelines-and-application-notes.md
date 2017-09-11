@@ -214,7 +214,7 @@ Let's define a PID data structure with the I/O variables and gains.
 
 ```
 
-A task will be designed to  collect the sensor data and apply the respective control output.
+A task will be designed to collect the sensor data and apply the respective control output.
 ```c
 qSchedulerAddxTask(&IO_TASK, IO_TASK_Callback, MEDIUM_Priority, 0.1, PERIODIC, qEnabled, "iotask");
 ```
