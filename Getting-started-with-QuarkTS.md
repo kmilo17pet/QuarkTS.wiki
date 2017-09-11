@@ -22,9 +22,11 @@ void main(void){
 
 **Note:** _the fuction  [qSchedulerSetup](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qschedulersetup)  must be called before any interaction with the scheduler._
 
-**Note:** the procedure *HardwareSetup()* will be the function with all the hardware instructions needed to initialize your specific hardware system.
+**Note:** _the fuction  [qSchedulerSetup](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qschedulersetup)  must be called before any interaction with the scheduler._
 
-**Note:** The procedure *Configure_Periodic_Timer_Interrupt_1ms()* will be the function with all the hardware instructions needed to initialize and run a hardware timer with an overflow tick of 1 millisecond.
+**Note:** _the procedure *HardwareSetup()* will be the function with all the hardware instructions needed to initialize your specific hardware system._
+
+**Note:** _The procedure *Configure_Periodic_Timer_Interrupt_1ms()* will be the function with all the hardware instructions needed to initialize and run a timer with an overflow tick of 1 millisecond._
 
 Now you can add a task by simply call the function [qSchedulerAddxTask](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qscheduleraddxtask)
 
