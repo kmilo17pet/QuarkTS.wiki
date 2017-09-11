@@ -101,3 +101,5 @@ void main(void){
 }
 
 ```
+
+For implementation guidelines and application notes go [here](https://github.com/kmilo17pet/QuarkTS/wiki/Implementation-guidelines-and-application-notes)
