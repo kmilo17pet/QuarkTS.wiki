@@ -16,8 +16,8 @@
     * [STimers](https://github.com/kmilo17pet/QuarkTS/wiki#stimers)
 
 ***
-[Getting started with QuarkTS](https://github.com/kmilo17pet/QuarkTS/wiki/Getting-started-with-QuarkTS)
-[Implementation guidelines and application notes](https://github.com/kmilo17pet/QuarkTS/wiki/Implementation-guidelines-and-application-notes)
+* [Getting started with QuarkTS](https://github.com/kmilo17pet/QuarkTS/wiki/Getting-started-with-QuarkTS)
+* [Implementation guidelines and application notes](https://github.com/kmilo17pet/QuarkTS/wiki/Implementation-guidelines-and-application-notes)
 ***
 
 ## APIS
