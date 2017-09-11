@@ -122,8 +122,8 @@ In this example system, one press of the button turns on the LED, a second push 
 
 Let's define our global variables...
 ```c
-qTask_t LED_Task;
-qFSM_t LED_FSM;
+qTask_t LED_Task; /*The task handler*/
+qFSM_t LED_FSM; /*The state-machine handler*/
 ```
 Then, we define our states as the flow-diagram showed above.
 
