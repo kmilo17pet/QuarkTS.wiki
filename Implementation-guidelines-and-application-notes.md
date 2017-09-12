@@ -16,7 +16,7 @@ void interrupt Timer0_ISR(void) {
     qSchedulerSysTick();   
 }
 /*-------------------------------------------------------------------------------*/
-qTask_t TSK_PRODUCER, TSK_CONSUMER; /*task handlers*/
+qTask_t TSK_PRODUCER, TSK_CONSUMER; /*task nodes*/
 qRBuffer_t handler_RBuffer; /*Ring-Buffer Handler*/
 
 /*-------------------------------------------------------------------------------*/
@@ -122,7 +122,7 @@ In this example system, one press of the button turns on the LED, a second push 
 
 Let's define our global variables...
 ```c
-qTask_t LED_Task; /*The task handler*/
+qTask_t LED_Task; /*The task node*/
 qFSM_t LED_FSM; /*The state-machine handler*/
 ```
 Then, we define our states as the flow-diagram showed above.
