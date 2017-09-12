@@ -174,7 +174,7 @@ Finnaly we add the task to the scheduling scheme running a dedicated state machi
 qSchedulerAddSMTask(&LED_Task, HIGH_Priority, 0.1, &LED_FSM, A_State, NULL, NULL, NULL, NULL, qEnabled, NULL);
 ```
 
-### Local Task storage pointer (UserData)
+### Local storage pointer (UserData)
 Consider a scenario where you have to build a digital controller for many physical variables, for example a PID controller. The PID algorithm will be the same for all variables. The only difference will be the variable input, the controlled output action and the PID gains. 
 In this case each of the tasks, will utilize the same callback methods. The only difference will be the I/O parameters (specific for each PID controller).
 
