@@ -137,9 +137,9 @@ Add a task to the scheduling scheme. The task is scheduled to run every **Time**
 * **Time** - Execution interval defined in seconds (floating-point format). For inmediate execution (Time= *TIME_INMEDIATE*).
 
 * **nExecutions** - Number of task executions (Integer value).  For indefinite execution (nExecutions= *PERIODIC* or *INDEFINITE*). 
-Tasks do not remember the number of iteration set initially. After the iterations are done, internal iteration counter is 0. If you need to perform another set of iterations, you need to set the number of iterations again. 
+Tasks do not remember the number of iteration set initially. After the iterations are done, internal iteration counter is 0. If you need to perform another set of iterations, you need to set the number of iterations again and resume the task. 
 
- > Note 1: Tasks which performed all their iterations put their own state to **qDisabled**.
+ > Note 1: Tasks which performed all their iterations put their own state to **qDisabled**(Suspended).
 
  > Note 2: Asynchronous triggers do not affect the iteration counter.
 
