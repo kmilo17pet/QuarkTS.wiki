@@ -9,6 +9,20 @@ Read [this](https://github.com/kmilo17pet/QuarkTS/wiki/Getting-started-with-Quar
 - Task1 disables Task3 on its last iteration and changed Task2 to run every 1/2 seconds.
 - At the end Task2 is the only task running every 1/2 seconds.
 
+```c
+#include <stdio.h>
+#include <stdlib.h>
+#include <stdint.h>
+
+#include "QuarkTS.h"
+#define TIMER_TICK   0.001   /* 1ms */ 
+
+qTask_t task1, task2, task3; /*task nodes*/
+/*-------------------------------------------------------------------------------*/
+void interrupt Timer0_ISR(void) {
+    qSchedulerSysTick();   
+}
+```
 
 ### Linked RBuffers
 This example shows the usage of the QuarkTS RBuffers. The application is the classic producer/consumer example. The producer task puts data into the buffer. When the buffer reaches the trigger level, the consumer task is triggered to start fetching data from the buffer. 
