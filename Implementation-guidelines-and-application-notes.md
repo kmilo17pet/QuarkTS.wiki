@@ -23,11 +23,32 @@ void interrupt Timer0_ISR(void) {
     qSchedulerSysTick();   
 }
 /*-------------------------------------------------------------------------------*/
+void Task1_Callback(qEvent_t e){
+    puts("Im Task1");
+
+    if(e->FirstIteration){
+        qTaskResume(&Task3);    
+    }
+    
+    if(e->LastIteration){
+        qTaskSuspend(&Task3);
+        qTaskSetTime(&Task2, 0.5);
+    }
+}
+/*-------------------------------------------------------------------------------*/
+void Task2_Callback(qEvent_t e){
+    puts("Im Task2");
+}
+/*-------------------------------------------------------------------------------*/
+void Task3_Callback(qEvent_t e){
+    puts("Im Task3");
+}
+/*-------------------------------------------------------------------------------*/
 int main(void) {    
     HardwareSetup();  //hardware specific code
     Configure_Periodic_Timer0_Interrupt_1ms(); // hardware specific code to fire interrupts at 1ms - timer tick
     
-    qSchedulerSetup(TIMER_TICK, IdleTask_Callback, 10);     
+    qSchedulerSetup(TIMER_TICK, NULL, 10);     
    
     qSchedulerAddxTask(&Task1, Task1_Callback, 50, 2.0, 10, qEnabled, NULL);
     qSchedulerAddxTask(&Task2, Task2_Callback, 50, 3.0, qPeriodic, qEnabled, NULL);
