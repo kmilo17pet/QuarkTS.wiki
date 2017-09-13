@@ -1,5 +1,15 @@
 Read [this](https://github.com/kmilo17pet/QuarkTS/wiki/Getting-started-with-QuarkTS) to getting started with QuarkTS
 
+### A simple task interaction example
+Initially only tasks 1 and 2 are enabled.
+Task1 runs every 2 seconds 10 times and then stops.
+Task2 runs every 3 seconds indefinitely.
+Task1 enables Task3 at its first run.
+Task3 run every 5 seconds.
+Task1 disables Task3 on its last iteration and changed Task2 to run every 1/2 seconds.
+At the end Task2 is the only task running every 1/2 seconds.
+
+
 ### Linked RBuffers
 This example shows the usage of the QuarkTS RBuffers. The application is the classic producer/consumer example. The producer task puts data into the buffer. When the buffer reaches the trigger level, the consumer task is triggered to start fetching data from the buffer. 
 
