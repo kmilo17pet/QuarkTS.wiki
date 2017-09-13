@@ -22,6 +22,21 @@ qTask_t task1, task2, task3; /*task nodes*/
 void interrupt Timer0_ISR(void) {
     qSchedulerSysTick();   
 }
+/*-------------------------------------------------------------------------------*/
+int main(void) {    
+    HardwareSetup();  //hardware specific code
+    Configure_Periodic_Timer0_Interrupt_1ms(); // hardware specific code to fire interrupts at 1ms - timer tick
+    
+    qSchedulerSetup(TIMER_TICK, IdleTask_Callback, 10);     
+   
+    qSchedulerAddxTask(&Task1, Task1_Callback, 50, 2.0, 10, qEnabled, NULL);
+    qSchedulerAddxTask(&Task2, Task2_Callback, 50, 3.0, qPeriodic, qEnabled, NULL);
+    qSchedulerAddxTask(&Task2, Task3_Callback, 50, 5.0, qPeriodic, qDisabled, NULL);
+    qSchedulerRun();
+	
+    return 0;
+}
+
 ```
 
 ### Linked RBuffers
