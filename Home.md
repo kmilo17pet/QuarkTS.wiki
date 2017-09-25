@@ -1,7 +1,7 @@
 ### A Non-Preemptive Task Scheduler for low-range MCUs
 
 ## What is QuarkTS? 
-Is a simple [non-Preemtive](https://en.wikipedia.org/wiki/Cooperative_multitasking) Real-Time static scheduler for cooperative task applications. The scheduler algorithm is essentially a cyclic-executive loop that dispatches control of the CPU to tasks that have been scheduled for execution. In short, the task scheduler will either use a linked execution chain approach, and a queue to provide true FIFO priority-scheduling. QuarkTS is suitable for small-footprint embedded system because it consumes little memory of the system.
+Is a simple [non-Preemtive](https://en.wikipedia.org/wiki/Cooperative_multitasking) Real-Time static scheduler for cooperative task applications. The scheduler algorithm is essentially a [cyclic-executive](https://en.wikipedia.org/wiki/Cyclic_executive) loop that dispatches control of the CPU to tasks that have been scheduled for execution. In short, the task scheduler will either use a [linked chain](https://en.wikipedia.org/wiki/Linked_data_structure) execution approach, and a queue to provide true FIFO priority-scheduling. QuarkTS is suitable for small-footprint embedded system because it consumes little memory of the system.
 
 The most significant feature of the QuarkTS tasks is that they are NOT preemptable. Once a task starts its execution, it 'owns' the CPU in Base Level (non-Interrupt) until it returns. In other words, except when the CPU is servicing an event in interrupt-level, the CPU will be executing the task until returns, then, the control back to the task-scheduler. This has however, significant benefits: you don't need to worry about concurrency inside the callback method, since only one callback method runs at a time and could not be interrupted. All resources are yours for that period of time, no one can switch the value of variables (except interrupt functions of course...). It is a stable and predictable environment and it helps a lot with writing stable code.
 
@@ -112,7 +112,7 @@ _[qTaskSendEvent](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qtasksendevent
 _So, if your applications notifies multiple events to the same task in the interrupt level, try usign the priority-queue with [qTaskQueueEvent](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qtaskqueueevent)._
 
 ### Dequeue (Queue extraction)
-QuarkTs integrates an FIFO priority queue to handle multiple events in a cooperative multitasking environment.
+QuarkTs integrates an FIFO [priority queue](https://en.wikipedia.org/wiki/Priority_queue) to handle multiple events in a cooperative multitasking environment.
 This kind of queue, is somewhat similar to a standard queue, with an important distinction: each task is added to the queue with the corresponding priority level, and will be later removed from the queue with the highest priority task first. That is, the tasks are (conceptually) stored in the queue in priority order instead of in insertion order.  If two tasks have the same priority, they are served in the FIFO form according to their order in the queue.
 
 ![FIFO Priority Queue behaivor](https://sites.google.com/site/grupoicaro/quarkts_prioqueue.jpg?attredirects=0&d=1)
