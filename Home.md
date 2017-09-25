@@ -1,13 +1,14 @@
 ### A Non-Preemptive Task Scheduler for low-range MCUs
 
 ## What is QuarkTS? 
-Is a simple [non-Preemtive](https://en.wikipedia.org/wiki/Cooperative_multitasking) Real-Time static scheduler for cooperative task applications. The scheduler algorithm is essentially a [cyclic-executive](https://en.wikipedia.org/wiki/Cyclic_executive) loop that dispatches control of the CPU to tasks that have been scheduled for execution. In short, the task scheduler will either use a [linked chain](https://en.wikipedia.org/wiki/Linked_data_structure) execution approach, and a queue to provide true FIFO priority-scheduling. QuarkTS is suitable for small-footprint embedded system because it consumes little memory of the system.
+Is a simple [non-Preemtive](https://en.wikipedia.org/wiki/Cooperative_multitasking) Real-Time quasi-static scheduler for cooperative task applications. The scheduler algorithm is essentially a [cyclic-executive](https://en.wikipedia.org/wiki/Cyclic_executive) loop that dispatches control of the CPU to tasks that have been scheduled for execution. In short, the task scheduler will either use a [linked chain](https://en.wikipedia.org/wiki/Linked_data_structure) execution approach, and a queue to provide true FIFO priority-scheduling. QuarkTS is suitable for small-footprint embedded system because it consumes little memory of the system.
 
 The most significant feature of the QuarkTS tasks is that they are NOT preemptable. Once a task starts its execution, it 'owns' the CPU in Base Level (non-Interrupt) until it returns. In other words, except when the CPU is servicing an event in interrupt-level, the CPU will be executing the task until returns, then, the control back to the task-scheduler. This has however, significant benefits: you don't need to worry about concurrency inside the callback method, since only one callback method runs at a time and could not be interrupted. All resources are yours for that period of time, no one can switch the value of variables (except interrupt functions of course...). It is a stable and predictable environment and it helps a lot with writing stable code.
 
 **Note 1:** _QuarkTS has no direct hardware dependencies, so it is portable to many platforms._
 
-**Note 2:** _QuarkTS is a static scheduler , consequently, it don't use the dynamic memory allocation and the assignment of tasks must be done before program execution begins. Information regarding task execution times and processing resources is assumed to be known at compile time._ 
+**Note 2:** _QuarkTS is a Quasi-static scheduler , consequently, it don't use the dynamic memory allocation and the assignment of tasks must be done before program execution begins, however, most of the scheduling parameters regarding  task execution, can be changed made at run-time._
+
 
 ### Timing approach
 QuarkTS uses a Time-Triggered Architecture [(TTA)](https://en.wikipedia.org/wiki/Time-triggered_architecture), in which the tasks are triggered by comparing the corresponding task-time with a monotonic real-time clock. To meet the real-time requirements, the clock must be fed with a constant tick generated with a periodic background timer. 
