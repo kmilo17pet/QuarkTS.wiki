@@ -740,7 +740,7 @@ Yields until the logical condition being true.
 ```c
 qMemoryHeapCreate(NAME, N, ALLOC_SIZE)
 ```
-This macro creates and initilises a memory heap pool. The parameter alloc size should be of type _qMEM_size_t_.
+This macro creates and initialises a memory heap pool.
 
 ### Parameters:
 
@@ -750,29 +750,11 @@ This macro creates and initilises a memory heap pool. The parameter alloc size s
  
 * **ALLOC_SIZE** - Size of each memory block. Use one of the following options:
 
-> MEMBLOCK_4_BYTE	
-
-> MEMBLOCK_8_BYTE	
-
-> MEMBLOCK_16_BYTE	
-
-> MEMBLOCK_32_BYTE	
-
-> MEMBLOCK_64_BYTE	
-
-> MEMBLOCK_128_BYTE	
-
-> MEMBLOCK_256_BYTE	
-
-> MEMBLOCK_512_BYTE	
-
-> MEMBLOCK_1024_BYTE	
-
-> MEMBLOCK_2048_BYTE
-
-> MEMBLOCK_4096_BYTE
-
-> MEMBLOCK_8192_BYTE	
+MEMBLOCK_4_BYTE, MEMBLOCK_8_BYTE, MEMBLOCK_16_BYTE, MEMBLOCK_32_BYTE, 
+	
+MEMBLOCK_64_BYTE, MEMBLOCK_128_BYTE, MEMBLOCK_256_BYTE, MEMBLOCK_512_BYTE,
+	
+MEMBLOCK_1024_BYTE, MEMBLOCK_2048_BYTE, MEMBLOCK_4096_BYTE, MEMBLOCK_8192_BYTE	
 
 
 
