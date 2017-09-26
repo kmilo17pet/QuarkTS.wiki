@@ -201,3 +201,10 @@ Features:
 - Provides a non-blocking equivalent to delay function.
 - Each STimer encapsulate its own expiration (timeout) time.
 - Provides elapsed time and remaining time APIs.
+
+### Memory Management
+There is an implementation of a fixed-size memory allocator with different heaps. 
+- The allocating policy is first fit. 
+- Memory is always allocated from a pre-defined memory heap. 
+- Each memory heap has its own defined minimum allocatable size. In practice this is the size of a memory block. 
+- The allocated memory must alwasy be returned to the heap from which was allocated.
