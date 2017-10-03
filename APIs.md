@@ -236,6 +236,23 @@ Returns qTrue on successs, otherwise returns qFalse;
 
 ***
 
+# qSchedulerRemoveTask
+```c
+qBool_t qSchedulerRemoveTask(qTask_t *Task)
+```
+Remove the task from the scheduling scheme.
+
+### Parameters:
+
+* **Task** -  A pointer to the task node.
+
+### Return value:
+Return qTrue if success, otherwise returns qFalse.
+
+
+
+***
+
 # qTaskSendEvent
 ```c
 void qTaskSendEvent(qTask_t *Task, void* eventdata)
