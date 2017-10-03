@@ -29,10 +29,11 @@
 * [qSchedulerSetReleaseCallback](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qschedulersetreleasecallback)
 * [qSchedulerSetInterruptsED](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qschedulersetinterruptsed)
 * [qSchedulerSetIdleTask](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qschedulersetidletask)
-### Adding task to the scheduling scheme
+### Scheduling scheme
 * [qSchedulerAddxTask](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qscheduleraddxtask)
 * [qSchedulerAddeTask](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qscheduleraddetask)
 * [qSchedulerAddSMTask](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qscheduleraddsmtask)
+* [qSchedulerRemoveTask](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qschedulerremovetask)
 ### Task Asyncronous events
 * [qTaskSendEvent](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qtasksendevent)
 * [qTaskQueueEvent](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qtaskqueueevent)
