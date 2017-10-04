@@ -69,8 +69,8 @@ Every field of the structure are described as follows
 * **UserData**: The storage pointer. Tasks can store a pointer to specific variable, structure or array, which represents specific user data for a particular task. This may be needed if you plan to use the same callback method for multiple tasks.
 * **EventData**: Associated data of the event. Specific data will reside here according to the event source. This field will only have a NULL value when the trigger is _byTimeElapsed_ or _byPriority_.  
 * **FirstCall** :This flag indicates that a task is running for the first time. This flag can be used for data initialization purposes.
-
-
+* **FirstIteration** :Indicates whether current pass is the first iteration of the task. This flag will be only set when time-elapsed events occours and the Iteration counter has been parametrized. Asyncronous events never change the task iteration counter, consequently doesn't have effect in this flag .
+* **LastIteration** :Indicates whether current pass is the last iteration of the task. This flag will be only set when time-elapsed events occours and the Iteration counter has been parametrized. Asyncronous events never change the task iteration counter, consequently doesn't have effect in this flag 
 
 # Activation Events
 ## Time elapsed
