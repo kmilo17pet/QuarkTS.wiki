@@ -678,7 +678,7 @@ The remaining time specified in epochs.
 
 # qStateMachine_Init
 ```c
-qBool_t qStateMachine_Init(qSM_t *obj, qSM_State_t InitState, qSM_State_t SuccessState, qSM_State_t FailureState, qSM_State_t UnexpectedState);
+qBool_t qStateMachine_Init(qSM_t *obj, qSM_State_t InitState, qSM_State_t SuccessState, qSM_State_t FailureState, qSM_State_t UnexpectedState, qSM_State_t BeforeAnyState);
 ```
 Initializes a finite state machine (FSM).
 
@@ -693,6 +693,8 @@ Initializes a finite state machine (FSM).
 * **FailureState** - State performed after a state finish with return status qSM_EXIT_FAILURE. This argument is a pointer to a callback function with a qFSM_t pointer as input argument.
 
 * **UnexpectedState** - State performed after a state finish with return status value between -32766 and 32767. This argument is a pointer to a callback function with a qFSM_t pointer as input argument.
+
+* **BeforeAnyState** - State performed before any state execution. This argument is a pointer to a callback function with a qFSM_t pointer as input argument.
 
 ### Return value:
 Returns qTrue on successs, otherwise returns qFalse. 
