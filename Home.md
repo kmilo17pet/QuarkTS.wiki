@@ -7,7 +7,7 @@ The most significant feature of the QuarkTS tasks is that they are NOT preemptab
 
 **Note 1:** _QuarkTS has no direct hardware dependencies, so it is portable to many platforms._
 
-**Note 2:** _QuarkTS is a Quasi-static scheduler , consequently, it don't use the dynamic memory allocation and the assignment of tasks must be done before program execution begins, however, most of the scheduling parameters regarding  task execution, can be changed made at run-time._
+**Note 2:** _QuarkTS is a Quasi-static scheduler , consequently, it don't use the dynamic memory allocation and the assignment of tasks must be done before program execution begins, however, most of the scheduling parameters regarding  task execution, can be changed at run-time._
 
 
 ### Timing approach
