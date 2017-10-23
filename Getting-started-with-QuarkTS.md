@@ -96,10 +96,10 @@ void main(void){
     HardwareSetup();  //hardware specific code
     Configure_Periodic_Timer_Interrupt_10ms(); // hardware specific code
     qSchedulerSetup(0.01, IdleTask_Callback, 10); 
-    qSchedulerAddxTask(HardwareCheckTask, HardwareCheckTask_Callback, 120, 0.25, PERIODIC, qEnabled, NULL);
-    qSchedulerAddxTask(SignalAnalisysTask, SignalAnalisysTask_Callback, HIGH_Priority, 0.1, 200, qEnabled, NULL);
-    qSchedulerAddeTask(CheckUserEventsTask, CheckUserEventsTask_Callback, MEDIUM_Priority, NULL); 
-    qSchedulerAddxTask(CommunicationTask, CommunicationTask_Callback, HIGH_Priority, TIME_INMEDIATE, PERIODIC, qEnabled, NULL);
+    qSchedulerAddxTask(HardwareCheckTask, HardwareCheckTask_Callback, 120, 0.25, qPeriodic, qEnabled, NULL);
+    qSchedulerAddxTask(SignalAnalisysTask, SignalAnalisysTask_Callback, qHigh_Priority, 0.1, 200, qEnabled, NULL);
+    qSchedulerAddeTask(CheckUserEventsTask, CheckUserEventsTask_Callback, qMedium_Priority, NULL); 
+    qSchedulerAddxTask(CommunicationTask, CommunicationTask_Callback, qHigh_Priority, qTimeInmediate, qPeriodic, qEnabled, NULL);
     qSchedulerRun();
     for(;;){}
 }
