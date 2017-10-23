@@ -66,7 +66,7 @@ The data structure is defined as:
         qTrigger_t Trigger;
         void *TaskData;
         void *EventData;
-        qBool_t FirstCall;
+        qBool_t FirstCall, FirstIteration, LastIteration;
     }qEvent_t;
 ```
 
