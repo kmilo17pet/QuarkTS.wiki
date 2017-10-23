@@ -232,7 +232,7 @@ qSM_Status_t State_LED_Blink(qSM_t* fsm){
 Finnaly we add the task to the scheduling scheme running a dedicated state machine.
 Note: Remember that you must setup the scheduler before adding a task to the scheduling scheme.
 ```c
-qSchedulerAddSMTask(&LED_Task, HIGH_Priority, 0.1, &LED_FSM, A_State, NULL, NULL, NULL, NULL, qEnabled, NULL);
+qSchedulerAddSMTask(&LED_Task, qHigh_Priority, 0.1, &LED_FSM, A_State, NULL, NULL, NULL, NULL, qEnabled, NULL);
 ```
 
 After this, we can run the scheduler and check the functionality.
@@ -279,7 +279,7 @@ Let's define a PID data structure with the I/O variables and gains.
 
 A task will be designed to collect the sensor data and apply the respective control output.
 ```c
-qSchedulerAddxTask(&IO_TASK, IO_TASK_Callback, MEDIUM_Priority, 0.1, qPeriodic, qEnabled, "iotask");
+qSchedulerAddxTask(&IO_TASK, IO_TASK_Callback, qMedium_Priority, 0.1, qPeriodic, qEnabled, "iotask");
 ```
 
 ```c
@@ -296,9 +296,9 @@ void IO_TASK_Callback(qEvent_t e){
 Then, three diferent tasks are running to apply the respective PID controller. Note that these tasks refer to the same callback methods and we assign pointers to the respective variables.
 
 ```c
-qSchedulerAddxTask(&TEMPERATURE_CONTROL_TASK, PIDControl_Callback, HIGH_Priority, 1.5, qPeriodic, qEnabled, &TemperatureControl);
-qSchedulerAddxTask(&HUMIDITY_CONTROL_TASK, PIDControl_Callback, HIGH_Priority, 1.0, qPeriodic, qEnabled, &HumidityControl);
-qSchedulerAddxTask(&LIGHT_CONTROL_TASK, PIDControl_Callback, HIGH_Priority, 0.5, qPeriodic, qEnabled, &LigthControl);
+qSchedulerAddxTask(&TEMPERATURE_CONTROL_TASK, PIDControl_Callback, qHigh_Priority, 1.5, qPeriodic, qEnabled, &TemperatureControl);
+qSchedulerAddxTask(&HUMIDITY_CONTROL_TASK, PIDControl_Callback, qHigh_Priority, 1.0, qPeriodic, qEnabled, &HumidityControl);
+qSchedulerAddxTask(&LIGHT_CONTROL_TASK, PIDControl_Callback, qHigh_Priority, 0.5, qPeriodic, qEnabled, &LigthControl);
 ```
 
 ```c
