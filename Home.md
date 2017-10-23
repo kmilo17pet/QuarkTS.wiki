@@ -42,6 +42,10 @@ The task callback is defined as a function that returns void and takes a **qEven
 
 **Note:** _All the QuarkTS tasks must ensure their completion to return the CPU control back to the scheduler, otherwise, the scheduler will hold the execution-state for that task, preventing the activation of other tasks._
 
+### Task states and scheduling rules
+Except for the idle task, the task exists in one of a small number of states, including ready, running, waiting or suspended. As the real-time embedded system runs, each task moves from one state to another, according to the logic of a simple finite state machine (FSM). Figure illustrates the typical FSM followed by QuarkTS for task execution states, with brief descriptions of state transitions.
+
+
 ### Event data
 In a multitasking environment, when the level of interaction is high, it is necessary to know the information of the event that triggered the task execution. QuarkTS provides a simple approach for this, a data structure as input argument in the callback with all the regarding information of the task execution. 
 
