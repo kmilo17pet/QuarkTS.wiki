@@ -44,7 +44,11 @@ The task callback is defined as a function that returns void and takes a **qEven
 
 ### Task states and scheduling rules
 Except for the idle task, the task exists in one of a small number of states, including ready, running, waiting or suspended. As the real-time embedded system runs, each task moves from one state to another, according to the logic of a simple finite state machine (FSM). Figure illustrates the typical FSM followed by QuarkTS for task execution states, with brief descriptions of state transitions.
+
 ![Task management](https://sites.google.com/site/grupoicaro/quark_task_management.jpg?attredirects=0)
+
+The QuarkTS kernel adopts a non-preemptive priority-based scheduling method based on priority levels assigned to each task. Tasks having the same priority are scheduled on a FCFS (First Come First Served) basis. Specifically, task precedence is used as the task scheduling rule, and precedence among tasks is determined as follows based on the priority of each task. If there are multiple tasks that can be run, the one with the highest precedence goes to qRunning state and the others go to qReady state. In determining precedence among tasks, of those tasks having different priority levels, that with the highest priority has the highest precedence. Among tasks having the same priority, the one that entered to the scheduling scheme first has the highest precedence. 
+
 
 ### Event data
 In a multitasking environment, when the level of interaction is high, it is necessary to know the information of the event that triggered the task execution. QuarkTS provides a simple approach for this, a data structure as input argument in the callback with all the regarding information of the task execution. 
