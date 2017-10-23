@@ -122,9 +122,9 @@ int main(void) {
     qSchedulerSetup(TIMER_TICK, IdleTask_Callback, 10);     
    
     /*  Append the producer task with 100mS rate. */
-    qSchedulerAddxTask(&TSK_PRODUCER, TSK_Producer_Callback, 50, 0.1, PERIODIC, qEnabled, "consumer");
+    qSchedulerAddxTask(&TSK_PRODUCER, TSK_Producer_Callback, 50, 0.1, PERIODIC, qEnabled, "producer");
     /* Append the consumer as an event task. The consumer will wait ultil an event trigger their execution*/
-    qSchedulerAddeTask(&TSK_CONSUMER, TSK_Consumer_Callback, 50, "producer");
+    qSchedulerAddeTask(&TSK_CONSUMER, TSK_Consumer_Callback, 50, "consumer");
     /* the ring-buffer will be linked with the consumer task in RB_COUNT mode. This mode
     * sends an event to the consumer task when the buffer fills to a level of 4 elements*/
     qTaskLinkRBuffer(&TSK_CONSUMER, &handler_RBuffer, RB_COUNT, 4);
