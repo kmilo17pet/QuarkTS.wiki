@@ -53,7 +53,7 @@ Except for the Idle task, a task exists in one of this states. As the real-time 
 
 ![Task management](https://sites.google.com/site/grupoicaro/quark_task_management.jpg?attredirects=0)
 
-The QuarkTS kernel adopts a non-preemptive priority-based scheduling method based on priority levels assigned to each task. Tasks having the same priority are scheduled on a FCFS (First Come First Served) basis. Specifically, task precedence is used as the task scheduling rule, and precedence among tasks is determined as follows based on the priority of each task. If there are multiple tasks that can be run, the one with the highest precedence goes to qRunning state and the others go to qReady state. In determining precedence among tasks, of those tasks having different priority levels, that with the highest priority has the highest precedence. Among tasks having the same priority, the one that entered to the scheduling scheme first has the highest precedence. 
+Task precedence is used as the task scheduling rule, and precedence among tasks is determined as follows based on the priority of each task. If there are multiple tasks that can be run, the one with the highest precedence goes to qRunning state and the others go to qReady state. In determining precedence among tasks, of those tasks having different priority levels, that with the highest priority has the highest precedence. Among tasks having the same priority, the one that entered to the scheduling scheme first has the highest precedence. 
 
 
 ### Event data
@@ -97,7 +97,7 @@ reaches the programed value.
 ![Single timed task](https://sites.google.com/site/grupoicaro/timed_task.png?attredirects=0&d=1)
 Figure 1 – Single timed task scheduling
 * The most significant delay times are produced inside the callbacks. As mentioned before, use short efficient callback methods written for cooperative scheduling.
-* If two tasks have the same time-interval, the scheduler executes fist the task with the highest priority value (see Figure 2).
+* If two tasks have the same time-interval, the scheduler executes first the task with the highest priority value (see Figure 2).
 
 ![Figure 2 – QuarkTS Non-Preemptive Priority Scheduling Example with three (3) tasks attached](https://sites.google.com/site/grupoicaro/quarkts_behavior.jpg?attredirects=0&d=1)
 Figure 2 – QuarkTS Non-Preemptive Priority Scheduling Example with three (3) tasks attached
