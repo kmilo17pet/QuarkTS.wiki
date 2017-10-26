@@ -134,9 +134,10 @@ Add a task to the scheduling scheme. The task is scheduled to run every **Time**
 
 * **Priority** - Task priority Value. [0(min) - 255(max)]
 
-* **Time** - Execution interval defined in seconds (floating-point format). For inmediate execution (Time= *TIME_INMEDIATE*).
+* **Time** - Execution interval defined in seconds (floating-point format). For inmediate execution (Time= *qTimeInmediate (This )*).
+_Note: Task defined with qTimeInmediate will always have a qReady state in every scheduling cycle, this will prevent the Idle task can be dispatched_
 
-* **nExecutions** - Number of task executions (Integer value).  For indefinite execution (nExecutions= *PERIODIC* or *INDEFINITE*). 
+* **nExecutions** - Number of task executions (Integer value).  For indefinite execution (nExecutions= *qPeriodic* or *qIndefinite*). 
 Tasks do not remember the number of iteration set initially. After the iterations are done, internal iteration counter is 0. If you need to perform another set of iterations, you need to set the number of iterations again and resume the task. 
 
  > Note 1: Tasks which performed all their iterations put their own state to **qDisabled**(Suspended).
@@ -213,7 +214,7 @@ Add a task to the scheduling scheme running a dedicated state-machine. The task 
 
 * **Priority** - Task priority Value. [0(min) - 255(max)].
 
-* **Time** - Execution interval defined in seconds (floating-point format). For inmediate execution (Time= *TIME_INMEDIATE*).
+* **Time** - Execution interval defined in seconds (floating-point format). For inmediate execution (Time= *qTimeInmediate*).
 
 * **StateMachine** - A pointer to Finite State-Machine (FSM) object.
 
