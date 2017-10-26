@@ -135,7 +135,7 @@ Add a task to the scheduling scheme. The task is scheduled to run every **Time**
 * **Priority** - Task priority Value. [0(min) - 255(max)]
 
 * **Time** - Execution interval defined in seconds (floating-point format). For inmediate execution (Time= *qTimeInmediate (This )*).
-_Note: Task defined with qTimeInmediate will always have a qReady state in every scheduling cycle, this will prevent the Idle task can be dispatched_
+ > Note 1: Task defined with qTimeInmediate will always have a qReady state in every scheduling cycle, this will prevent the Idle task can be dispatched.
 
 * **nExecutions** - Number of task executions (Integer value).  For indefinite execution (nExecutions= *qPeriodic* or *qIndefinite*). 
 Tasks do not remember the number of iteration set initially. After the iterations are done, internal iteration counter is 0. If you need to perform another set of iterations, you need to set the number of iterations again and resume the task. 
