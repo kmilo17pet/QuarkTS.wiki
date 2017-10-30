@@ -73,13 +73,13 @@ The data structure is defined as:
 Every field of the structure are described as follows
 * **Trigger**: The flag that indicates the event source that triggers the task execution. This flag can only have eight(8) possible values:
    1. *byTimeElapsed* : When the time specified for the task elapsed.
-   2. *byPriority*: When the execution chain does, according to the priority value
-   3. *byQueueExtraction*: When the scheduler performs extraction of task-associated data at the beginning of the priority-queue.
-   4. *byAsyncEvent*: When the execution chain does, according to a requirement of asynchronous event prompted by *qTaskSendEvent*
-   5. *byRBufferPop*: When there is elements available in the linked ring-buffer, the scheduler makes a data extraction (auto-pop) from the head. A pointer to the extracted (popped) data will be available in the _EventData_field.
-   6. *byRBufferFull*: When the linked ring-buffer is full. A pointer to the RingBuffer will be available in the _EventData_ field.
-   7. *byRBufferCount*: When the element-count of the linked ring-buffer reaches the specified value. A pointer to the RingBuffer will  be available in the _EventData_ field.
-   8. *byRBufferEmpty*: When the linked ring-buffer is empty.  A pointer to the RingBuffer will be available in the _EventData_ field.
+   2. *byQueueExtraction*: When the scheduler performs extraction of task-associated data at the beginning of the priority-queue.
+   3. *byAsyncEvent*: When the execution chain does, according to a requirement of asynchronous event prompted by *qTaskSendEvent*
+   4. *byRBufferPop*: When there is elements available in the linked ring-buffer, the scheduler makes a data extraction (auto-pop) from the head. A pointer to the extracted (popped) data will be available in the _EventData_field.
+   5. *byRBufferFull*: When the linked ring-buffer is full. A pointer to the RingBuffer will be available in the _EventData_ field.
+   6. *byRBufferCount*: When the element-count of the linked ring-buffer reaches the specified value. A pointer to the RingBuffer will  be available in the _EventData_ field.
+   7. *byRBufferEmpty*: When the linked ring-buffer is empty.  A pointer to the RingBuffer will be available in the _EventData_ field.
+   8. *byNoReadyTasks*: Only when the Idle Task is triggered.
 * **UserData**: The storage pointer. Tasks can store a pointer to specific variable, structure or array, which represents specific user data for a particular task. This may be needed if you plan to use the same callback method for multiple tasks.
 * **EventData**: Associated data of the event. Specific data will reside here according to the event source. This field will only have a NULL value when the trigger is _byTimeElapsed_ or _byPriority_.  
 * **FirstCall** :This flag indicates that a task is running for the first time. This flag can be used for data initialization purposes.
