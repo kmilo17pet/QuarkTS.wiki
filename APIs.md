@@ -716,6 +716,10 @@ Execute the Finite State Machine (FSM).
 
 * **Data** - Represents the FSM arguments. All arguments must be passed by reference and cast to (void *). Only one argument is allowed, so, for multiple arguments, create a structure that contains all of the arguments and pass a pointer to that structure. 
 
+### Return value:
+
+Returns qFalse if the FSM keeps running, otherwise returns qTrue if the FSM was explicitly terminated.
+
 
 ***
 
