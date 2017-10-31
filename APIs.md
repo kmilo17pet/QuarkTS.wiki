@@ -724,6 +724,29 @@ Returns qFalse if the FSM keeps running, otherwise returns qTrue if the FSM was 
 ***
 
 
+# qStateMachine_Attribute
+```c
+void qStateMachine_Attribute(qSM_t *obj, qFSM_Attribute_t Flag ,void *val)
+```
+Change attributes or set actions to the Finite State Machine (FSM).
+
+### Parameters:
+
+* **obj** - a pointer to the FSM object.
+
+* **Flag** -  The attribute/action to be taken
+         > qSM_RESTART : Restart the FSM
+         > qSM_CLEAR_STATE_FIRST_ENTRY_FLAG: clear the entry flag for the 
+                current state if the NextState field doesnt change.
+         > qSM_FAILURE_STATE: Set the Failure State
+         > qSM_SUCCESS_STATE: Set the Success State
+         > qSM_UNEXPECTED_STATE: Set the Unexpected State
+         > qSM_BEFORE_ANY_STATE: Set the state executed before any state.
+         > qSM_TERMINATE: Explicit FSM Termination.
+ 
+* **Data** - Specific attribute Data or Value. 
+
+
 # qCoroutineBegin and qCoroutineEnd
 ```c
 qCoroutineBegin{
