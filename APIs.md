@@ -734,7 +734,8 @@ Change attributes or set actions to the Finite State Machine (FSM).
 
 * **obj** - a pointer to the FSM object.
 
-* **Flag** -  The attribute/action to be taken
+* **Flag** -  The attribute/action to be taken. Use one of the listed below:
+         
          > qSM_RESTART : Restart the FSM.
 
          > qSM_CLEAR_STATE_FIRST_ENTRY_FLAG: clear the entry flag for the current state if the NextState field doesnt change.
