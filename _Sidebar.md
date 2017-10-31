@@ -65,6 +65,7 @@
 ### Finite State machines (FSM)
 * [qStateMachine_Init](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qstatemachine_init)
 * [qStateMachine_Run](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qstatemachine_run)
+* [qStateMachine_Attribute] (https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qstatemachine_attribute)
 ### Co-routines
 * [qCoroutineBegin & qCoroutineEnd](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qcoroutinebegin-and-qcoroutineend)
 * [qCoroutineYield](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qcoroutineyield)
