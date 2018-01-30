@@ -304,7 +304,7 @@ qSchedulerAddxTask(&LIGHT_CONTROL_TASK, PIDControl_Callback, qHigh_Priority, 0.5
 ```c
 void PIDControl_Callback(qEvent_t e){
     /* Obtain reference to specific controller structure inside the common callback method */
-    PID_Params_t *Controller = (PID_Params_t *)e->UserData; 
+    PID_Params_t *Controller = (PID_Params_t *)e->TaskData; 
     float Error, derivative;
     /*Compute the error*/
     Error = Controller->sp - Controller->yt;
