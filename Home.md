@@ -188,6 +188,33 @@ A state can jump to another by changing the **NextState** field of the FSM point
 
 ![](https://sites.google.com/site/grupoicaro/substates.jpg?attredirects=0)
 
+### STimers
+There are several situations were the application don't need such hard real-time precision for timing actions and we just need that a section of code will execute when "at least" some amount of time has elapsed.
+For this purposes, STIMERS (Software-Timers) is the right extension to use.
+The QuarkTS STimers implementation dont access resources from the interrupt context, does not consume any significant processing time unless a timer has actually expired, does not add any processing overhead to the sys-tick interrupt, and does not walk any other data structures.
+The timer service just take the value of the existing QuarkTS clock source for reference, allowing timer functionality to be added to an application with minimal impact.
+
+Features:
+- STimers uses the same QuarkTS clock source, so the time resolution depends of the base-time established in the scheduler when using [qSchedulerSetup](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qschedulersetup)
+- Provides a non-blocking equivalent to delay function.
+- Each STimer encapsulate its own expiration (timeout) time.
+- Provides elapsed time and remaining time APIs.
+
+```c
+void Example_Task(qEvent_t e){
+    static qSTimer_t timeout;
+    if(e->FirstCall){
+         qSTimerSet(&timeout, 3.5); /*Arming the stimer for  3.5 seg*/
+    }
+    if(qSTimerExpired(&timeout)){ /*non-blocking delay, true when timeout expires*/
+        /*
+        TODO: Code when STimer expires
+        */    
+    }
+    else return; /*Yield*/
+}
+```
+
 ### Co-routines 
 A task coded as a Co-routine, is just a task that allows multiple entry points for suspending and resuming execution at certain locations, this feature can bring benefits by improving the task cooperative scheme and providing a linear code execution for event-driven systems without complex state machines or full multi-threading.
 
@@ -231,34 +258,6 @@ void Receiver_Task(qEvent_t e){
         qCoroutineWaitUntil(Packet_Received());
         Send_Acknowledgement();  
     }qCoroutineEnd;
-}
-```
-
-
-### STimers
-There are several situations were the application don't need such hard real-time precision for timing actions and we just need that a section of code will execute when "at least" some amount of time has elapsed.
-For this purposes, STIMERS (Software-Timers) is the right extension to use.
-The QuarkTS STimers implementation dont access resources from the interrupt context, does not consume any significant processing time unless a timer has actually expired, does not add any processing overhead to the sys-tick interrupt, and does not walk any other data structures.
-The timer service just take the value of the existing QuarkTS clock source for reference, allowing timer functionality to be added to an application with minimal impact.
-
-Features:
-- STimers uses the same QuarkTS clock source, so the time resolution depends of the base-time established in the scheduler when using [qSchedulerSetup](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qschedulersetup)
-- Provides a non-blocking equivalent to delay function.
-- Each STimer encapsulate its own expiration (timeout) time.
-- Provides elapsed time and remaining time APIs.
-
-```c
-void Example_Task(qEvent_t e){
-    static qSTimer_t timeout;
-    if(e->FirstCall){
-         qSTimerSet(&timeout, 3.5); /*Arming the stimer for  3.5 seg*/
-    }
-    if(qSTimerExpired(&timeout)){ /*non-blocking delay, true when timeout expires*/
-        /*
-        TODO: Code when STimer expires
-        */    
-    }
-    else return; /*Yield*/
 }
 ```
 
