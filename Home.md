@@ -228,9 +228,9 @@ void Example_Task(qEvent_t e){
     if(e->FirstCall){
          qSTimerSet(&timeout, 3.5); /*Arming the stimer for  3.5 seg*/
     }
-    if(qSTimerExpired(&timeout)){
+    if(qSTimerExpired(&timeout)){ /*non-blocking delay, true when timeout expires*/
         /*
-        TODO: Code when timeout expires
+        TODO: Code when STimer expires
         */    
     }
     else return; /*Yield*/
