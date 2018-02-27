@@ -222,6 +222,21 @@ Features:
 - Each STimer encapsulate its own expiration (timeout) time.
 - Provides elapsed time and remaining time APIs.
 
+```c
+void Example_Task(qEvent_t e){
+    static qSTimer_t timeout;
+    if(e->FirstCall){
+         qSTimerSet(&timeout, 3.5); /*Arming the stimer for  3.5 seg*/
+    }
+    if(qSTimerExpired(&timeout)){
+        /*
+        TODO: Code when timeout expires
+        */    
+    }
+    else return; /*Yield*/
+}
+```
+
 ### Memory Management
 There is an implementation of a fixed-size memory allocator with different heaps. 
 - The allocating policy is first fit. 
