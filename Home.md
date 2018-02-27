@@ -212,7 +212,9 @@ void CoroutineTask_Callback(qEvent_t e){
 
 ### STimers
 There are several situations were the application don't need such hard real-time precision for timing actions and we just need that a section of code will execute when "at least" some amount of time has elapsed.
-For this purposes, STIMERS (Software-Timers) is the right extension to use
+For this purposes, STIMERS (Software-Timers) is the right extension to use.
+The QuarkTS STimers implementation dont access resources from the interrupt context, does not consume any significant processing time unless a timer has actually expired, does not add any processing overhead to the sys-tick interrupt, and does not walk any other data structures.
+The timer service just take the value of the existing QuarkTS clock source for reference, allowing timer functionality to be added to an application with minimal impact.
 
 Features:
 - STimers uses the same QuarkTS clock source, so the time resolution depends of the base-time established in the scheduler when using [qSchedulerSetup](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qschedulersetup)
