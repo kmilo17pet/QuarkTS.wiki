@@ -202,13 +202,35 @@ void CoroutineTask_Callback(qEvent_t e){
     }qCoroutineEnd;
 }
 
-
 ```
 
 **Limitations and Restrictions:**
  - The stack of a co-routine is not maintained when a co-routine yields. This means variables allocated on the stack will  loose their values. To overcome this, a variable that must maintain its value across a blocking call must be declared as **static**.
 - Another consequence of sharing a stack, is that calls to API functions that could cause the co-routine to block, can only be made from the co-routine function itself - not from within a function called by the co-routine.
 - Never put [qCoroutineYield](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qcoroutineyield) within an explicit **'switch'**.
+
+
+```c
+void Sender_Task(qEvent_t e){
+    static STimer_t timeout;
+    qCoroutineBegin{                  
+        Send_Packet();
+        /* Wait until an ackowledgement has been received, or until the timer expires. 
+           If the timer expires, we should send the packet again. */
+        qSTimerSet(&timeout, TIMEOUT_TIME);
+        qCoroutineWaitUntil( PacketACK_Received() || qSTimerExpired(&timeout));
+    }qCoroutineEnd;
+}
+
+void Receiver_Task(qEvent_t e){
+    qCoroutineBegin{                  
+        /* Wait until a packet has been received, and send an acknowledgment. */
+        qCoroutineWaitUntil(Packet_Received());
+        Send_Acknowledgement();  
+    }qCoroutineEnd;
+}
+```
+
 
 ### STimers
 There are several situations were the application don't need such hard real-time precision for timing actions and we just need that a section of code will execute when "at least" some amount of time has elapsed.
