@@ -191,10 +191,6 @@ A state can jump to another by changing the **NextState** field of the FSM point
 ### Co-routines 
 A task coded as a Co-routine, is just a task that allows multiple entry points for suspending and resuming execution at certain locations, this feature can bring benefits by improving the task cooperative scheme and providing a linear code execution for event-driven systems without complex state machines or full multi-threading.
 
-The QuarkTS implementation uses the Duff's device aproach, heavily inspired from the [Simon Tatham's Coroutines in C](https://www.chiark.greenend.org.uk/~sgtatham/coroutines.html) and Adam Dunkels [Protothreads](http://dunkels.com/adam/pt/index.html). This implementation does, however, impose a slight restriction to the code that uses protothreads in that the code cannot use switch() statements itself.
-
-The QuarkTS Co-Coroutines uses the  aproach
-
 You only need to surround the coroutine body with [qCoroutineBegin](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qcoroutinebegin-and-qcoroutineend) and [qCoroutineEnd](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qcoroutinebegin-and-qcoroutineend), then,  you can do [qCoroutineYield](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qcoroutineyield) inside the coroutine segment, consequently, the next call control will resume just after the [qCoroutineYield](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qcoroutineyield) statement.
 
 ```c
@@ -208,6 +204,8 @@ void CoroutineTask_Callback(qEvent_t e){
 }
 
 ```
+
+The QuarkTS implementation uses the Duff's device aproach, and is heavily inspired from the [Simon Tatham's Coroutines in C](https://www.chiark.greenend.org.uk/~sgtatham/coroutines.html) and Adam Dunkels [Protothreads](http://dunkels.com/adam/pt/index.html). This implementation does, however, impose slightly restrictions that are listed below:
 
 **Limitations and Restrictions:**
  - The stack of a co-routine is not maintained when a co-routine yields. This means variables allocated on the stack will  loose their values. To overcome this, a variable that must maintain its value across a blocking call must be declared as **static**.
