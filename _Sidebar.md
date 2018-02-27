@@ -12,8 +12,8 @@
         * [Ring-Buffers](https://github.com/kmilo17pet/QuarkTS/wiki#linked-ring-buffers)
 * [Core extensions](https://github.com/kmilo17pet/QuarkTS/wiki#core-extensions)
     * [Quark Finite State Machines (QFSM)](https://github.com/kmilo17pet/QuarkTS/wiki#quark-finite-state-machines-qsm)
-    * [Co-routines](https://github.com/kmilo17pet/QuarkTS/wiki#co-routines)
     * [STimers](https://github.com/kmilo17pet/QuarkTS/wiki#stimers)
+    * [CoRoutines](https://github.com/kmilo17pet/QuarkTS/wiki#coroutines)
 
 ***
 * [Getting started with QuarkTS](https://github.com/kmilo17pet/QuarkTS/wiki/Getting-started-with-QuarkTS)
