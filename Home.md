@@ -184,7 +184,9 @@ qSM_Status_t Example_State(qSM_t* fsm){
 ```
 
 The finish status of the State can be _qSM_EXIT_SUCCESS_(-32768), _qSM_EXIT_FAILURE_(-32767) or any other integer value between -32766 and 32767). The finish status can be handled with additional sub-states stablished in the [qSchedulerAddSMTask](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qscheduleraddsmtask) arguments. 
-A state can jump to another by changing the **NextState** field of the FSM pointer. Also, aditional information can be retreived, as the **Data**, the **PreviousState** and more.  
+A state can jump to another by changing the NextState field of the FSM pointer. Also, aditional information can be retreived checking the other fiels of the FSM pointer, as the associated data and previous state.
+The substates workflow follows the behavior showed in the graph below:
+
 
 ![](https://sites.google.com/site/grupoicaro/substates.jpg?attredirects=0)
 
