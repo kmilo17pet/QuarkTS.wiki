@@ -912,3 +912,141 @@ Wrapper method to write a string througth fcn
 * **storagep** - The storage pointer passed to fcn
  
 * **s** - The string to be written
+
+
+***
+
+# qBSBuffer_Init
+```c
+void qBSBuffer_Init(qBSBuffer_t *obj, volatile uint8_t *buffer, size_t length)
+```
+Initialize the BSBuffer(Byte-sized Buffer)
+ 
+### Parameters:
+
+* **obj** - A pointer to the qBSBuffer(Byte-sized Buffer) object
+
+* **buffer** - Block of memory or array of data
+ 
+* **length** - The size of the buffer(Must be a power of two)
+
+
+***
+
+# qBSBuffer_Put
+```c
+qBool_t qBSBuffer_Put(qBSBuffer_t *obj, uint8_t data)
+```
+Adds an element of data to the BSBuffer(Byte-sized Buffer)
+ 
+### Parameters:
+
+* **obj** - A pointer to the qBSBuffer(Byte-sized Buffer) object
+
+* **data** - The data to be added
+
+### Return value:
+qTrue on success, otherwise returns qFalse
+
+
+***
+
+# qBSBuffer_Get
+```c
+qBool_t qBSBuffer_Get(qBSBuffer_t *obj, uint8_t *dest)
+```
+Gets one data-byte from the front of the BSBuffer(Byte-sized Buffer), and removes it
+ 
+### Parameters:
+
+* **obj** - A pointer to the qBSBuffer(Byte-sized Buffer) object
+
+* **dest** - The location where the data will be written
+
+### Return value:
+qTrue on success, otherwise returns qFalse
+
+
+***
+
+# qBSBuffer_Read
+```c
+qBool_t qBSBuffer_Read(qBSBuffer_t *obj, void *dest, qSize_t n)
+```
+Gets n data from the BSBuffer(Byte-sized Buffer) and removes them
+ 
+### Parameters:
+
+* **obj** - A pointer to the qBSBuffer(Byte-sized Buffer) object
+
+* **dest** - The location where the data will be written
+
+### Return value:
+qTrue on success, otherwise returns qFalse
+
+
+***
+
+# qBSBuffer_Peek
+```c
+uint8_t qBSBuffer_Peek(qBSBuffer_t const* obj)
+```
+Looks for one byte from the head of the BSBuffer(Byte-sized Buffer) without removing it
+ 
+### Parameters:
+
+* **obj** - A pointer to the qBSBuffer(Byte-sized Buffer) object
+
+### Return value:
+Byte of data, or zero if nothing in the list
+
+
+***
+
+# qBSBuffer_Empty
+```c
+qBool_t qBSBuffer_Empty(qBSBuffer_t const* obj)
+```
+Query the the empty status of the BSBuffer(Byte-sized Buffer)
+ 
+### Parameters:
+
+* **obj** - A pointer to the qBSBuffer(Byte-sized Buffer) object
+
+### Return value:
+qTrue if the BSBuffer(Byte-sized Buffer) is empty, qFalse if it is not.
+
+
+***
+
+# qBSBuffer_IsFull
+```c
+qBool_t qBSBuffer_IsFull(qBSBuffer_t const* obj)
+```
+Query the the full status of the BSBuffer(Byte-sized Buffer)
+ 
+### Parameters:
+
+* **obj** - A pointer to the qBSBuffer(Byte-sized Buffer) object
+
+### Return value:
+qTrue if the BSBuffer(Byte-sized Buffer) is full, qFalse if it is not.
+
+
+***
+
+# qBSBuffer_Count
+```c
+size_t qBSBuffer_Count(qBSBuffer_t const* obj)
+```
+Query the number of elements in the BSBuffer(Byte-sized Buffer)
+ 
+### Parameters:
+
+* **obj** - A pointer to the qBSBuffer(Byte-sized Buffer) object
+
+### Return value:
+Number of elements in the BSBuffer(Byte-sized Buffer).
+
+
+***
