@@ -621,7 +621,16 @@ Disarms the Stimer.
 ```c
 qBool_t qSTimerFreeRun(qSTimer_t *obj, qTime_t Time)
 ```
-Non-Blocking STimer check with automatic arming.
+Non-Blocking STimer check with automatic arming. 
+
+Behavior:
+
+If STimer is disarmed, it gets armed inmediatly with the specified time. 
+
+If armed, the time argument is ignored and the API only checks for expiration.
+
+When the time expires, the STimer gets armed inmediatly taking the specified time.
+
 
 ### Parameters:
 
