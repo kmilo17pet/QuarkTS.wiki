@@ -874,7 +874,9 @@ Invert the endianess for n bytes of the specified memory location
 qBool_t qCheckEndianness(void)
 ```
 Check the system endianess
- 
+
+### Return value:
+ qTrue if Little-Endian, otherwise returns qFalse.
 
 ***
 
