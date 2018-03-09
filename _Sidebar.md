@@ -77,7 +77,17 @@
 * [qMemoryFree](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qmemoryfree)
 
 
-## Utiliy
+## Utility
+### Extras
+* [qSwapBytes](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qswapbytes)
+* [qCheckEndianess](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qcheckendianness)
+* [qPrintRaw](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qprintraw)
+* [qPrintString](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qprintstring)
+### Bit/Byte/Word Manipulation
+* [qSwapBytes](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qswapbytes)
+* [qSwapBytes](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qswapbytes)
+* [qSwapBytes](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qswapbytes)
+* [qSwapBytes](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qswapbytes)
 ### Byte-Sized Buffers
 * [qBSBuffer_Init](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qbsbuffer_init)
 * [qBSBuffer_Put](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qbsbuffer_put)
