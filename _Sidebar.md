@@ -77,4 +77,13 @@
 * [qMemoryFree](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qmemoryfree)
 
 
-## Utils/Extras
+## Utiliy
+### Byte-Sized Buffers
+* [qBSBuffer_Init](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qbsbuffer_init)
+* [qBSBuffer_Put](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qbsbuffer_put)
+* [qBSBuffer_Get](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qbsbuffer_get)
+* [qBSBuffer_Read](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qbsbuffer_read)
+* [qBSBuffer_Peek](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qbsbuffer_peek)
+* [qBSBuffer_Empty](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qbsbuffer_empty)
+* [qBSBuffer_IsFull](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qbsbuffer_isfull)
+* [qBSBuffer_Count](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qbsbuffer_count)
