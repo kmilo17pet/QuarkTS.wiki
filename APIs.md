@@ -627,7 +627,7 @@ Non-Blocking STimer check with automatic arming.
 
 * **obj** - A pointer to the STimer object.
   
-* **Time** - The expiration time(Must be specified in seconds).
+* **Time** - The expiration time(Must be specified in seconds).Only set when the STimer is disarmed. 
     > Note 1: The scheduler must be running before using STimers.
  
     > Note 2: The expiration time should be at least, two times greather than the scheduler-Tick.
