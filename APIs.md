@@ -853,3 +853,60 @@ Free the previously allocated memory by returning it to the specified memory poo
 
 
 ***
+
+# qSwapBytes
+```c
+void qSwapBytes(void *data, size_t n)
+```
+Invert the endianess for n bytes of the specified memory location
+ 
+### Parameters:
+
+* **data** - a pointer to block of data.
+ 
+* **n** - the number of bytes to swap
+ 
+
+***
+
+# qCheckEndianness
+```c
+qBool_t qCheckEndianness(void)
+```
+Check the system endianess
+ 
+
+***
+
+# qPrintRaw
+```c
+void qPrintRaw(qPutChar_t fcn, void* storagep, void *data, size_t n)
+```
+Wrapper method to write n RAW data througth fcn
+ 
+### Parameters:
+
+* **fcn** - The basic output byte function
+
+* **storagep** - The storage pointer passed to fcn
+ 
+* **data** - The data to be written
+
+* **n** - Number of bytes to be written
+
+
+***
+
+# qPrintString
+```c
+void qPrintString(qPutChar_t fcn, const char *s)
+```
+Wrapper method to write a string througth fcn
+ 
+### Parameters:
+
+* **fcn** - The basic output byte function
+
+* **storagep** - The storage pointer passed to fcn
+ 
+* **s** - The string to be written
