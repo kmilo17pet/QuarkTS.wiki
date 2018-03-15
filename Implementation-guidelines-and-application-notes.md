@@ -327,4 +327,8 @@ void PIDControl_Callback(qEvent_t e){
 Issue response from Microchip:
 
 _The 8 bit PIC architecture has no stack and no registers so parameters passed to functions must be stored in memory as must local variables for functions. The compiler jumps through hoops tracking call trees to understand how memory allocated to locals and parameters can be overlaid. The compiler supports function pointers but needs to know what function they point to so it can place parameters at the locations expected by that function and possibly track overlaying of memory for locals used by that function. All terribly complicated and inefficient (and possibly buggy) but at least it tries to let you use most C features on a very C unfriendly architecture._
+
 - Workaround
+
+1. When NULL is used for callbacks (function pointers) use wildcard functions.
+2. When NULL is used for void pointers, use a random value assuming that you will never dereference this pointer, for example a wildcard string value.
