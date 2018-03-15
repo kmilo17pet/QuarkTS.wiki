@@ -331,4 +331,4 @@ _The 8 bit PIC architecture has no stack and no registers so parameters passed t
 - Workaround
 
 1. When NULL is used for callbacks (function pointers) use wildcard functions.
-2. When NULL is used for void pointers, use a random value assuming that you will never dereference this pointer, for example a wildcard string value.
+2. When NULL is used for void pointers, use a random value assuming that you will never dereference it, for example a wildcard string value.
