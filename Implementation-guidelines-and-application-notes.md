@@ -232,7 +232,7 @@ qSM_Status_t State_LED_Blink(qSM_t* fsm){
 Finnaly we add the task to the scheduling scheme running a dedicated state machine.
 Note: Remember that you must setup the scheduler before adding a task to the scheduling scheme.
 ```c
-qSchedulerAddSMTask(&LED_Task, qHigh_Priority, 0.1, &LED_FSM, A_State, NULL, NULL, NULL, NULL, qEnabled, NULL);
+qSchedulerAddSMTask(&LED_Task, qHigh_Priority, 0.1, &LED_FSM, State_LED_Off, NULL, NULL, NULL, NULL, qEnabled, NULL);
 ```
 
 After this, we can run the scheduler and check the functionality.
