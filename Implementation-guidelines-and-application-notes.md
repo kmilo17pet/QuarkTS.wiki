@@ -318,3 +318,10 @@ void PIDControl_Callback(qEvent_t e){
     Controller->ut = Controller->Kc*Error  +  Controller->Ki*Controller->ie + Controller->Kd*derivative;
 }
 ```
+
+
+### Microchip XC8 implementation issues
+"The 8 bit PIC architecture has no stack and no registers so parameters passed to functions must be stored in memory as must local variables for functions. The compiler jumps through hoops tracking call trees to understand how memory allocated to locals and parameters can be overlaid. The compiler supports function pointers but needs to know what function they point to so it can place parameters at the locations expected by that function and possibly track overlaying of memory for locals used by that function. All terribly complicated and inefficient (and possibly buggy) but at least it tries to let you use most C features on a very C unfriendly architecture.
+ 
+It can't generated code to call appStatus() with some random address assigned to it because it doesn't know where to place the data parameter for a function at some random address.
+ "
