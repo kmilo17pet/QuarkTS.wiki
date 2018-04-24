@@ -916,6 +916,40 @@ Wrapper method to write a string througth fcn
 
 ***
 
+# qU32toX
+```c
+void qU32toX(uint32_t x, char *s, int8_t npos)
+```
+Converts an unsigned integer value to a null-terminated string using the 16 base and stores the result in the array given by str parameter. str should be an array long enough to contain any possible value.
+ 
+### Parameters:
+
+* **value** - Value to be converted to a string
+
+* **str** - Array in memory where to store the resulting null-terminated string.
+ 
+* **n** - The number of chars used to represent value in 'str'
+
+### Return value:
+ A pointer to the resulting null-terminated string, same as parameter str
+
+
+# qXtoU32
+```c
+uint32_t qXtoU32(const char *s)
+```
+Converts the input string s consisting of hexadecimal digits into an unsigned integer value. The input parameter s should consist exclusively of hexadecimal digits, with optional whitespaces. The string will be processed one character at
+a time, until the function reaches a character which it doesn’t recognize (including a null character).
+ 
+### Parameters:
+
+* **s** - The hex string to be converted 
+
+### Return value:
+ The numeric value uint32_t 
+***
+
+
 # qBSBuffer_Init
 ```c
 void qBSBuffer_Init(qBSBuffer_t *obj, volatile uint8_t *buffer, size_t length)
