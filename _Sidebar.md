@@ -83,6 +83,9 @@
 * [qCheckEndianess](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qcheckendianness)
 * [qPrintRaw](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qprintraw)
 * [qPrintString](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qprintstring)
+* [qU32toX](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qu32tox)
+* [qXtoU32](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qxtou32)
+
 ### Byte-Sized Buffers
 * [qBSBuffer_Init](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qbsbuffer_init)
 * [qBSBuffer_Put](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qbsbuffer_put)
