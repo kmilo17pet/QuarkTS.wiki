@@ -81,8 +81,8 @@
 ### Extras
 * [qSwapBytes](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qswapbytes)
 * [qCheckEndianess](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qcheckendianness)
-* [qPrintRaw](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qprintraw)
-* [qPrintString](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qprintstring)
+* [qOutputRaw](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qprintraw)
+* [qOutputString](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qprintstring)
 * [qU32toX](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qu32tox)
 * [qXtoU32](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qxtou32)
 
