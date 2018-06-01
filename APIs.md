@@ -882,7 +882,7 @@ Check the system endianess
 
 # qOutputRaw
 ```c
-void qPrintRaw(qPutChar_t fcn, void* storagep, void *data, size_t n, qBool_t AIP)
+void qOutputRaw(qPutChar_t fcn, void* storagep, void *data, size_t n, qBool_t AIP)
 ```
 Wrapper method to write n RAW data througth fcn
  
@@ -900,9 +900,9 @@ Wrapper method to write n RAW data througth fcn
 
 ***
 
-# qPrintString
+# qOutputString
 ```c
-void qPrintString(qPutChar_t fcn, const char *s, qBool_t AIP)
+void qOutputString(qPutChar_t fcn, const char *s, qBool_t AIP)
 ```
 Wrapper method to write a string througth fcn
  
