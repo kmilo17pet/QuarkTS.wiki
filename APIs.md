@@ -880,9 +880,9 @@ Check the system endianess
 
 ***
 
-# qPrintRaw
+# qOutputRaw
 ```c
-void qPrintRaw(qPutChar_t fcn, void* storagep, void *data, size_t n)
+void qPrintRaw(qPutChar_t fcn, void* storagep, void *data, size_t n, qBool_t AIP)
 ```
 Wrapper method to write n RAW data througth fcn
  
@@ -896,12 +896,13 @@ Wrapper method to write n RAW data througth fcn
 
 * **n** - Number of bytes to be written
 
+* **AIP** - Auto-Increment the storage-pointer
 
 ***
 
 # qPrintString
 ```c
-void qPrintString(qPutChar_t fcn, const char *s)
+void qPrintString(qPutChar_t fcn, const char *s, qBool_t AIP)
 ```
 Wrapper method to write a string througth fcn
  
@@ -913,6 +914,7 @@ Wrapper method to write a string througth fcn
  
 * **s** - The string to be written
 
+* **AIP** - Auto-Increment the storage-pointer
 
 ***
 
