@@ -20,7 +20,7 @@ It is recommended that the reserved ISR should only be used by QuarkTS. Addition
 A task in QuarkTS, is a node concept that links together:
 * Program code performing specific task activities (callback function)
 * Execution interval (Time)
-* Number of execution iterations
+* Number of execution (iterations)
 * Event-based data
 
 Tasks perform certain functions, which could require periodic or one-time execution, update of specific variables, or waiting for specific events. Tasks also could be controlling specific hardware, or triggered by hardware interrupts.
@@ -39,7 +39,7 @@ void UserTask_Callback(qEvent_t eventdata){
     */
 }
 ```
-The task callback is defined as a function that returns void and takes a **qEvent_t** data structure as its only parameter (This input argument can be used get event information).
+The task callback is defined as a function that returns void and takes a **qEvent_t** data structure as its only parameter (This input argument can be used to get event information).
 
 **Note:** _All the QuarkTS tasks must ensure their completion to return the CPU control back to the scheduler, otherwise, the scheduler will hold the execution-state for that task, preventing the activation of other tasks._
 
