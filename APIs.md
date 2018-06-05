@@ -799,6 +799,33 @@ Yields until the logical condition being true.
 
 ***
 
+# qCoroutinePositionGet
+```c
+qCoroutinePositionGet(qCRPosition_t _CRPos_) 
+```
+Labels the current position and saves it to _CRPos_ so it can be later restored by qCoroutinePositionRestore
+
+***
+
+
+# qCoroutinePositionRestore
+```c
+qCoroutinePositionRestore(qCRPosition_t _CRPos_) 
+```
+Restores the Co-Routine position saved in _CRPos_
+
+***
+
+
+# qCoroutinePositionReset
+```c
+qCoroutinePositionReset(qCRPosition_t _CRPos_) 
+```
+Resets the _CRPos_ variable to the begining of the Co-Routine
+
+***
+
+
 # qMemoryHeapCreate
 ```c
 qMemoryHeapCreate(NAME, N, ALLOC_SIZE)
