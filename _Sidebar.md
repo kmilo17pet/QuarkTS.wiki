@@ -71,6 +71,9 @@
 * [qCoroutineYield](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qcoroutineyield)
 * [qCoroutineRestart](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qcoroutinerestart)
 * [qCoroutineWaitUntil](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qcoroutinewaituntil)
+* [qCoroutinePositionGet](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qcoroutinepositionget)
+* [qCoroutinePositionRestore](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qcoroutinepositionrestore)
+* [qCoroutinePositionReset](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qcoroutinepositionreset)
 ### Memory management
 * [qMemoryHeapCreate](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qmemoryheapcreate)
 * [qMemoryAlloc](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qmemoryalloc)
