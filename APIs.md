@@ -978,6 +978,27 @@ a time, until the function reaches a character which it doesn’t recognize (inc
  The numeric value uint32_t 
 ***
 
+# qItoA
+```c
+char* qItoA(int num, char* str, int base)
+```
+Converts an integer value to a null-terminated string using the specified base and stores the result in the array given by str parameter. If base is 10 and value is negative, the resulting string is preceded with a minus sign (-). 
+With any other base, value is always considered unsigned.
+
+str should be an array long enough to contain any possible value: (sizeof(int)*8+1) for radix=2, i.e. 17 bytes in 16-bits platforms and 33 in 32-bits platforms.
+
+### Parameters:
+
+* **num** - Value to be converted to a string. 
+
+* **str** - Array in memory where to store the resulting null-terminated string. 
+
+* **base** - Numerical base used to represent the value as a string, between 2 and 36, where 10 means decimal base, 16 hexadecimal, 8 octal, and 2 binary. 
+
+### Return value:
+ A pointer to the resulting null-terminated string, same as parameter str
+***
+
 
 # qBSBuffer_Init
 ```c
