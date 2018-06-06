@@ -88,7 +88,7 @@
 * [qOutputString](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qoutputstring)
 * [qU32toX](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qu32tox)
 * [qXtoU32](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qxtou32)
-
+* [qItoA](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qitoa)
 ### Byte-Sized Buffers
 * [qBSBuffer_Init](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qbsbuffer_init)
 * [qBSBuffer_Put](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qbsbuffer_put)
