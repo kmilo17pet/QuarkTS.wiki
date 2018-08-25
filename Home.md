@@ -194,6 +194,9 @@ The substates workflow follows the behavior showed in the graph below:
 There are several situations were the application don't need such hard real-time precision for timing actions and we just need that a section of code will execute when "at least" some amount of time has elapsed.
 For this purposes, STIMERS (Software-Timers) is the right extension to use.
 The QuarkTS STimers implementation dont access resources from the interrupt context, does not consume any significant processing time unless a timer has actually expired, does not add any processing overhead to the sys-tick interrupt, and does not walk any other data structures.
+
+![STimers](https://sites.google.com/site/grupoicaro/stimers.png?attredirects=0)
+
 The timer service just take the value of the existing QuarkTS clock source for reference, allowing timer functionality to be added to an application with minimal impact.
 
 Features:
