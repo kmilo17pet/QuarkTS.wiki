@@ -81,18 +81,21 @@
 
 
 ## Utility
-### Extras
+### Extras and I/O
 * [qSwapBytes](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qswapbytes)
 * [qCheckEndianess](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qcheckendianness)
 * [qOutputRaw](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qoutputraw)
 * [qOutputString](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qoutputstring)
 * [qU32toX](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qu32tox)
 * [qXtoU32](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qxtou32)
+* [qAtoI](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qatoi)
+* [qAtoF](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qatof)
 * [qItoA](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qitoa)
 * [qUtoA](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qutoa)
 * [qFtoA](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qftoa)
 * [qIsNan](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qisnan)
 * [qIsInf](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qisinf)
+
 ### Byte-Sized Buffers
 * [qBSBuffer_Init](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qbsbuffer_init)
 * [qBSBuffer_Put](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qbsbuffer_put)
