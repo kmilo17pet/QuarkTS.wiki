@@ -1000,6 +1000,46 @@ str should be an array long enough to contain any possible value: (sizeof(int)*8
 ***
 
 
+# qUtoA
+```c
+char* qItoA(uint32_t num, char* str, int base)
+```
+Converts an unsinged value to a null-terminated string using the specified base and stores the result in the array given by str parameter.
+
+str should be an array long enough to contain any possible value: (sizeof(int)*8+1) for radix=2, i.e. 17 bytes in 16-bits platforms and 33 in 32-bits platforms.
+
+### Parameters:
+
+* **num** - Value to be converted to a string. 
+
+* **str** - Array in memory where to store the resulting null-terminated string. 
+
+* **base** - Numerical base used to represent the value as a string, between 2 and 36, where 10 means decimal base, 16 hexadecimal, 8 octal, and 2 binary. 
+
+### Return value:
+ A pointer to the resulting null-terminated string, same as parameter str
+***
+
+
+# qFtoA
+```c
+char* qFtoA(float f, char *str, uint8_t precision)
+```
+Converts a float value to a formatted string.
+
+### Parameters:
+
+* **num** - Value to be converted to a string. 
+
+* **str** - Array in memory where to store the resulting null-terminated string. 
+
+* **precision** - Desired number of significant fractional digits in the string. (The max allowed precision is 10)
+
+### Return value:
+ A pointer to the resulting null-terminated string, same as parameter str
+***
+
+
 # qBSBuffer_Init
 ```c
 void qBSBuffer_Init(qBSBuffer_t *obj, volatile uint8_t *buffer, size_t length)
