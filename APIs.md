@@ -656,7 +656,7 @@ Returns qTrue when STimer expires, otherwise, returns qFalse.
 
 # qSTimerElapsed
 ```c
-qTime_t qSTimerElapsed(qSTimer_t *obj)
+qClock_t qSTimerElapsed(qSTimer_t *obj)
 ```
 Query the elapsed time.
 
@@ -672,7 +672,7 @@ The Elapsed time specified in epochs.
 
 # qSTimerRemaining
 ```c
-qTime_t qSTimerRemaining(qSTimer_t *obj)
+qClock_t qSTimerRemaining(qSTimer_t *obj)
 ```
 Query the remaining time.
 
@@ -688,7 +688,7 @@ The remaining time specified in epochs.
 
 # qSTimerStatus
 ```c
-void qSTimerStatus(qSTimer_t *obj)
+qBool_t qSTimerStatus(qSTimer_t *obj)
 ```
 Get the current status of the STimer (Armed or Disarmed).
 
@@ -716,6 +716,23 @@ Change the time value for the STimer.
    
 ### Return value:
 qTrue when armed, otherwise qFalse when disarmed.
+
+
+***
+
+
+# qClock2Time
+```c
+qTime_t qClock2Time(const qClock_t t)
+```
+Convert the specified input time in epochs to time in seconds.
+
+### Parameters:
+
+* **t** - time in epochs.
+   
+### Return value:
+Time (t) in seconds.
 
 
 ***
