@@ -978,6 +978,37 @@ a time, until the function reaches a character which it doesn’t recognize (inc
  The numeric value uint32_t 
 ***
 
+# qAtoI
+```c
+int qAtoI(const char *s)
+```
+Parses the C-string s interpreting its content as an integral number, which is returned as a value of type int. The function first discards as many whitespace characters (as in isspace) as necessary until the first non-whitespace character is found. Then, starting from this character, takes an optional initial plus or minus sign followed by as many base-10 digits as possible, and interprets them as a numerical value.
+The string can contain additional characters after those that form the integral number, which are ignored and have no effect on the behavior of this function. If the first sequence of non-whitespace characters in str is not a valid integral number, or if no such sequence exists because either str is empty or it contains only whitespace characters, no conversion is performed and zero is returned.
+ 
+### Parameters:
+
+* **s** - The string beginning with the representation of a integer number.
+
+### Return value:
+ On success, the function returns the converted integral number as an int value. If the converted value would be out of the range of representable values by an int, it causes undefined behavior.
+***
+
+
+# qAtoF
+```c
+double qAtoF(const char *s)
+```
+Parses the C string s, interpreting its content as a floating point number and returns its value as a double. The function first discards as many whitespace characters (as in isspace) as necessary until the first non-whitespace character is found. Then, starting from this character, takes as many characters as possible that are valid following a syntax resembling that of floating point literals (see below), and interprets them as a numerical value. The rest of the string after the last valid character is ignored and has no effect on the behavior of this function.
+ 
+### Parameters:
+
+* **s** - The string beginning with the representation of a floating-point number. 
+
+### Return value:
+ On success, the function returns the converted floating point number as a double value.  If no valid conversion could be performed, the function returns zero (0.0). If the converted value would be out of the range of representable values by a double, it causes undefined behavior
+***
+
+
 # qItoA
 ```c
 char* qItoA(int num, char* str, int base)
