@@ -686,6 +686,41 @@ The remaining time specified in epochs.
 
 ***
 
+# qSTimerStatus
+```c
+void qSTimerStatus(qSTimer_t *obj)
+```
+Get the current status of the STimer (Armed or Disarmed).
+
+### Parameters:
+
+* **obj** - A pointer to the STimer object.
+   
+### Return value:
+qTrue when armed, otherwise qFalse when disarmed.
+
+
+***
+
+# qSTimerChangeTime
+```c
+void qSTimerChangeTime(qSTimer_t *obj, const qTime_t Time)
+```
+Change the time value for the STimer.
+
+### Parameters:
+
+* **obj** - A pointer to the STimer object.
+
+* **Time** - The new expiration time(Must be specified in seconds).
+   
+### Return value:
+qTrue when armed, otherwise qFalse when disarmed.
+
+
+***
+
+
 # qStateMachine_Init
 ```c
 qBool_t qStateMachine_Init(qSM_t *obj, qSM_State_t InitState, qSM_State_t SuccessState, qSM_State_t FailureState, qSM_State_t UnexpectedState, qSM_State_t BeforeAnyState);
@@ -926,6 +961,27 @@ Wrapper method to write n RAW data througth fcn
 * **AIP** - Auto-Increment the storage-pointer
 
 ***
+
+# qInputRaw
+```c
+void qInputRaw(qGetChar_t fcn, void* storagep, void *data, size_t n, qBool_t AIP)
+```
+Wrapper method to get n RAW data througth fcn
+ 
+### Parameters:
+
+* **fcn** - The input output byte function
+
+* **storagep** - The storage pointer passed to fcn
+ 
+* **data** - Buffer to read data from
+
+* **n** - Number of bytes to get
+
+* **AIP** - Auto-Increment the storage-pointer
+
+***
+
 
 # qOutputString
 ```c
