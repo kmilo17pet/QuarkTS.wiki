@@ -1039,6 +1039,33 @@ Converts a float value to a formatted string.
  A pointer to the resulting null-terminated string, same as parameter str
 ***
 
+# qIsNan
+```c
+qBool_t qIsNan(float f)
+```
+Determines if the given floating point number arg is a not-a-number (NaN) value.
+
+### Parameters:
+
+* **f** - Floating point value(32bits). 
+
+### Return value:
+ qTrue is argument is NaN, otherwise qFalse
+***
+
+# qIsInf
+```c
+qBool_t qIsInf(float f)
+```
+Determines if the given floating point number arg is positive or negative infinity.
+
+### Parameters:
+
+* **f** - Floating point value(32bits). 
+
+### Return value:
+ qTrue is argument has an infinite value, otherwise qFalse
+***
 
 # qBSBuffer_Init
 ```c
