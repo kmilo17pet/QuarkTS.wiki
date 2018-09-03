@@ -175,7 +175,7 @@ For this, the [qSchedulerAddSMTask](https://github.com/kmilo17pet/QuarkTS/wiki/A
 In QuarkTS, states must be defined as functions taking a pointer to the FSM, and returning the fininsh status of the state.
 
 ```c
-qSM_Status_t Example_State(qSM_t* fsm){
+qSM_Status_t Example_State(qSMData_t m){
     /*
     TODO: State code
     */
