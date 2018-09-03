@@ -142,8 +142,8 @@ int main(void) {
 When a task is running a dedicated state-machine, the specific task event-info can be obtained througth the **Data** field of the FSM pointer passed as input argument inside every state. Check the example below.
 
 ```c
-qSM_Status_t Example_State(qSM_t* fsm){
-    qEvent_t e = fsm->Data; /*Get the event info of the task that handle this state-machine*/
+qSM_Status_t Example_State(qSMData_t m){
+    qEvent_t e = m->Data; /*Get the event info of the task that handle this state-machine*/
     if(e->FirstCall){
         /*
         TODO: Task initialization
@@ -188,39 +188,39 @@ qFSM_t LED_FSM; /*The state-machine handler*/
 Then, we define our states as the flow-diagram showed above.
 
 ```c
-qSM_Status_t State_LED_Off(qSM_t* fsm){
-    if(fsm->StateFirstEntry){
+qSM_Status_t State_LED_Off(qSMData_t m){
+    if(m->StateFirstEntry){
         LED_OUTPUT = 0;
     }
     if(BUTTON_PRESSED){
-        fsm->NextState = State_LED_On;
+        m->NextState = State_LED_On;
     }
     return qSM_EXIT_SUCCESS;
 }
 /*-------------------------------------------------------------------------------*/
-qSM_Status_t State_LED_On(qSM_t* fsm){
+qSM_Status_t State_LED_On(qSMData_t m){
     static qSTimer_t timeout;
-    if(fsm->StateFirstEntry){
+    if(m->StateFirstEntry){
         qSTimerSet(&timeout, 10.0); /*STimer gets armed*/
         LED_OUTPUT = 1;
     }
     if(qSTimerExpired(&timeout)){ /*check if the timeout expired*/
-        fsm->NextState = State_LED_Off;
+        m->NextState = State_LED_Off;
     }
     if(BUTTON_PRESSED){
-        fsm->NextState = State_LED_Blink;
+        m->NextState = State_LED_Blink;
     }
     return qSM_EXIT_SUCCESS;
 }
 /*-------------------------------------------------------------------------------*/
-qSM_Status_t State_LED_Blink(qSM_t* fsm){
+qSM_Status_t State_LED_Blink(qSMData_t m){
     static qSTimer_t timeout;
     static qSTimer_t blinktime;
-    if(fsm->StateFirstEntry){
+    if(m->StateFirstEntry){
         qSTimerSet(&timeout, 10.0);
     }
     if(qSTimerExpired(&timeout) || BUTTON_PRESSED){
-        fsm->NextState = State_LED_Off;
+        m->NextState = State_LED_Off;
     }
     if(qSTimerFreeRun(&blinktime, 0.5)){
        LED_OUTPUT = !LED_OUTPUT;
