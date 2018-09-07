@@ -99,6 +99,7 @@
 * [qFtoA](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qftoa)
 * [qIsNan](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qisnan)
 * [qIsInf](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qisinf)
+* [qSetDebugFcn](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qsetdebugfcn)
 * [qTraceVar](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qtracevar)
 * [qTraceMem](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qtracemem)
 ### Byte-Sized Buffers
