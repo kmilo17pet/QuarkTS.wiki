@@ -1182,18 +1182,28 @@ Trace a variable (up to 32 bit data) through debug.
 
 * **Var** - The target variable. 
 
-* **DISP_TYPE_MODE** - Visualization mode. It must be one of the following parameters:
+* **DISP_TYPE_MODE** - Visualization mode. It must be one of the following parameters(Case sensitive):
                           
 > Bool
+
 > Float
+
 > Binary
+
 > Octal
+
 > Decimal
-> Hexadecimal, 
+
+> Hexadecimal
+
 > UnsignedBinary 
+
 > UnsignedOctal
+
 > UnsignedDecimal 
+
 > UnsignedHexadecimal 
+
 
 ***
 
