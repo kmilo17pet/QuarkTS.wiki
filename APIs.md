@@ -1172,6 +1172,17 @@ Determines if the given floating point number arg is positive or negative infini
 ***
 
 
+# qSetDebugFcn
+```c
+qSetDebugFcn(fcn)
+```
+This macro set the output method for debug/trace messages.
+
+### Parameters:
+
+* **fcn** - The basic output byte function. 
+
+
 # qTraceVar
 ```c
 qTraceVar(Var, DISP_TYPE_MODE)
@@ -1185,25 +1196,25 @@ Trace a variable (up to 32 bit data) through debug.
 
 * **DISP_TYPE_MODE** - Visualization mode. It must be one of the following parameters(Case sensitive):
                           
-> Bool
+- Bool
 
-> Float
+- Float
 
-> Binary
+- Binary
 
-> Octal
+- Octal
 
-> Decimal
+- Decimal
 
-> Hexadecimal
+- Hexadecimal
 
-> UnsignedBinary 
+- UnsignedBinary 
 
-> UnsignedOctal
+- UnsignedOctal
 
-> UnsignedDecimal 
+- UnsignedDecimal 
 
-> UnsignedHexadecimal 
+- UnsignedHexadecimal 
 
 
 > Note: the Debug/Trace function must be previously defined with **qSetDebugFcn**
