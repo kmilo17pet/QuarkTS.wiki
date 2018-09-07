@@ -1206,6 +1206,8 @@ Trace a variable (up to 32 bit data) through debug.
 > UnsignedHexadecimal 
 
 
+> Note: the Debug/Trace function must be previously defined with **qSetDebugFcn**
+
 ***
 
 # qTraceMem
@@ -1220,6 +1222,9 @@ Trace memory from the specified address (HEX output).
 * **Pointer** - The target memory address. 
 
 * **Size** - Number of bytes. 
+
+
+> Note: the Debug/Trace function must be previously defined with **qSetDebugFcn**
 
 ***
 
