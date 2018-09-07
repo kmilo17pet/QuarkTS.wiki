@@ -1181,7 +1181,7 @@ Initialize the Response Handler.
 ### Parameters:
 
 * **obj** - A pointer to the Response Handler object. 
-
+***
 
 # qResponseReceived
 ```c
