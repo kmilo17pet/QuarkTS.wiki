@@ -1172,6 +1172,54 @@ Determines if the given floating point number arg is positive or negative infini
 ***
 
 
+# qResponseInitialize
+```c
+void qResponseInitialize(qResponseHandler_t *obj)
+```
+Initialize the Response Handler.
+
+### Parameters:
+
+* **obj** - A pointer to the Response Handler object. 
+
+
+# qResponseReceived
+```c
+qBool_t qResponseReceived(qResponseHandler_t *obj, const char *ptr, qSize_t n)
+```
+Non-Blocking Response check.
+
+### Parameters:
+
+* **obj** - A pointer to the Response Handler object. 
+
+* **ptr** - The data checked in the receiver ISR. 
+
+* **n** - The length of the data pointed by ptr. 
+
+### Return value:
+ qTrue if there is a response acknowledge, otherwise returns qFalse
+***
+
+
+# qResponseISRHandler
+```c
+qBool_t qResponseISRHandler(qResponseHandler_t *obj, const char rxchar)
+```
+ISR receiver handler for the response for "qResponseReceived"
+
+### Parameters:
+
+* **obj** - A pointer to the Response Handler object
+
+* **rxchar** - The byte-data from the receiver  
+
+### Return value:
+ qTrue when the Response handler match the request from "qResponseReceived"
+
+***
+
+
 # qSetDebugFcn
 ```c
 qSetDebugFcn(fcn)
