@@ -1171,6 +1171,32 @@ Determines if the given floating point number arg is positive or negative infini
  qTrue is argument has an infinite value, otherwise qFalse
 ***
 
+
+# qTraceVar
+```c
+qTraceVar(Var, DISP_TYPE_MODE)
+```
+Trace a variable (up to 32 bit data) through debug.
+
+### Parameters:
+
+* **Var** - The target variable. 
+
+* **DISP_TYPE_MODE** - Visualization mode. It must be one of the following parameters:
+                          
+> Bool
+> Float
+> Binary
+> Octal
+> Decimal
+> Hexadecimal, 
+> UnsignedBinary 
+> UnsignedOctal
+> UnsignedDecimal 
+> UnsignedHexadecimal 
+
+***
+
 # qBSBuffer_Init
 ```c
 void qBSBuffer_Init(qBSBuffer_t *obj, volatile uint8_t *buffer, size_t length)
