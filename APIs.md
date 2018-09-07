@@ -1175,6 +1175,7 @@ Determines if the given floating point number arg is positive or negative infini
 # qTraceVar
 ```c
 qTraceVar(Var, DISP_TYPE_MODE)
+qTraceVarIABLE(Var, DISP_TYPE_MODE)
 ```
 Trace a variable (up to 32 bit data) through debug.
 
@@ -1204,6 +1205,21 @@ Trace a variable (up to 32 bit data) through debug.
 
 > UnsignedHexadecimal 
 
+
+***
+
+# qTraceMem
+```c
+qTraceMem(Pointer, BlockSize)
+qTraceMemory(Pointer, BlockSize)
+```
+Trace memory from the specified address (HEX output).
+
+### Parameters:
+
+* **Pointer** - The target memory address. 
+
+* **Size** - Number of bytes. 
 
 ***
 
