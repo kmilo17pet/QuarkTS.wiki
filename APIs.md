@@ -1175,7 +1175,7 @@ Determines if the given floating point number arg is positive or negative infini
 # qTraceVar
 ```c
 qTraceVar(Var, DISP_TYPE_MODE)
-qTraceVarIABLE(Var, DISP_TYPE_MODE)
+qTraceVariable(Var, DISP_TYPE_MODE)
 ```
 Trace a variable (up to 32 bit data) through debug.
 
