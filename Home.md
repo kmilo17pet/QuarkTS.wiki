@@ -97,7 +97,7 @@ control loops, action planning and system monitoring.  With QuarkTS, you can sch
 * If a task has a finite number iterations, the scheduler will disable the task when the number of iterations 
 reaches the programed value.
 * Tasks always have an inherent time-lag that can be noticed even more,  when the programmed time-interval is too low. In a real-time context, it is important to reduce this time-lag or jitter, to an acceptable level for the application. QuarkTS can generally meet a time deadline if you use lightweight code in the callbacks and there is a reduced pool of pending tasks, so it can be considered a soft real-time scheduler, however  it cannot meet a deadline deterministically like a hard real-time OS.
-![Single timed task](https://sites.google.com/site/grupoicaro/timed_task.png?attredirects=0&d=1)
+![Single timed task](https://sites.google.com/site/grupoicaro2/timed_task.png?attredirects=0&d=1)
 Figure 1 – Single timed task scheduling
 * The most significant delay times are produced inside the callbacks. As mentioned before, use short efficient callback methods written for cooperative scheduling.
 * If two tasks have the same time-interval, the scheduler executes first the task with the highest priority value (see Figure 2).
@@ -112,7 +112,7 @@ The following example, illustrates the lifetime of a task scheduled to run 4 ite
     qSchedulerAddxTask(ExampleTask, ExampleTask_Callback, MEDIUM_Priority, 2.0, 4, qEnabled, NULL);
     // ...
 ```
-![Timed task example](https://sites.google.com/site/grupoicaro/timed_task_example_3PZ22Z.gif?attredirects=0&d=1)
+![Timed task example](https://sites.google.com/site/grupoicaro2/timed_task_example_3PZ22Z.gif?attredirects=0&d=1)
 Figure 3 – Timed task life time illustration
 
 ## Asynchronous 
@@ -144,13 +144,13 @@ As mentioned previously, this is a priority-queue, so the scheduler makes a new 
 
 Any queue extraction involves an activation to the asociated task and the extracted data will be passed as argument to the callback function inside the qEvent_t structure.
 
-![](https://sites.google.com/site/grupoicaro/qtaskqueueevent.jpg?attredirects=0&d=1)
+![](https://sites.google.com/site/grupoicaro2/qtaskqueueevent.jpg?attredirects=0&d=1)
 
 **Note:** _If your application notifies interrupt-based events using the priority-queue, you must setup the scheduler using [qSchedulerSetInterruptsED](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qschedulersetinterruptsed)_
 
 ### Linked Ring-buffers
 A ring buffer is a software-based circular FIFO queue that uses a single fixed-size buffer as if it were connected end-to-end. This structure lends itself easily to buffering data streams. 
-![](https://sites.google.com/site/grupoicaro/ringbuff.jpg?attredirects=0&d=1)
+![](https://sites.google.com/site/grupoicaro2/ringbuff.jpg?attredirects=0&d=1)
 
 In general, this kind of queue is used to serialize data between tasks, allowing some elasticity in time. In many cases, the queue is used as a data buffer in interrupt service routines. This buffer will collect the data so at some later time, another task can fetch the data for further processing. This use case is the single "task to task" buffering case.
 There is also another applications for ring buffers as serialize many data streams into one receiving streams (Multiple tasks to a single task) or vice versa (single task to multiple tasks)
@@ -188,7 +188,7 @@ A state can jump to another by changing the NextState field of the FSM pointer. 
 The substates workflow follows the behavior showed in the graph below:
 
 
-![](https://sites.google.com/site/grupoicaro/substates.jpg?attredirects=0)
+![](https://sites.google.com/site/grupoicaro2/substates.jpg?attredirects=0)
 
 ### STimers
 There are several situations were the application don't need such hard real-time precision for timing actions and we just need that a section of code will execute when "at least" some amount of time has elapsed.
@@ -196,7 +196,7 @@ For this purposes, STIMERS (Software-Timers) is the right extension to use.
 The QuarkTS STimers implementation dont access resources from the interrupt context, does not consume any significant processing time unless a timer has actually expired, does not add any processing overhead to the sys-tick interrupt, and does not walk any other data structures.
 The timer service just take the value of the existing QuarkTS clock source for reference (tsys), allowing timer functionality to be added to an application with minimal impact.
 
-![STimers](https://sites.google.com/site/grupoicaro/stimers.png?attredirects=0)
+![STimers](https://sites.google.com/site/grupoicaro2/stimers.png?attredirects=0)
 
 Features:
 - STimers uses the same QuarkTS clock source, so the time resolution depends of the base-time established in the scheduler when using [qSchedulerSetup](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qschedulersetup)
