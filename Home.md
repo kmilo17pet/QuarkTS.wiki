@@ -196,7 +196,7 @@ For this purposes, STIMERS (Software-Timers) is the right extension to use.
 The QuarkTS STimers implementation dont access resources from the interrupt context, does not consume any significant processing time unless a timer has actually expired, does not add any processing overhead to the sys-tick interrupt, and does not walk any other data structures.
 The timer service just take the value of the existing QuarkTS clock source for reference (tsys), allowing timer functionality to be added to an application with minimal impact.
 
-![STimers](https://sites.google.com/site/grupoicaro2/stimers.png?attredirects=0)
+![STimers](https://sites.google.com/site/grupoicaro2/stimers.png)
 
 Features:
 - STimers uses the same QuarkTS clock source, so the time resolution depends of the base-time established in the scheduler when using [qSchedulerSetup](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qschedulersetup)
