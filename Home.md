@@ -52,7 +52,7 @@ Task states are classified into the four below:
 
 Except for the Idle task, a task exists in one of this states. As the real-time embedded system runs, each task moves from one state to another, according to the logic of a simple finite state machine (FSM). Figure illustrates the typical FSM followed by QuarkTS for task execution states, with brief descriptions of state transitions.
 
-![Task management](https://sites.google.com/site/grupoicaro/quark_task_management.jpg)
+![Task management](https://sites.google.com/site/grupoicaro2/quark_task_management.jpg)
 
 QuarkTS assumes that none of the task does a block anywhere during the qRunning state. Based in the Round-robin fashion, each ready task runs in turn only from the linked list or the priority-queue, here, the priority parameter set its position in the list statically and in the queue in a dinamic way.
 
