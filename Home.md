@@ -52,7 +52,7 @@ Task states are classified into the four below:
 
 Except for the Idle task, a task exists in one of this states. As the real-time embedded system runs, each task moves from one state to another, according to the logic of a simple finite state machine (FSM). Figure illustrates the typical FSM followed by QuarkTS for task execution states, with brief descriptions of state transitions.
 
-![Task management](https://sites.google.com/site/grupoicaro2/quark_task_management.jpg)
+![Task management](https://sites.google.com/site/grupoicarohd1/quark_task_management.jpg?attredirects=0)
 
 QuarkTS assumes that none of the task does a block anywhere during the qRunning state. Based in the Round-robin fashion, each ready task runs in turn only from the linked list or the priority-queue, here, the priority parameter set its position in the list statically and in the queue in a dinamic way.
 
@@ -97,12 +97,12 @@ control loops, action planning and system monitoring.  With QuarkTS, you can sch
 * If a task has a finite number iterations, the scheduler will disable the task when the number of iterations 
 reaches the programed value.
 * Tasks always have an inherent time-lag that can be noticed even more,  when the programmed time-interval is too low. In a real-time context, it is important to reduce this time-lag or jitter, to an acceptable level for the application. QuarkTS can generally meet a time deadline if you use lightweight code in the callbacks and there is a reduced pool of pending tasks, so it can be considered a soft real-time scheduler, however  it cannot meet a deadline deterministically like a hard real-time OS.
-![Single timed task](https://sites.google.com/site/grupoicaro2/timed_task.png?attredirects=0&d=1)
+![Single timed task](https://sites.google.com/site/grupoicarohd1/timed_task.png?attredirects=0)
 Figure 1 – Single timed task scheduling
 * The most significant delay times are produced inside the callbacks. As mentioned before, use short efficient callback methods written for cooperative scheduling.
 * If two tasks have the same time-interval, the scheduler executes first the task with the highest priority value (see Figure 2).
 
-![Figure 2 – QuarkTS Non-Preemptive Priority Scheduling Example with three (3) tasks attached](https://sites.google.com/site/grupoicaro/quarkts_behavior.jpg?attredirects=0&d=1)
+![Figure 2 – QuarkTS Non-Preemptive Priority Scheduling Example with three (3) tasks attached](https://sites.google.com/site/grupoicarohd1/quarkts_behavior.jpg?attredirects=0)
 Figure 2 – QuarkTS Non-Preemptive Priority Scheduling Example with three (3) tasks attached
 
 The following example, illustrates the lifetime of a task scheduled to run 4 iterations, every 2 seconds.
@@ -112,7 +112,7 @@ The following example, illustrates the lifetime of a task scheduled to run 4 ite
     qSchedulerAddxTask(ExampleTask, ExampleTask_Callback, MEDIUM_Priority, 2.0, 4, qEnabled, NULL);
     // ...
 ```
-![Timed task example](https://sites.google.com/site/grupoicaro2/timed_task_example_3PZ22Z.gif?attredirects=0&d=1)
+![Timed task example](https://sites.google.com/site/grupoicarohd1/timed_task_example_3PZ22Z.gif?attredirects=0)
 Figure 3 – Timed task life time illustration
 
 ## Asynchronous 
@@ -133,7 +133,7 @@ _So, if your applications notifies multiple events to the same task in the inter
 QuarkTs integrates an FIFO [priority queue](https://en.wikipedia.org/wiki/Priority_queue) to handle multiple events in a cooperative multitasking environment.
 This kind of queue, is somewhat similar to a standard queue, with an important distinction: each task is added to the queue with the corresponding priority level, and will be later removed from the queue with the highest priority task first. That is, the tasks are (conceptually) stored in the queue in priority order instead of in insertion order.  If two tasks have the same priority, they are served in the FIFO form according to their order in the queue.
 
-![FIFO Priority Queue behaivor](https://sites.google.com/site/grupoicaro/quarkts_prioqueue.jpg?attredirects=0&d=1)
+![FIFO Priority Queue behaivor](https://sites.google.com/site/grupoicarohd1/quarkts_prioqueue.jpg?attredirects=0)
 
 QuarkTS always checks  the queue state. If the queue has elements (a data associated with a task), the scheduler algorithm will extract the data and the corresponding task will be launched with the Trigger flag set in *byQueueExtraction*. 
 
@@ -144,13 +144,13 @@ As mentioned previously, this is a priority-queue, so the scheduler makes a new 
 
 Any queue extraction involves an activation to the asociated task and the extracted data will be passed as argument to the callback function inside the qEvent_t structure.
 
-![](https://sites.google.com/site/grupoicaro2/qtaskqueueevent.jpg?attredirects=0&d=1)
+![](https://sites.google.com/site/grupoicarohd1/qtaskqueueevent.jpg?attredirects=0)
 
 **Note:** _If your application notifies interrupt-based events using the priority-queue, you must setup the scheduler using [qSchedulerSetInterruptsED](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qschedulersetinterruptsed)_
 
 ### Linked Ring-buffers
 A ring buffer is a software-based circular FIFO queue that uses a single fixed-size buffer as if it were connected end-to-end. This structure lends itself easily to buffering data streams. 
-![](https://sites.google.com/site/grupoicaro2/ringbuff.jpg?attredirects=0&d=1)
+![](https://sites.google.com/site/grupoicarohd1/ringbuff.jpg?attredirects=0)
 
 In general, this kind of queue is used to serialize data between tasks, allowing some elasticity in time. In many cases, the queue is used as a data buffer in interrupt service routines. This buffer will collect the data so at some later time, another task can fetch the data for further processing. This use case is the single "task to task" buffering case.
 There is also another applications for ring buffers as serialize many data streams into one receiving streams (Multiple tasks to a single task) or vice versa (single task to multiple tasks)
