@@ -237,6 +237,8 @@ void CoroutineTask_Callback(qEvent_t e){
 
 The QuarkTS implementation uses the Duff's device aproach, and is heavily inspired from the [Simon Tatham's Coroutines in C](https://www.chiark.greenend.org.uk/~sgtatham/coroutines.html) and Adam Dunkels [Protothreads](http://dunkels.com/adam/pt/index.html). This implementation does, however, impose slightly restrictions that are listed below:
 
+![qCoroutines](https://sites.google.com/site/grupoicarohd1/qcoroutines.jpg?attredirects=0)
+
 **Limitations and Restrictions:**
  - The stack of a co-routine is not maintained when a co-routine yields. This means variables allocated on the stack will  loose their values. To overcome this, a variable that must maintain its value across a blocking call must be declared as **static**.
 - Another consequence of sharing a stack, is that calls to API functions that could cause the co-routine to block, can only be made from the co-routine function itself - not from within a function called by the co-routine.
