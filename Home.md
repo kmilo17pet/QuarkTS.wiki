@@ -188,7 +188,7 @@ A state can jump to another by changing the NextState field of the FSM pointer. 
 The substates workflow follows the behavior showed in the graph below:
 
 
-![](https://sites.google.com/site/grupoicaro2/substates.jpg?attredirects=0)
+![FSM substatates](https://sites.google.com/site/grupoicarohd1/substates.jpg?attredirects=0)
 
 ### STimers
 There are several situations were the application don't need such hard real-time precision for timing actions and we just need that a section of code will execute when "at least" some amount of time has elapsed.
