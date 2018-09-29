@@ -268,7 +268,7 @@ void Receiver_Task(qEvent_t e){
 
 ### Memory Management
 There is an implementation of a fixed-size memory allocator with different heaps. 
-- The allocating policy is first fit. 
+- The allocating policy is First-Fit. 
 - Memory is always allocated from a pre-defined memory heap. 
-- Each memory heap has its own defined minimum allocatable size. In practice this is the size of a memory block. 
-- The allocated memory must alwasy be returned to the heap from which was allocated.
+- Each memory heap has its own defined minimum allocatable size. In practice, this is the size of a memory block. 
+- The allocated memory must always be returned to the heap from which was allocated.
