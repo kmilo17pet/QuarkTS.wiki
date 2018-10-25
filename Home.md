@@ -1,6 +1,7 @@
 ### A Non-Preemptive Task Scheduler for low-range MCUs
 
 ## Download
+[Latest release 4.6.6(i)](https://github.com/kmilo17pet/QuarkTS/releases)
 
 ## What is QuarkTS? 
 Is a simple [non-Preemtive](https://en.wikipedia.org/wiki/Cooperative_multitasking) Real-Time quasi-static scheduler for embedded multi-tasking applications. 
