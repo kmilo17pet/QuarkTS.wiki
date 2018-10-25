@@ -2,7 +2,7 @@
 ## Download
 [Latest release 4.6.6(i)](https://github.com/kmilo17pet/QuarkTS/releases)
 
-_Supported Plataforms : Potentially, anyone. But just in case, it has been tested in MSP430, ARM, AVR, ColdFire, PIC, MSP430, 8051, MIPS, HCS12 and x86_
+_Supported Plataforms : Potentially, anyone. But to clear up doubts, it has been implemented successfully in MSP430, ARM, AVR, ColdFire, PIC, MSP430, 8051, MIPS, HCS12 and x86_
 
 ## What is QuarkTS? 
 Is a simple [non-Preemtive](https://en.wikipedia.org/wiki/Cooperative_multitasking) Real-Time quasi-static scheduler for embedded multi-tasking applications. 
