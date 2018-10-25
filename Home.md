@@ -1,5 +1,5 @@
 ### A Non-Preemptive Task Scheduler for low-range MCUs
-
+Supported Plataforms : Potentially, anyone. But just in case, it has been tested in MSP430, ARM, AVR, ColdFire, PIC, MSP430, 8051, MIPS, HCS12 and x86
 ## Download
 [Latest release 4.6.6(i)](https://github.com/kmilo17pet/QuarkTS/releases)
 
