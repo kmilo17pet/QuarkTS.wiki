@@ -1,6 +1,6 @@
 ### A Non-Preemptive Task Scheduler for low-range MCUs
 ## Download
-[Latest release 4.6.6(i)](https://github.com/kmilo17pet/QuarkTS/releases)
+[Latest release 4.6.6(i)](https://github.com/kmilo17pet/QuarkTS/releases) GNU Lesser General Public License (LGPL)
 
 _Supported Plataforms : Potentially, anyone. But to clear up doubts, it has been implemented successfully in MSP430, ARM, AVR, ColdFire, PIC, MSP430, 8051, MIPS, HCS12 and x86_
 
