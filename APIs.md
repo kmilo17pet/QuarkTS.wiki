@@ -7,7 +7,7 @@
 void qSchedulerSetup(qTime_t ISRTick, qTaskFcn_t IDLE_Callback, uint8_t QueueSize)
 ```
 
-Task Scheduler Setup. This function is mandatory and must be called once in the application main thread before any tasks creation.
+Task Scheduler Setup. This function is mandatory and must be called once in the application main thread before any tasks creation and STimers usage.
 
 ### Parameters:
 
