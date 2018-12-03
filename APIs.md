@@ -1185,7 +1185,7 @@ Initialize the Response Handler.
 
 # qResponseReceived
 ```c
-qBool_t qResponseReceived(qResponseHandler_t *obj, const char *ptr, qSize_t n)
+qBool_t qResponseReceived(qResponseHandler_t *obj, const char *Pattern, qSize_t n)
 ```
 Non-Blocking Response check.
 
@@ -1193,7 +1193,7 @@ Non-Blocking Response check.
 
 * **obj** - A pointer to the Response Handler object. 
 
-* **ptr** - The data checked in the receiver ISR. 
+* **Pattern** - The data checked in the receiver ISR. 
 
 * **n** - The length of the data pointed by ptr. 
 
@@ -1201,6 +1201,28 @@ Non-Blocking Response check.
  qTrue if there is a response acknowledge, otherwise returns qFalse
 ***
 
+
+# qResponseReceivedWithTimeout
+```c
+qBool_t qResponseReceivedWithTimeout(qResponseHandler_t *obj, const char *Pattern, qSize_t n, qSTimer_t *timeout, qTime_t t)
+```
+Non-Blocking Response check with timeout
+
+### Parameters:
+
+* **obj** - A pointer to the Response Handler object. 
+
+* **Pattern** - The data checked in the receiver ISR. 
+
+* **n** - The length of the data pointed by ptr. 
+
+* **timeout** -  A pointer to the qSTimer object. 
+
+* **t** - The timeout value.
+
+### Return value:
+qTrue if there is a response acknowledge or qTimeoutReached if timeout t expires, otherwise returns qFalse
+***
 
 # qResponseISRHandler
 ```c
