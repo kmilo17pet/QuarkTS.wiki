@@ -1,11 +1,11 @@
-### A Non-Preemptive Task Scheduler for low-range MCUs
+### A Non-Preemptive RTOS for low-range MCUs
 ## Download
 [Latest release 4.6.6(i)](https://github.com/kmilo17pet/QuarkTS/releases) GNU Lesser General Public License (LGPL)
 
 _Supported Plataforms : Potentially, anyone. But to clear up doubts, it has been implemented successfully in ARM(ATMEL, STM32, Kinetis and NXP), AVR, PIC, ColdFire, MSP430, 8051, MIPS, HCS12 and x86_
 
 ## What is QuarkTS? 
-Is a simple [non-Preemtive](https://en.wikipedia.org/wiki/Cooperative_multitasking) Real-Time quasi-static scheduler for embedded multi-tasking applications. 
+Is a simple [non-Preemtive](https://en.wikipedia.org/wiki/Cooperative_multitasking) Real-Time OS with a quasi-static scheduler for embedded multi-tasking applications. 
 QuarkTS uses a cooperative Round-Robin scheme with a [linked chain](https://en.wikipedia.org/wiki/Linked_data_structure) approach, and a queue to provide true FIFO priority-scheduling. QuarkTS is suitable for small-footprint embedded systems because it consumes little memory of the system.
 
 The most significant feature of the QuarkTS tasks is that they are NOT preemptable. Once a task starts its execution, it 'owns' the CPU in Base Level (non-Interrupt) until it returns. In other words, except when the CPU is servicing an event in interrupt-level, the CPU will be executing the task until returns, then, the control back to the task-scheduler. This has however, significant benefits: you don't need to worry about concurrency inside the callback method, since only one callback method runs at a time and could not be interrupted. All resources are yours for that period of time, no one can switch the value of variables (except interrupt functions of course...). It is a stable and predictable environment and it helps a lot with writing stable code.
