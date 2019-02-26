@@ -320,6 +320,46 @@ void PIDControl_Callback(qEvent_t e){
 ```
 
 
+### Using the qTrace# macros
+
+To use the trace macros, an output function must be defined. In this example, an UART output function is defined to output de trace messages. Here, the target MCU is an ARM-Cortex M0 and we reserve the UART1 periperal for this purpose.
+
+```c
+void putUART1(void *sp, const char c){
+    UART1_D = c;
+    while ( !(UART1_S1 & UART_S1_TC_MASK) ) {} /*wait until is done*/ 
+}
+```
+
+Later, in the main thread, a call to the qSetDebugFcn is used to setup the output-funcion
+
+```c
+int main(void){
+   qSetDebugFcn(putUART1);
+   ... 
+   ...
+}
+```
+
+
+After that, the trace macros will be available for use
+
+```c
+void IO_TASK_Callback(qEvent_t e){
+   static uint32_t Counter = 0;
+   float Sample;
+   ...
+   ... 
+   qTraceMessage("IO_TASK running...");
+   Counter++;
+   qTraceVariable( Counter, UnsignedDecimal );
+   Sample = SensorGetSample();
+   qTraceVariable( Sample, UnsignedDecimal );
+   ...
+   ...
+}
+
+
 ### Microchip XC8 Compiler implementation issues
 #### error: can't generate code for this expression
 - Cause: When non-required arguments are ignored with a NULL value
