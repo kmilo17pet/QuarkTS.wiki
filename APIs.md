@@ -1239,6 +1239,49 @@ ISR receiver handler for the response for "qResponseReceived"
 ### Return value:
  qTrue when the Response handler match the request from "qResponseReceived"
 
+
+
+# qEdgeCheck_Initialize
+```c
+qBool_t qEdgeCheck_Initialize(qIOEdgeCheck_t *Instance, qCoreRegSize_t RegisterSize, qClock_t DebounceTime)
+```
+Initialize a I/O Edge-Check instance 
+
+### Parameters:
+
+* **Instance** - A pointer to the I/O Edge-Check object
+
+* **RegisterSize** - The specific-core register size: QREG_8BIT, QREG_16BIT or QREG_32BIT(Default)
+
+* **DebounceTime** - The specified time to bypass the bounce of the input nodes
+
+### Return value:
+ qTrue on success, otherwise returns qFalse
+
+***
+
+
+
+# qEdgeCheck_InsertNode
+```c
+qBool_t qEdgeCheck_InsertNode(qIOEdgeCheck_t *Instance, qIONode_t *Node, void *PortAddress, qBool_t PinNumber)
+```
+Configure and inserts the input-node inside the specified instance 
+
+### Parameters:
+
+* **Instance** - A pointer to the I/O Edge-Check object
+
+* **Node** - A pointer to the Input-Node object
+
+* **PortAddress** - The address of the core PORTx-register to read the levels of the specified PinNumber
+
+* **PinNumber** - The specified Pin to read from PortAddress 
+
+
+### Return value:
+ qTrue on success, otherwise returns qFalse
+
 ***
 
 
