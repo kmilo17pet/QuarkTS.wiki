@@ -324,13 +324,13 @@ void PIDControl_Callback(qEvent_t e){
 
 To use the trace macros, an output function must be defined. In this example, an UART output function is defined to output de trace messages. Here, the target MCU is an ARM-Cortex M0 and we reserve the UART1 periperal for this purpose.
 
+As seen below, the function prototype must follow the QuarkTS output-function definition.
 ```c
 void putUART1(void *sp, const char c){
     UART1_D = c;
     while ( !(UART1_S1 & UART_S1_TC_MASK) ) {} /*wait until is done*/ 
 }
 ```
-
 Later, in the main thread, a call to the qSetDebugFcn is used to setup the output-funcion
 
 ```c
