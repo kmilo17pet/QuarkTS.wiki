@@ -1284,6 +1284,38 @@ Configure and inserts the input-node inside the specified instance
 
 ***
 
+# qEdgeCheck_Update
+```c
+qBool_t qEdgeCheck_Update(qIOEdgeCheck_t *Instance)
+```
+Update the status of all nodes inside the I/O Edge-Check instance (Non-Blocking call).
+
+### Parameters:
+
+* **Instance** - A pointer to the I/O Edge-Check object
+
+
+### Return value:
+ qTrue on success, otherwise returns qFalse
+
+***
+
+
+# qEdgeCheck_GetNodeStatus
+```c
+qBool_t qEdgeCheck_GetNodeStatus(qIONode_t *Node)
+```
+Query the status of the specified input-node.
+
+### Parameters:
+
+* **Node** - A pointer to the Input-Node object
+
+
+### Return value:
+ The status of the input node : qTrue, qFalse, qRising, qFalling or qUnknown
+
+***
 
 # qSetDebugFcn
 ```c
