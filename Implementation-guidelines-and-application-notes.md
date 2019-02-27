@@ -178,7 +178,14 @@ qSM_Status_t Example_State(qSMData_t m){
 In this example system, one press of the button turns on the LED, a second push of the button will make the LED blink, and if the button is pressed again the LED will turn off. Also, our system must turn off the LED after a period of inactivity. If the button hasn't been pressed in the last 10 seconds, the LED will turn off. 
 
 ![LED FSM example](https://sites.google.com/site/grupoicaro2/led_fsm.jpg)
-
+```mermaid
+graph LR
+A((LED Off))-- Button Press --> B((LED On))
+B -- TimeOut--> A
+B -- Button Press --> C((LED Blink))
+C -- Button Press --> A
+C -- Timeout --> A
+```
 
 Let's define our global variables...
 ```c
