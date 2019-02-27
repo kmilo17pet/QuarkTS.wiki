@@ -1339,28 +1339,7 @@ Trace a variable (up to 32 bit data) through debug.
 
 * **Var** - The target variable. 
 
-* **DISP_TYPE_MODE** - Visualization mode. It must be one of the following parameters(Case sensitive):
-                          
-- Bool
-
-- Float
-
-- Binary
-
-- Octal
-
-- Decimal
-
-- Hexadecimal
-
-- UnsignedBinary 
-
-- UnsignedOctal
-
-- UnsignedDecimal 
-
-- UnsignedHexadecimal 
-
+* **DISP_TYPE_MODE** - Visualization mode. It must be one of the following parameters(Case sensitive): _Bool_, _Float_, _Binary_, _Octal_, _Decimal_, _Hexadecimal_, _UnsignedBinary_, _UnsignedOctal_, _UnsignedDecimal_, _UnsignedHexadecimal_ 
 
 > Note: the Debug/Trace function must be previously defined with **qSetDebugFcn**
 
