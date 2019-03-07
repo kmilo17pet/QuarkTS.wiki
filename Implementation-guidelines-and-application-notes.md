@@ -1,5 +1,7 @@
 Read [this](https://github.com/kmilo17pet/QuarkTS/wiki/Getting-started-with-QuarkTS) to getting started with QuarkTS
 
+
+
 ### A simple scheduling example
 - Initially only tasks 1 and 2 are enabled.
 - Task1 runs every 2 seconds 10 times and then stops.
@@ -177,7 +179,6 @@ qSM_Status_t Example_State(qSMData_t m){
 ### A simple example demonstrating a state machine implementation and STimers usage
 In this example system, one press of the button turns on the LED, a second push of the button will make the LED blink, and if the button is pressed again the LED will turn off. Also, our system must turn off the LED after a period of inactivity. If the button hasn't been pressed in the last 10 seconds, the LED will turn off. 
 
-![LED FSM example](https://sites.google.com/site/grupoicaro2/led_fsm.jpg)
 ```mermaid
 graph LR
 A((LED Off))-- Button Press --> B((LED On))
@@ -186,7 +187,6 @@ B -- Button Press --> C((LED Blink))
 C -- Button Press --> A
 C -- Timeout --> A
 ```
-
 Let's define our global variables...
 ```c
 qTask_t LED_Task; /*The task node*/
