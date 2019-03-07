@@ -1,7 +1,7 @@
 
-***
+# Scheduler Handling
 
-# qSchedulerSetup
+## qSchedulerSetup
 
 ```c
 void qSchedulerSetup(qTime_t ISRTick, qTaskFcn_t IDLE_Callback, uint8_t QueueSize)
@@ -35,7 +35,7 @@ void main(void){
 
 ***
 
-# qSchedulerSysTick
+## qSchedulerSysTick
 ```c
 void qSchedulerSysTick(void)
 ```
@@ -59,7 +59,7 @@ void main(void){
 ***
 
 
-# qSchedulerRun
+## qSchedulerRun
 ```c
 void qSchedulerRun(void)
 ```
@@ -70,7 +70,7 @@ Executes the task-scheduler scheme. It must be called once after the taskpool ha
 
 ***
 
-# qSchedulerSetInterruptsED
+## qSchedulerSetInterruptsED
 ```c
 void qSchedulerSetInterruptsED(void (*Restorer)(uint32_t), uint32_t (*Disabler)(void))
 ```
@@ -82,7 +82,7 @@ Set the hardware-specific code for global interrupt enable/disable. Setting this
 * **Disabler** - The function with hardware specific code that disables interrupts (Optionally can return the interrupt flags).
 
 
-# qSchedulerSetIdleTask
+## qSchedulerSetIdleTask
 ```c
 void qSchedulerSetIdleTask(qTaskFcn_t IDLE_Callback)
 ```
@@ -96,7 +96,7 @@ Establish the IDLE Task Callback.
 ***
 
 
-# qSchedulerRelease
+## qSchedulerRelease
 ```c
 void qSchedulerRelease(void)
 ```
@@ -106,7 +106,7 @@ Disables the QuarkTS scheduling. The main thread will continue after the qSchedu
 ***
 
 
-# qSchedulerSetReleaseCallback
+## qSchedulerSetReleaseCallback
 ```c
 void qSchedulerSetReleaseCallback(qTaskFcn_t Callback)
 ```
@@ -118,9 +118,9 @@ Set/Change the scheduler release callback function.
 
 
 ***
+# Scheduling scheme
 
-
-# qSchedulerAddxTask
+## qSchedulerAddxTask
 ```c
 qBool_t qSchedulerAddxTask(qTask_t *Task, qTaskFcn_t CallbackFcn, qPriority_t Priority, qTime_t Time, qIteration_t nExecutions, qState_t  InitialState, void* arg)
 ```
@@ -170,7 +170,7 @@ void main(void){
     TODO: Setup hardware 
      */
     qSchedulerSetup( 0.005, NULL, 10); //set QuarkTS with a ISR tick of 5ms
-    qSchedulerAddxTask(MyTask1, MyTask1_Callback, 120, 0.5, PERIODIC, qEnabled, "my task argument");
+    qSchedulerAddxTask(&MyTask1, MyTask1_Callback, 120, 0.5, PERIODIC, qEnabled, "my task argument");
      /*
     TODO: add more tasks and start the scheduler 
      */
@@ -181,7 +181,7 @@ void main(void){
 ***
 
 
-# qSchedulerAddeTask
+## qSchedulerAddeTask
 ```c
 qBool_t qSchedulerAddeTask(qTask_t *Task, qTaskFcn_t CallbackFcn, qPriority_t Priority, void* arg)
 ```
@@ -202,7 +202,7 @@ Returns qTrue on successs, otherwise returns qFalse;
 
 ***
 
-# qSchedulerAddSMTask
+## qSchedulerAddSMTask
 ```c
 qBool_t qSchedulerAddSMTask(qTask_t *Task, qPriority_t Priority, qTime_t Time, qSM_t *StateMachine, qSM_State_t InitState, qSM_ExState_t BeforeAnyState, qSM_ExState_t SuccessState, qSM_ExState_t FailureState, qSM_ExState_t UnexpectedState, qState_t InitialTaskState, void *arg)
 ```
@@ -237,7 +237,7 @@ Returns qTrue on successs, otherwise returns qFalse;
 
 ***
 
-# qSchedulerRemoveTask
+## qSchedulerRemoveTask
 ```c
 qBool_t qSchedulerRemoveTask(qTask_t *Task)
 ```
@@ -252,9 +252,9 @@ Return qTrue if success, otherwise returns qFalse.
 
 
 
-***
+# Task Asyncronous events
 
-# qTaskSendEvent
+## qTaskSendEvent
 ```c
 void qTaskSendEvent(qTask_t *Task, void* eventdata)
 ```
@@ -270,7 +270,7 @@ Sends a simple asyncrohous event. This method marks the task as ready for execut
 ***
 
 
-# qTaskQueueEvent
+## qTaskQueueEvent
 ```c
 qBool_t qTaskQueueEvent(qTask_t *Task, void* eventdata)
 ```
@@ -286,10 +286,9 @@ Insert an asyncrohous event in the FIFO priority queue. The task will be ready f
 Return qTrue if the event has been inserted in the queue, or qFalse if an error occurred or the queue exceeds the size.
 
 
+# Task handling
 
-***
-
-# qTaskSetTime
+## qTaskSetTime
 ```c
 void qTaskSetTime(qTask_t *Task, qTime_t Value)
 ```
@@ -305,7 +304,7 @@ Set/Change the Task execution interval.
 ***
 
 
-# qTaskSetIterations
+## qTaskSetIterations
 ```c
 void qTaskSetIterations(qTask_t *Task, qIteration_t Value)
 ```
@@ -322,7 +321,7 @@ Tasks do not remember the number of iteration set initially. After the iteration
 ***
 
 
-# qTaskSetPriority
+## qTaskSetPriority
 ```c
 void qTaskSetPriority(qTask_t *Task, qPriority_t Value)
 ```
@@ -338,7 +337,7 @@ Set/Change the task priority value.
 ***
 
 
-# qTaskSetCallback
+## qTaskSetCallback
 ```c
 void qTaskSetCallback(qTask_t *Task, qTaskFcn_t Callback)
 ```
@@ -354,7 +353,7 @@ Set/Change the task callback function.
 ***
 
 
-# qTaskSetState
+## qTaskSetState
 ```c
 void qTaskSetState(qTask_t *Task, qState_t State)
 ```
@@ -368,7 +367,7 @@ Enable or disable the task.
 ***
 
 
-# qTaskSetData
+## qTaskSetData
 ```c
 void qTaskSetUserData(qTask_t *Task, void* UserData)
 ```
@@ -384,7 +383,7 @@ A void pointer to the task user data.
 ***
 
 
-# qTaskClearTimeElapsed
+## qTaskClearTimeElapsed
 ```c
 void qTaskClearTimeElapsed(qTask_t *Task)
 ```
@@ -398,7 +397,7 @@ Clear the elapsed time of the task (Restart the internal task tick).
 ***
 
 
-# qTaskIsEnabled
+## qTaskIsEnabled
 ```c
 qBool_t qIsEnabled(qTask_t *Task)
 ```
@@ -414,7 +413,7 @@ qTrue if the task in on Enabled state, otherwise returns qFalse.
 ***
 
 
-# qTaskLinkRBuffer
+## qTaskLinkRBuffer
 ```c
 qBool_t qTaskLinkRBuffer(qTask_t *Task, qRBuffer_t *RingBuffer, qRBLinkMode_t Mode, uint8_t arg)
 ```
@@ -444,7 +443,7 @@ Returns qTrue on successs, otherwise returns qFalse.
 
 ***
 
-# qTaskSelf
+## qTaskSelf
 ```c
 qTask_t* qTaskSelf(void)
 ```
@@ -456,7 +455,7 @@ A pointer to the current running task. NULL when the scheduler it's in a busy st
 
 ***
 
-# qTaskGetCycles
+## qTaskGetCycles
 ```c
 uint32_t qTaskGetCycles(qTask_t *Task)
 ```
@@ -470,9 +469,9 @@ Retrieve the number of task activations.
 A unsigned long value containing the number of task activations. 
 
 
-***
+# Ring-Buffers
 
-# qRBufferInit
+## qRBufferInit
 ```c
 void qRBufferInit(qRBuffer_t *obj, void* DataBlock, uint16_t ElementSize, uint16_t ElementCount)
 ```
@@ -493,7 +492,7 @@ Configures the ring buffer.
 
 ***
 
-# qRBufferEmpty
+## qRBufferEmpty
 ```c
 qBool_t qRBufferEmpty(qRBuffer_t *obj)
 ```
@@ -509,7 +508,7 @@ qTrue if the ring buffer is empty, qFalse if it is not.
 
 ***
 
-# qRBufferGetFront
+## qRBufferGetFront
 ```c
 void* qRBufferGetFront(qRBuffer_t *obj)
 ```
@@ -525,7 +524,7 @@ Pointer to the data, or NULL if nothing in the list.
 
 ***
 
-# qRBufferPopFront
+## qRBufferPopFront
 ```c
 qBool_t qRBufferPopFront(qRBuffer_t *obj, void* dest)
 ```
@@ -542,7 +541,7 @@ qTrue if data was retrived from Rbuffer, otherwise returns qFalse
 
 ***
 
-# qRBufferPush
+## qRBufferPush
 ```c
 qBool_t qRBufferPush(qRBuffer_t *obj, void *data)
 ```
@@ -558,9 +557,9 @@ Adds an element of data to the ring buffer.
 qTrue on succesful add, qFalse if not added.
 
 
-***
+# STimers - Software-based timers
 
-# qSTimerSet
+## qSTimerSet
 ```c
 qBool_t qSTimerSet(qSTimer_t *obj, qTime_t Time)
 ```
@@ -584,7 +583,7 @@ Returns qTrue on success, otherwise, returns qFalse.
 ***
 
 
-# qSTimerExpired
+## qSTimerExpired
 ```c
 qBool_t qSTimerExpired(qSTimer_t obj)
 ```
@@ -604,7 +603,7 @@ Returns qTrue when STimer expires, otherwise, returns qFalse.
 ***
 
 
-# qSTimerDisarm
+## qSTimerDisarm
 ```c
 void qSTimerDisarm(qSTimer_t *obj)
 ```
@@ -617,7 +616,7 @@ Disarms the Stimer.
 
 ***
 
-# qSTimerFreeRun
+## qSTimerFreeRun
 ```c
 qBool_t qSTimerFreeRun(qSTimer_t *obj, qTime_t Time)
 ```
@@ -654,7 +653,7 @@ Returns qTrue when STimer expires, otherwise, returns qFalse.
 
 ***
 
-# qSTimerElapsed
+## qSTimerElapsed
 ```c
 qClock_t qSTimerElapsed(qSTimer_t *obj)
 ```
@@ -670,7 +669,7 @@ The Elapsed time specified in epochs.
 
 ***
 
-# qSTimerRemaining
+## qSTimerRemaining
 ```c
 qClock_t qSTimerRemaining(qSTimer_t *obj)
 ```
@@ -686,7 +685,7 @@ The remaining time specified in epochs.
 
 ***
 
-# qSTimerStatus
+## qSTimerStatus
 ```c
 qBool_t qSTimerStatus(qSTimer_t *obj)
 ```
@@ -702,7 +701,7 @@ qTrue when armed, otherwise qFalse when disarmed.
 
 ***
 
-# qSTimerChangeTime
+## qSTimerChangeTime
 ```c
 void qSTimerChangeTime(qSTimer_t *obj, const qTime_t Time)
 ```
@@ -721,7 +720,7 @@ qTrue when armed, otherwise qFalse when disarmed.
 ***
 
 
-# qClock2Time
+## qClock2Time
 ```c
 qTime_t qClock2Time(const qClock_t t)
 ```
@@ -735,10 +734,9 @@ Convert the specified input time in epochs to time in seconds.
 Time (t) in seconds.
 
 
-***
+# Finite State machines (FSM)
 
-
-# qStateMachine_Init
+## qStateMachine_Init
 ```c
 qBool_t qStateMachine_Init(qSM_t *obj, qSM_State_t InitState, qSM_State_t SuccessState, qSM_State_t FailureState, qSM_State_t UnexpectedState, qSM_State_t BeforeAnyState);
 ```
@@ -765,7 +763,7 @@ Returns qTrue on successs, otherwise returns qFalse.
 ***
 
 
-# qStateMachine_Run
+## qStateMachine_Run
 ```c
 void qStateMachine_Run(qSM_t *obj, void* Data)
 ```
@@ -785,7 +783,7 @@ Returns qFalse if the FSM keeps running, otherwise returns qTrue if the FSM was 
 ***
 
 
-# qStateMachine_Attribute
+## qStateMachine_Attribute
 ```c
 void qStateMachine_Attribute(qSM_t *obj, qFSM_Attribute_t Flag ,void *val)
 ```
@@ -815,7 +813,9 @@ Change attributes or set actions to the Finite State Machine (FSM).
 * **Data** - Specific attribute Data or Value. 
 
 
-# qCoroutineBegin and qCoroutineEnd
+# Co-routines
+
+## qCoroutineBegin and qCoroutineEnd
 ```c
 qCoroutineBegin{
   
@@ -829,20 +829,20 @@ The qCoroutineBegin statement is used to declare the starting point of a Corouti
 ***
 
 
-# qCoroutineYield
+## qCoroutineYield
 This statement is only allowed inside a Coroutine segment. qCoroutineYield return the CPU control back to the scheduler but saving the execution progress. With the next task activation,  the Coroutine will resume the execution  after the last 'qCoroutineYield' statement.
 
 
 ***
 
 
-# qCoroutineRestart
+## qCoroutineRestart
 This statement cause the running Coroutine to restart its execution at the place of the qCoroutineBegin statement.
 
 ***
 
 
-# qCoroutineWaitUntil
+## qCoroutineWaitUntil
 ```c
 qCoroutineWaitUntil(_CONDITION_)
 ```
@@ -851,7 +851,7 @@ Yields until the logical condition being true.
 
 ***
 
-# qCoroutinePositionGet
+## qCoroutinePositionGet
 ```c
 qCoroutinePositionGet(qCRPosition_t _CRPos_) 
 ```
@@ -860,7 +860,7 @@ Labels the current position and saves it to _CRPos_ so it can be later restored 
 ***
 
 
-# qCoroutinePositionRestore
+## qCoroutinePositionRestore
 ```c
 qCoroutinePositionRestore(qCRPosition_t _CRPos_) 
 ```
@@ -869,7 +869,7 @@ Restores the Co-Routine position saved in _CRPos_
 ***
 
 
-# qCoroutinePositionReset
+## qCoroutinePositionReset
 ```c
 qCoroutinePositionReset(qCRPosition_t _CRPos_) 
 ```
@@ -877,8 +877,9 @@ Resets the _CRPos_ variable to the begining of the Co-Routine
 
 ***
 
+# Memory management
 
-# qMemoryHeapCreate
+## qMemoryHeapCreate
 ```c
 qMemoryHeapCreate(NAME, N, ALLOC_SIZE)
 ```
@@ -898,7 +899,7 @@ qMB_4B, qMB_8B, qMB_16B, qMB_32B, qMB_64B, qMB_128B, qMB_256B, qMB_512B, qMB_102
 
 ***
 
-# qMemoryAlloc
+## qMemoryAlloc
 ```c
 void* qMemoryAlloc(qMemoryPool_t *obj, uint16_t size)
 ```
@@ -916,7 +917,7 @@ Allocate the required memory from the specified memory heap. The allocation is r
 
 ***
 
-# qMemoryFree
+## qMemoryFree
 ```c
 void* qMemoryFree(qMemoryPool_t *obj, void* pmem)
 ```
@@ -931,9 +932,9 @@ Free the previously allocated memory by returning it to the specified memory poo
  > Note: The memory must be returned to the pool from where was allocated.
 
 
-***
+# Utility:  Extras and I/O
 
-# qSwapBytes
+## qSwapBytes
 ```c
 void qSwapBytes(void *data, size_t n)
 ```
@@ -948,7 +949,7 @@ Invert the endianess for n bytes of the specified memory location
 
 ***
 
-# qCheckEndianness
+## qCheckEndianness
 ```c
 qBool_t qCheckEndianness(void)
 ```
@@ -959,7 +960,7 @@ Check the system endianess
 
 ***
 
-# qOutputRaw
+## qOutputRaw
 ```c
 void qOutputRaw(qPutChar_t fcn, void* storagep, void *data, size_t n, qBool_t AIP)
 ```
@@ -979,7 +980,7 @@ Wrapper method to write n RAW data througth fcn
 
 ***
 
-# qInputRaw
+## qInputRaw
 ```c
 void qInputRaw(qGetChar_t fcn, void* storagep, void *data, size_t n, qBool_t AIP)
 ```
@@ -1000,7 +1001,7 @@ Wrapper method to get n RAW data througth fcn
 ***
 
 
-# qOutputString
+## qOutputString
 ```c
 void qOutputString(qPutChar_t fcn, const char *s, qBool_t AIP)
 ```
@@ -1018,7 +1019,7 @@ Wrapper method to write a string througth fcn
 
 ***
 
-# qU32toX
+## qU32toX
 ```c
 void qU32toX(uint32_t x, char *s, int8_t npos)
 ```
@@ -1036,7 +1037,7 @@ Converts an unsigned integer value to a null-terminated string using the 16 base
  A pointer to the resulting null-terminated string, same as parameter str
 
 
-# qXtoU32
+## qXtoU32
 ```c
 uint32_t qXtoU32(const char *s)
 ```
@@ -1051,7 +1052,7 @@ a time, until the function reaches a character which it doesn’t recognize (inc
  The numeric value uint32_t 
 ***
 
-# qAtoI
+## qAtoI
 ```c
 int qAtoI(const char *s)
 ```
@@ -1067,7 +1068,7 @@ The string can contain additional characters after those that form the integral 
 ***
 
 
-# qAtoF
+## qAtoF
 ```c
 double qAtoF(const char *s)
 ```
@@ -1082,7 +1083,7 @@ Parses the C string s, interpreting its content as a floating point number and r
 ***
 
 
-# qItoA
+## qItoA
 ```c
 char* qItoA(int num, char* str, int base)
 ```
@@ -1104,7 +1105,7 @@ str should be an array long enough to contain any possible value: (sizeof(int)*8
 ***
 
 
-# qUtoA
+## qUtoA
 ```c
 char* qItoA(uint32_t num, char* str, int base)
 ```
@@ -1125,7 +1126,7 @@ str should be an array long enough to contain any possible value: (sizeof(int)*8
 ***
 
 
-# qFtoA
+## qFtoA
 ```c
 char* qFtoA(float f, char *str, uint8_t precision)
 ```
@@ -1143,7 +1144,7 @@ Converts a float value to a formatted string.
  A pointer to the resulting null-terminated string, same as parameter str
 ***
 
-# qIsNan
+## qIsNan
 ```c
 qBool_t qIsNan(float f)
 ```
@@ -1157,7 +1158,7 @@ Determines if the given floating point number arg is a not-a-number (NaN) value.
  qTrue is argument is NaN, otherwise qFalse
 ***
 
-# qIsInf
+## qIsInf
 ```c
 qBool_t qIsInf(float f)
 ```
@@ -1172,7 +1173,7 @@ Determines if the given floating point number arg is positive or negative infini
 ***
 
 
-# qResponseInitialize
+## qResponseInitialize
 ```c
 void qResponseInitialize(qResponseHandler_t *obj)
 ```
@@ -1183,7 +1184,7 @@ Initialize the Response Handler.
 * **obj** - A pointer to the Response Handler object. 
 ***
 
-# qResponseReceived
+## qResponseReceived
 ```c
 qBool_t qResponseReceived(qResponseHandler_t *obj, const char *Pattern, qSize_t n)
 ```
@@ -1202,7 +1203,7 @@ Non-Blocking Response check.
 ***
 
 
-# qResponseReceivedWithTimeout
+## qResponseReceivedWithTimeout
 ```c
 qBool_t qResponseReceivedWithTimeout(qResponseHandler_t *obj, const char *Pattern, qSize_t n, qSTimer_t *timeout, qTime_t t)
 ```
@@ -1224,7 +1225,7 @@ Non-Blocking Response check with timeout
 qTrue if there is a response acknowledge or qTimeoutReached if timeout t expires, otherwise returns qFalse
 ***
 
-# qResponseISRHandler
+## qResponseISRHandler
 ```c
 qBool_t qResponseISRHandler(qResponseHandler_t *obj, const char rxchar)
 ```
@@ -1241,7 +1242,7 @@ ISR receiver handler for the response for "qResponseReceived"
 
 
 
-# qEdgeCheck_Initialize
+## qEdgeCheck_Initialize
 ```c
 qBool_t qEdgeCheck_Initialize(qIOEdgeCheck_t *Instance, qCoreRegSize_t RegisterSize, qClock_t DebounceTime)
 ```
@@ -1262,7 +1263,7 @@ Initialize a I/O Edge-Check instance
 
 
 
-# qEdgeCheck_InsertNode
+## qEdgeCheck_InsertNode
 ```c
 qBool_t qEdgeCheck_InsertNode(qIOEdgeCheck_t *Instance, qIONode_t *Node, void *PortAddress, qBool_t PinNumber)
 ```
@@ -1284,7 +1285,7 @@ Configure and inserts the input-node inside the specified instance
 
 ***
 
-# qEdgeCheck_Update
+## qEdgeCheck_Update
 ```c
 qBool_t qEdgeCheck_Update(qIOEdgeCheck_t *Instance)
 ```
@@ -1301,7 +1302,7 @@ Update the status of all nodes inside the I/O Edge-Check instance (Non-Blocking 
 ***
 
 
-# qEdgeCheck_GetNodeStatus
+## qEdgeCheck_GetNodeStatus
 ```c
 qBool_t qEdgeCheck_GetNodeStatus(qIONode_t *Node)
 ```
@@ -1317,7 +1318,7 @@ Query the status of the specified input-node.
 
 ***
 
-# qSetDebugFcn
+## qSetDebugFcn
 ```c
 qSetDebugFcn(fcn)
 ```
@@ -1328,7 +1329,7 @@ This macro set the output method for debug/trace messages.
 * **fcn** - The basic output byte function. 
 
 
-# qTraceVar
+## qTraceVar
 ```c
 qTraceVar(Var, DISP_TYPE_MODE)
 qTraceVariable(Var, DISP_TYPE_MODE)
@@ -1345,7 +1346,7 @@ Trace a variable (up to 32 bit data) through debug.
 
 ***
 
-# qTraceMem
+## qTraceMem
 ```c
 qTraceMem(Pointer, BlockSize)
 qTraceMemory(Pointer, BlockSize)
@@ -1361,9 +1362,9 @@ Trace memory from the specified address (HEX output).
 
 > Note: the Debug/Trace function must be previously defined with **qSetDebugFcn**
 
-***
+# Utility:  Byte-Sized Buffers
 
-# qBSBuffer_Init
+## qBSBuffer_Init
 ```c
 void qBSBuffer_Init(qBSBuffer_t *obj, volatile uint8_t *buffer, size_t length)
 ```
@@ -1380,7 +1381,7 @@ Initialize the BSBuffer(Byte-sized Buffer)
 
 ***
 
-# qBSBuffer_Put
+## qBSBuffer_Put
 ```c
 qBool_t qBSBuffer_Put(qBSBuffer_t *obj, uint8_t data)
 ```
@@ -1398,7 +1399,7 @@ qTrue on success, otherwise returns qFalse
 
 ***
 
-# qBSBuffer_Get
+## qBSBuffer_Get
 ```c
 qBool_t qBSBuffer_Get(qBSBuffer_t *obj, uint8_t *dest)
 ```
@@ -1416,7 +1417,7 @@ qTrue on success, otherwise returns qFalse
 
 ***
 
-# qBSBuffer_Read
+## qBSBuffer_Read
 ```c
 qBool_t qBSBuffer_Read(qBSBuffer_t *obj, void *dest, qSize_t n)
 ```
@@ -1434,7 +1435,7 @@ qTrue on success, otherwise returns qFalse
 
 ***
 
-# qBSBuffer_Peek
+## qBSBuffer_Peek
 ```c
 uint8_t qBSBuffer_Peek(qBSBuffer_t const* obj)
 ```
@@ -1450,7 +1451,7 @@ Byte of data, or zero if nothing in the list
 
 ***
 
-# qBSBuffer_Empty
+## qBSBuffer_Empty
 ```c
 qBool_t qBSBuffer_Empty(qBSBuffer_t const* obj)
 ```
@@ -1466,7 +1467,7 @@ qTrue if the BSBuffer(Byte-sized Buffer) is empty, qFalse if it is not.
 
 ***
 
-# qBSBuffer_IsFull
+## qBSBuffer_IsFull
 ```c
 qBool_t qBSBuffer_IsFull(qBSBuffer_t const* obj)
 ```
@@ -1482,7 +1483,7 @@ qTrue if the BSBuffer(Byte-sized Buffer) is full, qFalse if it is not.
 
 ***
 
-# qBSBuffer_Count
+## qBSBuffer_Count
 ```c
 size_t qBSBuffer_Count(qBSBuffer_t const* obj)
 ```
