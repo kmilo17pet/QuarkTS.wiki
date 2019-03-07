@@ -1,11 +1,15 @@
 ### A Non-Preemptive RTOS for low-range MCUs
 ## Download
 [Latest release 4.6.6(j)](https://github.com/kmilo17pet/QuarkTS/releases) GNU Lesser General Public License (LGPL)
-​```sequence
+​
+
+```sequence
 Alice->Bob: Hello Bob, how are you?
 Note right of Bob: Bob thinks
 Bob-->Alice: I am good thanks!
 ​```
+
+
 _Supported Plataforms : Potentially, anyone. But to clear up doubts, it has been implemented successfully in ARM(ATMEL, STM32, Kinetis and NXP), AVR, PIC, ColdFire, MSP430, 8051, MIPS, HCS12 and x86_
 
 ## What is QuarkTS? 
