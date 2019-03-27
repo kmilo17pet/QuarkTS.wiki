@@ -361,7 +361,7 @@ void IO_TASK_Callback(qEvent_t e){
    Counter++;
    qTraceVariable( Counter, UnsignedDecimal );
    Sample = SensorGetSample();
-   qTraceVariable( Sample, UnsignedDecimal );
+   qTraceVariable( Sample, Float);
    ...
    ...
 }
