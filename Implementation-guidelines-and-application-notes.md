@@ -263,28 +263,28 @@ Let's define a PID data structure with the I/O variables and gains.
     
     PID_Params_t TemperatureControl = {
        0,0,0,0, /*Initial IO state of yt and ut*/
-       60.0, /*time step*/
+       1.5, /*time step*/
        28.5, /*Set-Point*/
        0.89, 0.122, 0.001 /*Kc, Ki, Kd*/
     };
 
     PID_Params_t HumidityControl= {
        0,0,0,0, /*Initial IO state of yt and ut*/
-       30.0, /*time step*/
+       1, /*time step*/
        60.0, /*Set-Point*/
        2.5, 0.2354, 0.0015 /*Kc, Ki, Kd*/
     };
 
     PID_Params_t LigthControl= {
        0,0,0,0, /*Initial IO state of yt and ut*/
-       5.0, /*time step*/
+       0.5, /*time step*/
        45.0, /*Set-Point*/
        5.36, 0.0891, 0.0 /*Kc, Ki, Kd*/
     };
 
 ```
 
-A task will be designed to collect the sensor data and apply the respective control output.
+A task will be added to the scheme to collect the sensor data and apply the respective control output.
 ```c
 qSchedulerAddxTask(&IO_TASK, IO_TASK_Callback, qMedium_Priority, 0.1, qPeriodic, qEnabled, "iotask");
 ```
@@ -303,9 +303,9 @@ void IO_TASK_Callback(qEvent_t e){
 Then, three diferent tasks are running to apply the respective PID controller. Note that these tasks refer to the same callback methods and we assign pointers to the respective variables.
 
 ```c
-qSchedulerAddxTask(&TEMPERATURE_CONTROL_TASK, PIDControl_Callback, qHigh_Priority, 1.5, qPeriodic, qEnabled, &TemperatureControl);
-qSchedulerAddxTask(&HUMIDITY_CONTROL_TASK, PIDControl_Callback, qHigh_Priority, 1.0, qPeriodic, qEnabled, &HumidityControl);
-qSchedulerAddxTask(&LIGHT_CONTROL_TASK, PIDControl_Callback, qHigh_Priority, 0.5, qPeriodic, qEnabled, &LigthControl);
+qSchedulerAddxTask(&TEMPERATURE_CONTROL_TASK, PIDControl_Callback, qHigh_Priority, TemperatureControl.dt , qPeriodic, qEnabled, &TemperatureControl);
+qSchedulerAddxTask(&HUMIDITY_CONTROL_TASK, PIDControl_Callback, qHigh_Priority, HumidityControl.dt, qPeriodic, qEnabled, &HumidityControl);
+qSchedulerAddxTask(&LIGHT_CONTROL_TASK, PIDControl_Callback, qHigh_Priority, LigthControl.dt, qPeriodic, qEnabled, &LigthControl);
 ```
 
 ```c
