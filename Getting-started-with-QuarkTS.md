@@ -12,7 +12,7 @@ File: **main.c**
 void main(void){
     HardwareSetup();  //hardware specific code
     Configure_Periodic_Timer_Interrupt_1ms(); // hardware specific code
-    qSchedulerSetup(TIMER_TICK, IdleTask_Callback, 10); 
+    qSchedulerSetup(NULL, TIMER_TICK, IdleTask_Callback, 10); 
     /*
     TODO: add Tasks to the scheduler scheme and run the scheduler
     */
