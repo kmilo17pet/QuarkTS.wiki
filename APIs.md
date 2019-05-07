@@ -4,12 +4,14 @@
 ## qSchedulerSetup
 
 ```c
-void qSchedulerSetup(qTime_t ISRTick, qTaskFcn_t IDLE_Callback, uint8_t QueueSize)
+void qSchedulerSetup(qGetTickFcn_t TickProvider, qTime_t ISRTick, qTaskFcn_t IDLE_Callback, uint8_t QueueSize)
 ```
 
 Task Scheduler Setup. This function is mandatory and must be called once in the application main thread before any tasks creation and STimers usage.
 
 ### Parameters:
+
+* **TickProvider** - The function that provides the tick value. If the application use the qSchedulerSysTick from the ISR, this parameter can be NULL.
 
 * **ISRTick** - This parameter specifies the ISR background timer period in seconds(Floating-point format).
 
