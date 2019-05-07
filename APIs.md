@@ -11,7 +11,7 @@ Task Scheduler Setup. This function is mandatory and must be called once in the 
 
 ### Parameters:
 
-* **TickProvider** - The function that provides the tick value. If the application use the qSchedulerSysTick from the ISR, this parameter can be NULL.
+* **TickProvider** - The function that provides the tick value. If the user application uses the qSchedulerSysTick from the ISR, this parameter can be NULL.
 
 * **ISRTick** - This parameter specifies the ISR background timer period in seconds(Floating-point format).
 
