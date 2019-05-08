@@ -107,7 +107,7 @@ void main(void){
 ```
 
 ### Using a tick provider function instead feeding the clock from the ISR
-Some modern embedded frameworks and SDKs, provides a simple API from the HAL to get the number of time elapsed since startup, usually in milliseconds. When this kind of API is available, you can overide feeding the clock from the ISR and instead, just inform to the scheduler to get the clock information from the provided API.
+Some modern embedded frameworks and SDKs, provides a simple API from the HAL to get the number of time elapsed since startup, usually in milliseconds. When this kind of API is available, you can overide feeding the clock from the ISR and instead, just inform the scheduler where to get the clock information from the provided API.
 
 ```c
 #include "mcu_HAL.h"
