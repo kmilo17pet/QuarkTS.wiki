@@ -95,7 +95,7 @@ void interrupt OnTimerInterrupt(){ //hardware specific code
 void main(void){
     HardwareSetup();  //hardware specific code
     Configure_Periodic_Timer_Interrupt_10ms(); // hardware specific code
-    qSchedulerSetup(0.01, IdleTask_Callback, 10); 
+    qSchedulerSetup(NULL, 0.01, IdleTask_Callback, 10); 
     qSchedulerAddxTask(&HardwareCheckTask, HardwareCheckTask_Callback, 120, 0.25, qPeriodic, qEnabled, NULL);
     qSchedulerAddxTask(&SignalAnalisysTask, SignalAnalisysTask_Callback, qHigh_Priority, 0.1, 200, qEnabled, NULL);
     qSchedulerAddeTask(&CheckUserEventsTask, CheckUserEventsTask_Callback, qMedium_Priority, NULL); 
