@@ -50,7 +50,7 @@ int main(void) {
     HardwareSetup();  //hardware specific code
     Configure_Periodic_Timer0_Interrupt_1ms(); // hardware specific code to fire interrupts at 1ms - timer tick
     
-    qSchedulerSetup(TIMER_TICK, NULL, 10);     
+    qSchedulerSetup(NULL, TIMER_TICK, NULL, 10);     
    
     qSchedulerAddxTask(&Task1, Task1_Callback, 50, 2.0, 10, qEnabled, NULL);
     qSchedulerAddxTask(&Task2, Task2_Callback, 50, 3.0, qPeriodic, qEnabled, NULL);
@@ -121,7 +121,7 @@ int main(void) {
     Configure_Periodic_Timer0_Interrupt_1ms(); // hardware specific code to fire interrupts at 1ms - timer tick
     
     qRBufferInit(&handler_RBuffer, BufferMem /*Memory block used*/, sizeof(uint16_t) /*element size*/, 16 /* element count*/);  
-    qSchedulerSetup(TIMER_TICK, IdleTask_Callback, 10);     
+    qSchedulerSetup(NULL, TIMER_TICK, IdleTask_Callback, 10);     
    
     /*  Append the producer task with 100mS rate. */
     qSchedulerAddxTask(&TSK_PRODUCER, TSK_Producer_Callback, 50, 0.1, qPeriodic, qEnabled, "producer");
