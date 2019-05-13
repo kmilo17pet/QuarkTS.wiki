@@ -2,8 +2,6 @@
 ## Download
 [Latest release 4.7.1(j)](https://github.com/kmilo17pet/QuarkTS/releases) GNU Lesser General Public License (LGPL)
 
-_Supported Plataforms : Potentially, anyone. But to clear up doubts, it has been implemented successfully in ARM(ATMEL, STM32, Kinetis and NXP), AVR, PIC, ColdFire, MSP430, 8051, MIPS, HCS12 and x86_
-
 ## About the RTOS? 
 QuarkTS its a simple [non-Preemtive](https://en.wikipedia.org/wiki/Cooperative_multitasking) Real-Time OS with a quasi-static scheduler for embedded multi-tasking applications. QuarkTS uses a cooperative Round-Robin scheme with a [linked chain](https://en.wikipedia.org/wiki/Linked_data_structure) approach, and a queue to provide true FIFO priority-scheduling.
 
