@@ -28,7 +28,7 @@ TODO: The required ISR Code
 
 void main(void){
      HardwareSetup();
-     qSchedulerSetup( 0.01, idleTask_callback, 5);
+     qSchedulerSetup(NULL, 0.01, idleTask_callback, 5);
      /*
     TODO: Create tasks 
      */
@@ -172,7 +172,7 @@ void main(void){
      /*
     TODO: Setup hardware 
      */
-    qSchedulerSetup( 0.005, NULL, 10); //set QuarkTS with a ISR tick of 5ms
+    qSchedulerSetup(NULL, 0.005, NULL, 10); //set QuarkTS with a ISR tick of 5ms
     qSchedulerAddxTask(&MyTask1, MyTask1_Callback, 120, 0.5, PERIODIC, qEnabled, "my task argument");
      /*
     TODO: add more tasks and start the scheduler 
