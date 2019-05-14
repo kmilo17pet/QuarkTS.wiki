@@ -78,7 +78,7 @@ void UserTask_Callback(qEvent_t eventdata){
 ```
 The task callback is defined as a function that returns void and takes a **qEvent_t** data structure as its only parameter (This input argument can be used to get event information).
 
-**Note:** _All the QuarkTS tasks must ensure their completion to return the CPU control back to the scheduler, otherwise, the scheduler will hold the execution-state for that task, preventing the activation of other tasks._
+**Note:** _Tasks must ensure their completion to return the CPU control back to the scheduler, otherwise, the scheduler will hold the execution-state for that task, preventing the activation of other tasks._
 
 ## Task states and scheduling rules
 Task states are classified into the four below:
@@ -91,13 +91,13 @@ Except for the Idle task, a task exists in one of this states. As the real-time 
 
 ![Task management](https://sites.google.com/site/grupoicarohd1/quark_task_management.jpg?attredirects=0)
 
-QuarkTS assumes that none of the task does a block anywhere during the qRunning state. Based in the Round-robin fashion, each ready task runs in turn only from the linked list or the priority-queue, here, the priority parameter set its position in the list statically and in the queue in a dinamic way.
+QuarkTS assumes that none of the task does a block anywhere during the qRunning state. Based in the Round-robin fashion, each ready task runs in turn only from the linked list or the priority-queue, here, the priority parameter set its position in the list statically and in the queue in a dynamic way.
 
 Task precedence is used as the task scheduling rule, and precedence among tasks is determined as follows based on the priority of each task. If there are multiple tasks that can be run, the one with the highest precedence goes to qRunning state and the others go to qReady state. In determining precedence among tasks, of those tasks having different priority levels, that with the highest priority has the highest precedence. Among tasks having the same priority, the one that entered to the scheduling scheme first has the highest precedence. 
 
 
 ### Event data
-When the level of interaction increases in a multitasking environment, knowing the event that triggered the task execution becomes relevant. QuarkTS provides a simple approach for this, a data structure as input argument in the callback with all the regarding information of the task execution. 
+When the level of interaction increases in a multitasking environment, knowing the event that triggered the task execution becomes relevant. The OS provides a simple approach for this, a data structure as input argument in the callback with all the regarding information of the task execution. 
 
 The data structure is defined as:
 
@@ -123,8 +123,8 @@ Every field of the structure are described as follows
 * **TaskData**: The storage pointer. Tasks can store a pointer to specific variable, structure or array, which represents specific user data for a particular task. This may be needed if you plan to use the same callback method for multiple tasks.
 * **EventData**: Associated data of the event. Specific data will reside here according to the event source. This field will only have a NULL value when the trigger is _byTimeElapsed_ or _byPriority_.  
 * **FirstCall** :This flag indicates that a task is running for the first time. This flag can be used for data initialization purposes.
-* **FirstIteration** :Indicates whether current pass is the first iteration of the task. This flag will be only set when time-elapsed events occours and the Iteration counter has been parametrized. Asyncronous events never change the task iteration counter, consequently doesn't have effect in this flag .
-* **LastIteration** :Indicates whether current pass is the last iteration of the task. This flag will be only set when time-elapsed events occours and the Iteration counter has been parametrized. Asyncronous events never change the task iteration counter, consequently doesn't have effect in this flag 
+* **FirstIteration** :Indicates whether current pass is the first iteration of the task. This flag will be only set when time-elapsed events occurs and the Iteration counter has been parametrized. Asynchronous events never change the task iteration counter, consequently doesn't have effect in this flag .
+* **LastIteration** :Indicates whether current pass is the last iteration of the task. This flag will be only set when time-elapsed events occurs and the Iteration counter has been parametrized. Asynchronous events never change the task iteration counter, consequently doesn't have effect in this flag 
 
 # Activation Events
 ## Time elapsed
@@ -132,7 +132,7 @@ Running tasks at pre-determined rates is desirable in many situations, like sens
 control loops, action planning and system monitoring.  With QuarkTS, you can schedule tasks at an interval your design demands (at least, if the time specification is lower than the scheduler tick). When an application consists of several periodic tasks with individual timing constraints, a few points must be taken:
 * When the time interval of a task has elapsed, the scheduler triggers an event that generates its execution (*byTimeElapsed*) (see Figure 1). 
 * If a task has a finite number iterations, the scheduler will disable the task when the number of iterations 
-reaches the programed value.
+reaches the programmed value.
 * Tasks always have an inherent time-lag that can be noticed even more,  when the programmed time-interval is too low. In a real-time context, it is important to reduce this time-lag or jitter, to an acceptable level for the application. QuarkTS can generally meet a time deadline if you use lightweight code in the callbacks and there is a reduced pool of pending tasks, so it can be considered a soft real-time scheduler, however  it cannot meet a deadline deterministically like a hard real-time OS.
 ![Single timed task](https://sites.google.com/site/grupoicarohd1/timed_task.png?attredirects=0)
 Figure 1 – Single timed task scheduling
@@ -170,16 +170,16 @@ _So, if your applications notifies multiple events to the same task in the inter
 QuarkTs integrates an FIFO [priority queue](https://en.wikipedia.org/wiki/Priority_queue) to handle multiple events in a cooperative multitasking environment.
 This kind of queue, is somewhat similar to a standard queue, with an important distinction: each task is added to the queue with the corresponding priority level, and will be later removed from the queue with the highest priority task first. That is, the tasks are (conceptually) stored in the queue in priority order instead of in insertion order.  If two tasks have the same priority, they are served in the FIFO form according to their order in the queue.
 
-![FIFO Priority Queue behaivor](https://sites.google.com/site/grupoicarohd1/quarkts_prioqueue.jpg?attredirects=0)
+![FIFO Priority Queue behavior](https://sites.google.com/site/grupoicarohd1/quarkts_prioqueue.jpg?attredirects=0)
 
-QuarkTS always checks  the queue state. If the queue has elements (a data associated with a task), the scheduler algorithm will extract the data and the corresponding task will be launched with the Trigger flag set in *byQueueExtraction*. 
+The OS dispatcher always checks  the queue state. If the queue has elements (a data associated with a task), the scheduler algorithm will extract the data and the corresponding task will be launched with the Trigger flag set in *byQueueExtraction*. 
 
 The following image, shows a cooperative environment of 5 tasks. Initially, the scheduler activates TASK-E, then, this task enqueues data to Task_A and Task_B respectively using the [qTaskQueueEvent](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qtaskqueueevent) function.
-In the next scheduler cycle, the scheduler realizes that the  priority-queue is not empty, generating an activation over the task located at the begining of the queue. In this case, TASK-A will be launched and its respective data will be extracted from the queue.
+In the next scheduler cycle, the scheduler realizes that the  priority-queue is not empty, generating an activation over the task located at the beginning of the queue. In this case, TASK-A will be launched and its respective data will be extracted from the queue.
 However, TASK-A also enqueues data to Task_C and Task_D.
 As mentioned previously, this is a priority-queue, so the scheduler makes a new reordering. In this context, the next queue extraction will be for Task_D, Task_C, and Task_B sequentially. 
 
-Any queue extraction involves an activation to the asociated task and the extracted data will be passed as argument to the callback function inside the qEvent_t structure.
+Any queue extraction involves an activation to the associated task and the extracted data will be passed as argument to the callback function inside the qEvent_t structure.
 
 ![](https://sites.google.com/site/grupoicarohd1/qtaskqueueevent.jpg?attredirects=0)
 
@@ -207,9 +207,9 @@ The state machine is one of the fundamental programming patterns. Designers use 
 State machines break down the design into a series of finite steps called "states". Each state performs some narrowly defined actions. Events, on the other hand, are the stimuli wich cause the state to move, or produce a transition between states.
 
 The best FSM running strategy is delegating it to a task. 
-For this, the [qSchedulerAddSMTask](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qscheduleraddsmtask) API should be used. Here, the task doesnt have a specific callback, instead, the task will evaluate the active state of FSM, and later, all the other possible states in response to events that mark their own transition.
+For this, the [qSchedulerAddSMTask](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qscheduleraddsmtask) API should be used. Here, the task doesn't have a specific callback, instead, the task will evaluate the active state of FSM, and later, all the other possible states in response to events that mark their own transition.
 
-In QuarkTS, states must be defined as functions taking a pointer to the FSM, and returning the fininsh status of the state.
+In QuarkTS, states must be defined as functions taking a pointer to the FSM, and returning the finish status of the state.
 
 ```c
 qSM_Status_t Example_State(qSMData_t m){
@@ -220,8 +220,8 @@ qSM_Status_t Example_State(qSMData_t m){
 }
 ```
 
-The finish status of the State can be _qSM_EXIT_SUCCESS_(-32768), _qSM_EXIT_FAILURE_(-32767) or any other integer value between -32766 and 32767). The finish status can be handled with additional sub-states stablished in the [qSchedulerAddSMTask](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qscheduleraddsmtask) arguments. 
-A state can jump to another by changing the NextState field of the FSM pointer. Also, aditional information can be retreived checking the other fields of the FSM pointer, as the associated data and previous state.
+The finish status of the State can be _qSM_EXIT_SUCCESS_(-32768), _qSM_EXIT_FAILURE_(-32767) or any other integer value between -32766 and 32767). The finish status can be handled with additional sub-states established in the [qSchedulerAddSMTask](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qscheduleraddsmtask) arguments. 
+A state can jump to another by changing the NextState field of the FSM pointer. Also, additional information can be retrieved checking the other fields of the FSM pointer, as the associated data and previous state.
 The substates workflow follows the behavior showed in the graph below:
 
 
@@ -235,7 +235,7 @@ The timer service just take the value of the existing QuarkTS clock source for r
 
 ![STimers](https://sites.google.com/site/grupoicarohd1/stimers.png?attredirects=0)
 Features:
-- STimers uses the same QuarkTS clock source, so the time resolution depends of the base-time established in the scheduler when using [qSchedulerSetup](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qschedulersetup)
+- STimers uses the same kernel clock source, so the time resolution depends of the base-time established in the scheduler when using [qSchedulerSetup](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qschedulersetup)
 - Provides a non-blocking equivalent to delay function.
 - Each STimer encapsulate its own expiration (timeout) time.
 - Provides elapsed time and remaining time APIs.
@@ -287,7 +287,7 @@ void Sender_Task(qEvent_t e){
     static STimer_t timeout;
     qCoroutineBegin{                  
         Send_Packet();
-        /* Wait until an ackowledgement has been received, or until the timer expires. 
+        /* Wait until an acknowledgement has been received, or until the timer expires. 
            If the timer expires, we should send the packet again. */
         qSTimerSet(&timeout, TIMEOUT_TIME);
         qCoroutineWaitUntil( PacketACK_Received() || qSTimerExpired(&timeout));
