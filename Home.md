@@ -25,6 +25,7 @@ The following cores has been powered with QuarkS successfully:
 As a quasi-static scheduler is implemented here, dynamic memory allocation is not required and the assignment of tasks must be done before program execution begins, however, most of the scheduling parameters regarding task execution, can be changed at run-time.
 In this context, the kernel allow for unlimited tasks and kernel objects (STimers, FSMs, RBuffers, etc). The kernels' memory footprint can be scaled down to contain only the features required for your application, typically 2.5 KBytes of code space and less than 1 KByte of data space.
 
+OS Memory Footprint (Measured in a 32bit MCU with a 4-byte memory alignment)
 
 | Functionality                                                                                | Size(bytes) |
 |----------------------------------------------------------------------------------------------|-------------|
