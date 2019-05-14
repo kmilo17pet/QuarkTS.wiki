@@ -146,7 +146,7 @@ The following example, illustrates the lifetime of a task scheduled to run 4 ite
 
 ```c
     // ...
-    qSchedulerAddxTask(ExampleTask, ExampleTask_Callback, MEDIUM_Priority, 2.0, 4, qEnabled, NULL);
+    qSchedulerAdd_Task(ExampleTask, ExampleTask_Callback, MEDIUM_Priority, 2.0, 4, qEnabled, NULL);
     // ...
 ```
 ![Timed task example](https://sites.google.com/site/grupoicarohd1/timed_task_example_3PZ22Z.gif?attredirects=0)
@@ -207,7 +207,7 @@ The state machine is one of the fundamental programming patterns. Designers use 
 State machines break down the design into a series of finite steps called "states". Each state performs some narrowly defined actions. Events, on the other hand, are the stimuli wich cause the state to move, or produce a transition between states.
 
 The best FSM running strategy is delegating it to a task. 
-For this, the [qSchedulerAddSMTask](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qscheduleraddsmtask) API should be used. Here, the task doesn't have a specific callback, instead, the task will evaluate the active state of FSM, and later, all the other possible states in response to events that mark their own transition.
+For this, the [qSchedulerAdd_StateMachineTask](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qscheduleraddsmtask) API should be used. Here, the task doesn't have a specific callback, instead, the task will evaluate the active state of FSM, and later, all the other possible states in response to events that mark their own transition.
 
 In QuarkTS, states must be defined as functions taking a pointer to the FSM, and returning the finish status of the state.
 
@@ -220,7 +220,7 @@ qSM_Status_t Example_State(qSMData_t m){
 }
 ```
 
-The finish status of the State can be _qSM_EXIT_SUCCESS_(-32768), _qSM_EXIT_FAILURE_(-32767) or any other integer value between -32766 and 32767). The finish status can be handled with additional sub-states established in the [qSchedulerAddSMTask](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qscheduleraddsmtask) arguments. 
+The finish status of the State can be _qSM_EXIT_SUCCESS_(-32768), _qSM_EXIT_FAILURE_(-32767) or any other integer value between -32766 and 32767). The finish status can be handled with additional sub-states established in the [qSchedulerAddSMTask](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qSchedulerAdd_StateMachineTask) arguments. 
 A state can jump to another by changing the NextState field of the FSM pointer. Also, additional information can be retrieved checking the other fields of the FSM pointer, as the associated data and previous state.
 The substates workflow follows the behavior showed in the graph below:
 
@@ -230,7 +230,7 @@ The substates workflow follows the behavior showed in the graph below:
 ### STimers
 There are several situations were the application don't need such hard real-time precision for timing actions and we just need that a section of code will execute when "at least" some amount of time has elapsed.
 For this purposes, STIMERS (Software-Timers) is the right extension to use.
-The QuarkTS STimers implementation dont access resources from the interrupt context, does not consume any significant processing time unless a timer has actually expired, does not add any processing overhead to the sys-tick interrupt, and does not walk any other data structures.
+The QuarkTS STimers implementation don't access resources from the interrupt context, does not consume any significant processing time unless a timer has actually expired, does not add any processing overhead to the sys-tick interrupt, and does not walk any other data structures.
 The timer service just take the value of the existing QuarkTS clock source for reference (tsys), allowing timer functionality to be added to an application with minimal impact.
 
 ![STimers](https://sites.google.com/site/grupoicarohd1/stimers.png?attredirects=0)
