@@ -11,7 +11,7 @@ This basic capabilities and their small memory footprint, make it suitable for s
 
 ### Hardware compatibility
 QuarkTS has no direct hardware dependencies, so it is portable to many platforms. 
-The following cores has been powered with QuarkS successfully:  
+The following cores has been powered with QuarkTS successfully:  
 * ARM cores(ATMEL, STM32, Kinetis, Nordic and NXP)
 * AVR
 * ColdFire
