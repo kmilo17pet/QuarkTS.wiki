@@ -52,9 +52,9 @@ int main(void) {
     
     qSchedulerSetup(NULL, TIMER_TICK, NULL, 10);     
    
-    qSchedulerAddxTask(&Task1, Task1_Callback, 50, 2.0, 10, qEnabled, NULL);
-    qSchedulerAddxTask(&Task2, Task2_Callback, 50, 3.0, qPeriodic, qEnabled, NULL);
-    qSchedulerAddxTask(&Task2, Task3_Callback, 50, 5.0, qPeriodic, qDisabled, NULL);
+    qSchedulerAdd_Task(&Task1, Task1_Callback, 50, 2.0, 10, qEnabled, NULL);
+    qSchedulerAdd_Task(&Task2, Task2_Callback, 50, 3.0, qPeriodic, qEnabled, NULL);
+    qSchedulerAdd_Task(&Task2, Task3_Callback, 50, 5.0, qPeriodic, qDisabled, NULL);
     qSchedulerRun();
 	
     return 0;
@@ -82,7 +82,7 @@ qTask_t TSK_PRODUCER, TSK_CONSUMER; /*task nodes*/
 qRBuffer_t handler_RBuffer; /*Ring-Buffer Handler*/
 
 /*-------------------------------------------------------------------------------*/
-/*  The producer task puts data into the buffer if there is enought free space in it, otherwise
+/*  The producer task puts data into the buffer if there is enough free space in it, otherwise
  *  the task block itself and wait until the ring-buffer is empty to resume.
  */
 void TSK_Producer_Callback(qEvent_t e) {
@@ -124,9 +124,9 @@ int main(void) {
     qSchedulerSetup(NULL, TIMER_TICK, IdleTask_Callback, 10);     
    
     /*  Append the producer task with 100mS rate. */
-    qSchedulerAddxTask(&TSK_PRODUCER, TSK_Producer_Callback, 50, 0.1, qPeriodic, qEnabled, "producer");
-    /* Append the consumer as an event task. The consumer will wait ultil an event trigger their execution*/
-    qSchedulerAddeTask(&TSK_CONSUMER, TSK_Consumer_Callback, 50, "consumer");
+    qSchedulerAdd_Task(&TSK_PRODUCER, TSK_Producer_Callback, 50, 0.1, qPeriodic, qEnabled, "producer");
+    /* Append the consumer as an event task. The consumer will wait until an event trigger their execution*/
+    qSchedulerAdd_EventTask(&TSK_CONSUMER, TSK_Consumer_Callback, 50, "consumer");
     /* the ring-buffer will be linked with the consumer task in RB_COUNT mode. This mode
     * sends an event to the consumer task when the buffer fills to a level of 4 elements*/
     qTaskLinkRBuffer(&TSK_CONSUMER, &handler_RBuffer, RB_COUNT, 4);
@@ -239,7 +239,7 @@ qSM_Status_t State_LED_Blink(qSMData_t m){
 Finnaly we add the task to the scheduling scheme running a dedicated state machine.
 Note: Remember that you must setup the scheduler before adding a task to the scheduling scheme.
 ```c
-qSchedulerAddSMTask(&LED_Task, qHigh_Priority, 0.1, &LED_FSM, State_LED_Off, NULL, NULL, NULL, NULL, qEnabled, NULL);
+qSchedulerAdd_StateMachineTask(&LED_Task, qHigh_Priority, 0.1, &LED_FSM, State_LED_Off, NULL, NULL, NULL, NULL, qEnabled, NULL);
 ```
 
 After this, we can run the scheduler and check the functionality.
@@ -286,7 +286,7 @@ Let's define a PID data structure with the I/O variables and gains.
 
 A task will be added to the scheme to collect the sensor data and apply the respective control output.
 ```c
-qSchedulerAddxTask(&IO_TASK, IO_TASK_Callback, qMedium_Priority, 0.1, qPeriodic, qEnabled, "iotask");
+qSchedulerAdd_Task(&IO_TASK, IO_TASK_Callback, qMedium_Priority, 0.1, qPeriodic, qEnabled, "iotask");
 ```
 
 ```c
@@ -300,12 +300,12 @@ void IO_TASK_Callback(qEvent_t e){
 }
 ```
 
-Then, three diferent tasks are running to apply the respective PID controller. Note that these tasks refer to the same callback methods and we assign pointers to the respective variables.
+Then, three different tasks are running to apply the respective PID controller. Note that these tasks refer to the same callback methods and we assign pointers to the respective variables.
 
 ```c
-qSchedulerAddxTask(&TEMPERATURE_CONTROL_TASK, PIDControl_Callback, qHigh_Priority, TemperatureControl.dt , qPeriodic, qEnabled, &TemperatureControl);
-qSchedulerAddxTask(&HUMIDITY_CONTROL_TASK, PIDControl_Callback, qHigh_Priority, HumidityControl.dt, qPeriodic, qEnabled, &HumidityControl);
-qSchedulerAddxTask(&LIGHT_CONTROL_TASK, PIDControl_Callback, qHigh_Priority, LigthControl.dt, qPeriodic, qEnabled, &LigthControl);
+qSchedulerAdd_Task(&TEMPERATURE_CONTROL_TASK, PIDControl_Callback, qHigh_Priority, TemperatureControl.dt , qPeriodic, qEnabled, &TemperatureControl);
+qSchedulerAdd_Task(&HUMIDITY_CONTROL_TASK, PIDControl_Callback, qHigh_Priority, HumidityControl.dt, qPeriodic, qEnabled, &HumidityControl);
+qSchedulerAdd_Task(&LIGHT_CONTROL_TASK, PIDControl_Callback, qHigh_Priority, LigthControl.dt, qPeriodic, qEnabled, &LigthControl);
 ```
 
 ```c
@@ -315,7 +315,7 @@ void PIDControl_Callback(qEvent_t e){
     float Error, derivative;
     /*Compute the error*/
     Error = Controller->sp - Controller->yt;
-    /*Compute the acumulated error usign backward integral aproximation*/
+    /*Compute the accumulated error using backward integral approximation*/
     Controller->ie += Error*Controller->dt;
     /*update and compute the derivative term*/
     derivative = (Error - Controller->pe)/Controller->dt;
@@ -338,7 +338,7 @@ void putUART1(void *sp, const char c){
     while ( !(UART1_S1 & UART_S1_TC_MASK) ) {} /*wait until is done*/ 
 }
 ```
-Later, in the main thread, a call to the qSetDebugFcn is used to setup the output-funcion
+Later, in the main thread, a call to the qSetDebugFcn is used to setup the output-function
 
 ```c
 int main(void){
@@ -378,4 +378,4 @@ _The 8 bit PIC architecture has no stack and no registers so parameters passed t
 - Workaround
 
 1. When NULL is used for a callback (function pointer) use instead a wildcard function.
-2. When NULL is used for a void pointer, use instead a random value assuming that you will never dereference it, for example a wildcard string value.
+2. When NULL is used for a void pointer, use instead a random value assuming that you will never de-reference it, for example a wildcard string value.
