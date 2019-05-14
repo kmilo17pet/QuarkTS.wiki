@@ -26,7 +26,7 @@ void main(void){
 
 **Note:** _The procedure *Configure_Periodic_Timer_Interrupt_1ms()* should be a function with all the hardware instructions needed to initialize and run a timer with an overflow tick of 1 millisecond._
 
-Now you can add a task by simply call the function [qSchedulerAddxTask](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qscheduleraddxtask)
+Now you can add a task by simply call the function [qSchedulerAdd_Task](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qscheduleradd_task)
 
 ### Programing style example
 
@@ -96,10 +96,10 @@ void main(void){
     HardwareSetup();  //hardware specific code
     Configure_Periodic_Timer_Interrupt_10ms(); // hardware specific code
     qSchedulerSetup(NULL, 0.01, IdleTask_Callback, 10); 
-    qSchedulerAddxTask(&HardwareCheckTask, HardwareCheckTask_Callback, 120, 0.25, qPeriodic, qEnabled, NULL);
-    qSchedulerAddxTask(&SignalAnalisysTask, SignalAnalisysTask_Callback, qHigh_Priority, 0.1, 200, qEnabled, NULL);
-    qSchedulerAddeTask(&CheckUserEventsTask, CheckUserEventsTask_Callback, qMedium_Priority, NULL); 
-    qSchedulerAddxTask(&CommunicationTask, CommunicationTask_Callback, qHigh_Priority, qTimeInmediate, qPeriodic, qEnabled, NULL);
+    qSchedulerAdd_Task(&HardwareCheckTask, HardwareCheckTask_Callback, 120, 0.25, qPeriodic, qEnabled, NULL);
+    qSchedulerAdd_Task(&SignalAnalisysTask, SignalAnalisysTask_Callback, qHigh_Priority, 0.1, 200, qEnabled, NULL);
+    qSchedulerAdd_Task(&CheckUserEventsTask, CheckUserEventsTask_Callback, qMedium_Priority, NULL); 
+    qSchedulerAdd_Task(&CommunicationTask, CommunicationTask_Callback, qHigh_Priority, qTimeInmediate, qPeriodic, qEnabled, NULL);
     qSchedulerRun();
     for(;;){}
 }
@@ -117,10 +117,10 @@ Some modern embedded frameworks and SDKs, provides a simple API from the HAL to 
 void main(void){
     HAL_Init);  //hardware specific code
     qSchedulerSetup(HAL_GetTick, 0.001, IdleTask_Callback, 10); 
-    qSchedulerAddxTask(&HardwareCheckTask, HardwareCheckTask_Callback, 120, 0.25, qPeriodic, qEnabled, NULL);
-    qSchedulerAddxTask(&SignalAnalisysTask, SignalAnalisysTask_Callback, qHigh_Priority, 0.1, 200, qEnabled, NULL);
-    qSchedulerAddeTask(&CheckUserEventsTask, CheckUserEventsTask_Callback, qMedium_Priority, NULL); 
-    qSchedulerAddxTask(&CommunicationTask, CommunicationTask_Callback, qHigh_Priority, qTimeInmediate, qPeriodic, qEnabled, NULL);
+    qSchedulerAdd_Task(&HardwareCheckTask, HardwareCheckTask_Callback, 120, 0.25, qPeriodic, qEnabled, NULL);
+    qSchedulerAdd_Task(&SignalAnalisysTask, SignalAnalisysTask_Callback, qHigh_Priority, 0.1, 200, qEnabled, NULL);
+    qSchedulerAdd_Task(&CheckUserEventsTask, CheckUserEventsTask_Callback, qMedium_Priority, NULL); 
+    qSchedulerAdd_Task(&CommunicationTask, CommunicationTask_Callback, qHigh_Priority, qTimeInmediate, qPeriodic, qEnabled, NULL);
     qSchedulerRun();
     for(;;){}
 }
