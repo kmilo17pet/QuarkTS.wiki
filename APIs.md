@@ -66,7 +66,7 @@ void main(void){
 ```c
 void qSchedulerRun(void)
 ```
-Executes the task-scheduler scheme. It must be called once after the taskpool has been defined.
+Executes the task-scheduler scheme. It must be called once after the task pool has been defined.
 
    - Note : qSchedulerRunkeeps the application in an endless loop.
 
@@ -137,7 +137,7 @@ Add a task to the scheduling scheme. The task is scheduled to run every **Time**
 
 * **Priority** - Task priority Value. [0(min) - 255(max)]
 
-* **Time** - Execution interval defined in seconds (floating-point format). For inmediate execution (Time= *qTimeInmediate (This )*).
+* **Time** - Execution interval defined in seconds (floating-point format). For immediate execution (Time= *qTimeInmediate (This )*).
  > Note : Task defined with qTimeInmediate will always have a qReady state in every scheduling cycle, this will prevent that "Idle task" gets dispatched.
 
 * **nExecutions** - Number of task executions (Integer value).  For indefinite execution (nExecutions= *qPeriodic* or *qIndefinite*). 
@@ -152,7 +152,7 @@ Tasks do not remember the number of iteration set initially. After the iteration
 * **arg** - Represents the task arguments. All arguments must be passed by reference and cast to (void *). Only one argument is allowed, so, for multiple arguments, create a structure that contains all of the arguments and pass a pointer to that structure. 
 
 ### Return value:
-Returns qTrue on successs, otherwise returns qFalse;
+Returns qTrue on success, otherwise returns qFalse;
 
 Usage Example:
 ```c
@@ -201,7 +201,7 @@ Add a task to the scheduling scheme. The task is scheduled executing **Callback*
 * **arg** - Represents the task arguments. All arguments must be passed by reference and cast to (void *). Only one argument is allowed, so, for multiple arguments, create a structure that contains all of the arguments and pass a pointer to that structure. 
 
 ### Return value:
-Returns qTrue on successs, otherwise returns qFalse;
+Returns qTrue on success, otherwise returns qFalse;
 
 ***
 
@@ -236,7 +236,7 @@ Add a task to the scheduling scheme running a dedicated state-machine. The task 
 * **arg** - Represents the task arguments. All arguments must be passed by reference and cast to (void *). Only one argument is allowed, so, for multiple arguments, create a structure that contains all of the arguments and pass a pointer to that structure. 
 
 ### Return value:
-Returns qTrue on successs, otherwise returns qFalse;
+Returns qTrue on success, otherwise returns qFalse;
 
 ***
 
@@ -255,13 +255,13 @@ Return qTrue if success, otherwise returns qFalse.
 
 
 
-# Task Asyncronous events
+# Task Asynchronous events
 
 ## qTaskSendEvent
 ```c
 void qTaskSendEvent(qTask_t *Task, void* eventdata)
 ```
-Sends a simple asyncrohous event. This method marks the task as ready for execution, therefore, the planner will launch the task immediately according to the execution chain (even if task is disabled) and setting the Trigger flag  to "byAsyncEvent". Specific user-data can be passed through, and will be available inside the [EventData field](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#event-data), only in corresponding launch. 
+Sends a simple asynchronous event. This method marks the task as ready for execution, therefore, the planner will launch the task immediately according to the execution chain (even if task is disabled) and setting the Trigger flag  to "byAsyncEvent". Specific user-data can be passed through, and will be available inside the [EventData field](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#event-data), only in corresponding launch. 
 
 ### Parameters:
 
@@ -277,7 +277,7 @@ Sends a simple asyncrohous event. This method marks the task as ready for execut
 ```c
 qBool_t qTaskQueueEvent(qTask_t *Task, void* eventdata)
 ```
-Insert an asyncrohous event in the FIFO priority queue. The task will be ready for execution according to the queue extraction (determined by priority), even if task is disabled (More info [here](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#dequeue-queue-extraction)). When extracted, the scheduler will set Trigger flag  to "byQueueExtraction". Specific user-data can be passed through, and will be available inside the [EventData field](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#event-data), only in corresponding launch. 
+Insert an asynchronous event in the FIFO priority queue. The task will be ready for execution according to the queue extraction (determined by priority), even if task is disabled (More info [here](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#dequeue-queue-extraction)). When extracted, the scheduler will set Trigger flag  to "byQueueExtraction". Specific user-data can be passed through, and will be available inside the [EventData field](https://github.com/kmilo17pet/QuarkTS/wiki/QuarkTS#event-data), only in corresponding launch. 
 
 ### Parameters:
 
@@ -301,7 +301,7 @@ Set/Change the Task execution interval.
 
 * **Task** -  A pointer to the task node.
 
-* **Value** - Execution interval defined in seconds (floating-point format). For inmediate execution (tValue = *TIME_INMEDIATE*).
+* **Value** - Execution interval defined in seconds (floating-point format). For immediate execution (tValue = *TIME_IMMEDIATE*).
 
 
 ***
@@ -441,7 +441,7 @@ Links the Task with a Ring Buffer.
 * **arg** - This argument defines if the Ring buffer will be linked (qLINK) or unlinked (qUNLINK) from the task. If the _qRB_COUNT_ mode is specified, this will be the value used to check the element count of the Ring Buffer. A zero value will act as an unlink action. 
 
 ### Return value:
-Returns qTrue on successs, otherwise returns qFalse.
+Returns qTrue on success, otherwise returns qFalse.
 
 
 ***
@@ -488,7 +488,7 @@ Configures the ring buffer.
 
 * **ElementSize** - size of one element in the data block.
  
-* **ElementCount** - Max number of elements in the bufffer.
+* **ElementCount** - Max number of elements in the buffer.
 
  > Note: Element_count should be a power of two, or it will only use the next lower power of two.
 
@@ -539,7 +539,7 @@ Extract the data from the front of the list, and removes it.
 * **dest** - a pointer to where the data will be written
 
 ### Return value:
-qTrue if data was retrived from Rbuffer, otherwise returns qFalse
+qTrue if data was retrieved from Rbuffer, otherwise returns qFalse
 
 
 ***
@@ -557,7 +557,7 @@ Adds an element of data to the ring buffer.
 * **data** - a pointer to the element who needs to be added to the ring-buffer.
 
 ### Return value:
-qTrue on succesful add, qFalse if not added.
+qTrue on successful add, qFalse if not added.
 
 
 # STimers - Software-based timers
@@ -576,7 +576,7 @@ Set the expiration time for a STimer . On success, the STimer gets armed immedia
 
 > Note 1: The scheduler must be running before using STimers.
 
-> Note 2: The expiration time should be at least, two times greather than the scheduler-Tick.
+> Note 2: The expiration time should be at least, two times greater than the scheduler-Tick.
 
 
 ### Return value:
@@ -590,7 +590,7 @@ Returns qTrue on success, otherwise, returns qFalse.
 ```c
 qBool_t qSTimerExpired(qSTimer_t obj)
 ```
-Non-Blocking Stimer check.
+Non-Blocking STimer check.
 
 ### Parameters:
 
@@ -627,11 +627,11 @@ Non-Blocking STimer check with automatic arming.
 
 Behavior:
 
-If STimer is disarmed, it gets armed inmediatly with the specified time. 
+If STimer is disarmed, it gets armed immediately with the specified time. 
 
 If armed, the time argument is ignored and the API only checks for expiration.
 
-When the time expires, the STimer gets armed inmediatly taking the specified time.
+When the time expires, the STimer gets armed immediately taking the specified time.
 
 
 ### Parameters:
@@ -641,7 +641,7 @@ When the time expires, the STimer gets armed inmediatly taking the specified tim
 * **Time** - The expiration time(Must be specified in seconds).
     > Note 1: The scheduler must be running before using STimers.
  
-    > Note 2: The expiration time should be at least, two times greather than the scheduler-Tick.
+    > Note 2: The expiration time should be at least, two times greater than the scheduler-Tick.
  
     > Note 3: Time parameter is only taken when the STimer is re-armed.
   
@@ -760,7 +760,7 @@ Initializes a finite state machine (FSM).
 * **BeforeAnyState** - State performed before any state execution. This argument is a pointer to a callback function with a qFSM_t pointer as input argument.
 
 ### Return value:
-Returns qTrue on successs, otherwise returns qFalse. 
+Returns qTrue on success, otherwise returns qFalse. 
 
 
 ***
@@ -800,7 +800,7 @@ Change attributes or set actions to the Finite State Machine (FSM).
          
          > qSM_RESTART : Restart the FSM.
 
-         > qSM_CLEAR_STATE_FIRST_ENTRY_FLAG: clear the entry flag for the current state if the NextState field doesnt change.
+         > qSM_CLEAR_STATE_FIRST_ENTRY_FLAG: clear the entry flag for the current state if the NextState field doesn't change.
 
          > qSM_FAILURE_STATE: Set the Failure State.
 
@@ -876,7 +876,7 @@ Restores the Co-Routine position saved in _CRPos_
 ```c
 qCoroutinePositionReset(qCRPosition_t _CRPos_) 
 ```
-Resets the _CRPos_ variable to the begining of the Co-Routine
+Resets the _CRPos_ variable to the beginning of the Co-Routine
 
 ***
 
@@ -886,7 +886,7 @@ Resets the _CRPos_ variable to the begining of the Co-Routine
 ```c
 qMemoryHeapCreate(NAME, N, ALLOC_SIZE)
 ```
-This macro creates and initialises a memory heap pool.
+This macro creates and initializes a memory heap pool.
 
 ### Parameters:
 
@@ -967,7 +967,7 @@ Check the system endianess
 ```c
 void qOutputRaw(qPutChar_t fcn, void* storagep, void *data, size_t n, qBool_t AIP)
 ```
-Wrapper method to write n RAW data througth fcn
+Wrapper method to write n RAW data through fcn
  
 ### Parameters:
 
@@ -987,7 +987,7 @@ Wrapper method to write n RAW data througth fcn
 ```c
 void qInputRaw(qGetChar_t fcn, void* storagep, void *data, size_t n, qBool_t AIP)
 ```
-Wrapper method to get n RAW data througth fcn
+Wrapper method to get n RAW data through fcn
  
 ### Parameters:
 
@@ -1008,7 +1008,7 @@ Wrapper method to get n RAW data througth fcn
 ```c
 void qOutputString(qPutChar_t fcn, const char *s, qBool_t AIP)
 ```
-Wrapper method to write a string througth fcn
+Wrapper method to write a string through fcn
  
 ### Parameters:
 
@@ -1112,7 +1112,7 @@ str should be an array long enough to contain any possible value: (sizeof(int)*8
 ```c
 char* qItoA(uint32_t num, char* str, int base)
 ```
-Converts an unsinged value to a null-terminated string using the specified base and stores the result in the array given by str parameter.
+Converts an unsigned value to a null-terminated string using the specified base and stores the result in the array given by str parameter.
 
 str should be an array long enough to contain any possible value: (sizeof(int)*8+1) for radix=2, i.e. 17 bytes in 16-bits platforms and 33 in 32-bits platforms.
 
