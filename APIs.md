@@ -123,9 +123,9 @@ Set/Change the scheduler release callback function.
 ***
 # Scheduling scheme
 
-## qSchedulerAddxTask
+## qSchedulerAdd_Task
 ```c
-qBool_t qSchedulerAddxTask(qTask_t *Task, qTaskFcn_t CallbackFcn, qPriority_t Priority, qTime_t Time, qIteration_t nExecutions, qState_t  InitialState, void* arg)
+qBool_t qSchedulerAdd_Task(qTask_t *Task, qTaskFcn_t CallbackFcn, qPriority_t Priority, qTime_t Time, qIteration_t nExecutions, qState_t  InitialState, void* arg)
 ```
 Add a task to the scheduling scheme. The task is scheduled to run every **Time** seconds, **nExecutions** times and executing **CallbackFcn** method on every pass.
 
@@ -173,7 +173,7 @@ void main(void){
     TODO: Setup hardware 
      */
     qSchedulerSetup(NULL, 0.005, NULL, 10); //set QuarkTS with a ISR tick of 5ms
-    qSchedulerAddxTask(&MyTask1, MyTask1_Callback, 120, 0.5, PERIODIC, qEnabled, "my task argument");
+    qSchedulerAdd_Task(&MyTask1, MyTask1_Callback, 120, 0.5, PERIODIC, qEnabled, "my task argument");
      /*
     TODO: add more tasks and start the scheduler 
      */
@@ -184,9 +184,9 @@ void main(void){
 ***
 
 
-## qSchedulerAddeTask
+## qSchedulerAdd_EventTask
 ```c
-qBool_t qSchedulerAddeTask(qTask_t *Task, qTaskFcn_t CallbackFcn, qPriority_t Priority, void* arg)
+qBool_t qSchedulerAdd_EventTask(qTask_t *Task, qTaskFcn_t CallbackFcn, qPriority_t Priority, void* arg)
 ```
 Add a task to the scheduling scheme. The task is scheduled executing **Callback** method when triggered. This API creates a task with qDisabled state by default , so this task will be oriented to be executed only, when asynchronous events occurs. However, this behavior can be changed in execution time using [qTaskSetTime](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qtasksettime) or [qTaskSetIterations](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qtasksetiterations).
 
@@ -205,9 +205,9 @@ Returns qTrue on success, otherwise returns qFalse;
 
 ***
 
-## qSchedulerAddSMTask
+## qSchedulerAdd_StateMachineTask
 ```c
-qBool_t qSchedulerAddSMTask(qTask_t *Task, qPriority_t Priority, qTime_t Time, qSM_t *StateMachine, qSM_State_t InitState, qSM_ExState_t BeforeAnyState, qSM_ExState_t SuccessState, qSM_ExState_t FailureState, qSM_ExState_t UnexpectedState, qState_t InitialTaskState, void *arg)
+qBool_t qSchedulerAdd_StateMachineTask(qTask_t *Task, qPriority_t Priority, qTime_t Time, qSM_t *StateMachine, qSM_State_t InitState, qSM_ExState_t BeforeAnyState, qSM_ExState_t SuccessState, qSM_ExState_t FailureState, qSM_ExState_t UnexpectedState, qState_t InitialTaskState, void *arg)
 ```
 Add a task to the scheduling scheme running a dedicated state-machine. The task is scheduled to run every **Time** seconds in PERIODIC mode. The event info will be available as a generic pointer inside the **Data** field of the qSM_t pointer passed as input argument inside every state.
 
