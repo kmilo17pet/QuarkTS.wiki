@@ -53,6 +53,7 @@
 * [qRBufferInit](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qrbufferinit)
 * [qRBufferEmpty](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qrbufferempty)
 * [qRBufferGetFront](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qrbuffergetfront)
+* [qRBufferRemoveFront](https://github.com/TECREA/QuarkTS/wiki/APIs#qrbufferremovefront)
 * [qRBufferPopFront](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qrbufferpopfront)
 * [qRBufferPush](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qrbufferpush)
 ### STimers - Software-based timers
