@@ -526,6 +526,22 @@ Pointer to the data, or NULL if nothing in the list.
 
 
 ***
+## qRBufferRemoveFront
+```c
+qBool_t qRBufferRemoveFront(qRBuffer_t *obj)
+```
+Remove the data located at the front of the Ring-Buffer
+
+### Parameters:
+
+* **obj** - a pointer to the Ring Buffer object.
+
+### Return value:
+qTrue if data was removed from RBuffer, otherwise returns qFalse
+
+
+***
+
 
 ## qRBufferPopFront
 ```c
