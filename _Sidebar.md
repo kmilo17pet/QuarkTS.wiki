@@ -108,7 +108,7 @@
 * [qEdgeCheck_Update](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qedgecheck_update)
 * [qEdgeCheck_GetNodeStatus](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qedgecheck_getnodestatus)
 * [qSetDebugFcn](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qsetdebugfcn)
-* [qTraceVar](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qtracevar)
+* [qTraceVar/qDebugVar](https://github.com/TECREA/QuarkTS/wiki/APIs#qtracevarqdebugvar)
 * [qTraceMem](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qtracemem)
 ### Byte-Sized Buffers
 * [qBSBuffer_Init](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qbsbuffer_init)
