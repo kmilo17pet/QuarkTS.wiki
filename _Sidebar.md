@@ -80,8 +80,8 @@
 * [qCoroutinePositionReset](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qcoroutinepositionreset)
 ### Memory management
 ### AT Command Parser
-* [qMemoryHeapCreate](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qmemoryheapcreate)
-* [qMemoryAlloc](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qmemoryalloc)
+* [qATParser_Setup](https://github.com/TECREA/QuarkTS/wiki/APIs#qatparser_setup)
+* [qATParser_CmdSubscribe](https://github.com/TECREA/QuarkTS/wiki/APIs#qatparser_cmdsubscribe)
 
 
 ## Utility
