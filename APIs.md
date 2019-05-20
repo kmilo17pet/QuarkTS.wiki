@@ -898,7 +898,7 @@ Resets the _CRPos_ variable to the beginning of the Co-Routine
 
 # AT Command Parser
 
-##qATParser_Setup
+## qATParser_Setup
 ```c
 qBool_t qATParser_Setup(qATParser_t *Parser, qPutChar_t OutputFcn, 
                                 char *Input, qSize_t SizeInput, char *Output, qSize_t SizeOutput, 
@@ -934,6 +934,39 @@ Setup an instance of the AT Command parser.
 ### Return value:
 qTrue on success, otherwise return qFalse.
 
+
+***
+
+## qATParser_CmdSubscribe
+```c
+qBool_t qATParser_CmdSubscribe(qATParser_t *Parser, qATCommand_t *Command, const char *TextCommand, qATCommandCallback_t Callback, uint16_t CmdOpt)
+```
+
+### Parameters:
+
+* **Parser** - A pointer to the ATParser instance.
+
+* **Command** - A pointer to the AT command object.
+
+* **TextCommand** - The string (name) of the command we want to subscribe to. Since this service only handles AT commands, this string has to begin by the "at" characters and should be in lower case..
+
+* **Callback** - The handler of the callback function associated to the command.
+    		Prototype: qATResponse_t xCallback(qATParser_t* parser, qATParser_PreCmd_t* param)
+
+* **CmdOpt** - This flag combines with a bitwise ‘OR’ (‘|’) the following information:
+ > QATCMDTYPE_PARA  : "AT+cmd=x,y" is allowed. The execution of the callback
+                                     function also depends on whether the number of argument 
+                                     is valid or not. Information about number of arguments is
+                                     combined with a bitwise 'OR' : QATCMDTYPE_PARA | 0xXY , 
+                                     where X which defines maximum argument number for incoming
+                                     command and Y which defines minimum argument number for 
+                                     incoming command
+ > QATCMDTYPE_TEST  : "AT+cmd=?" is allowed. 
+ > QATCMDTYPE_READ  : "AT+cmd?" is allowed.  
+ > QATCMDTYPE_ACT   : "AT+cmd" is allowed.   
+
+### Return value:
+ qTrue on success, otherwise return qFalse.
 
 ***
 
