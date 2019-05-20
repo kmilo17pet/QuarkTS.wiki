@@ -954,15 +954,13 @@ qBool_t qATParser_CmdSubscribe(qATParser_t *Parser, qATCommand_t *Command, const
     		Prototype: qATResponse_t xCallback(qATParser_t* parser, qATParser_PreCmd_t* param)
 
 * **CmdOpt** - This flag combines with a bitwise ‘OR’ (‘|’) the following information:
- > QATCMDTYPE_PARA  : "AT+cmd=x,y" is allowed. The execution of the callback
-                                     function also depends on whether the number of argument 
-                                     is valid or not. Information about number of arguments is
-                                     combined with a bitwise 'OR' : QATCMDTYPE_PARA | 0xXY , 
-                                     where X which defines maximum argument number for incoming
-                                     command and Y which defines minimum argument number for 
-                                     incoming command
+ > QATCMDTYPE_PARA  : "AT+cmd=x,y" is allowed. The execution of the callback function also depends on whether the number of argument is valid or not. Information about number of arguments is combined with a bitwise 'OR' : QATCMDTYPE_PARA | 0xXY , where X which defines maximum argument number for incoming command and Y which defines minimum argument number for 
+ incoming command
+
  > QATCMDTYPE_TEST  : "AT+cmd=?" is allowed. 
+
  > QATCMDTYPE_READ  : "AT+cmd?" is allowed.  
+
  > QATCMDTYPE_ACT   : "AT+cmd" is allowed.   
 
 ### Return value:
