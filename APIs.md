@@ -968,6 +968,183 @@ qBool_t qATParser_CmdSubscribe(qATParser_t *Parser, qATCommand_t *Command, const
 
 ***
 
+## qATParser_ISRHandler
+```c
+qBool_t qATParser_ISRHandler(qATParser_t *Parser, char c)
+```
+Feed the parser input with a single character. This call is mandatory from an interrupt context. Put it inside the desired peripheral's ISR. If your ISR get a block of data, use instead qATParser_ISRHandlerBlock
+
+ > Note: This API assumes that the respective ISR catch a single byte at a time.
+
+### Parameters:
+
+* **Parser** -  A pointer to the ATParser instance.
+
+* **c** -  qTrue when the Parser is ready to process the input, otherwise return qFalse.
+
+### Return value:
+qTrue when the Parser is ready to process the input, otherwise return qFalse.
+
+***
+
+## qATParser_ISRHandler
+```c
+qBool_t qATParser_ISRHandlerBlock(qATParser_t *Parser, char *data, qSize_t n)
+```
+Feed the parser input with a string. This call is mandatory from an interrupt context. Put it inside the desired peripheral's ISR. If your ISR only get a single char, use instead qATParser_ISRHandler
+
+### Parameters:
+
+* **Parser** -  A pointer to the ATParser instance.
+
+* **data** -  The incoming string.
+
+* **n** -  The length of the string.
+
+### Return value:
+qTrue when the Parser is ready to process the input, otherwise return qFalse.
+
+
+***
+
+## qATParser_Raise
+```c
+qBool_t qATParser_Raise(qATParser_t *Parser, const char *cmd)
+```
+Sends a command to the specified Parser.
+
+### Parameters:
+
+* **Parser** -  A pointer to the ATParser instance.
+
+* **cmd** -  The command string, including arguments if required.
+
+### Return value:
+qTrue when the Parser accepts the input. If busy, return qFalse.
+
+***
+
+## qSchedulerAdd_ATParserTask
+```c
+qBool_t qSchedulerAdd_ATParserTask(qTask_t *Task, qATParser_t *Parser, qPriority_t Priority)
+```
+Add a task to the scheduling scheme running an AT Command Parser. Task will be scheduled as an event-triggered task. The parser address will be stored in the TaskData storage-Pointer..
+
+### Parameters:
+
+* **Task** -  A pointer to the task node.
+
+* **Parser** -  A pointer to the ATParser instance.
+
+* **Priority** -  Task priority Value. [0(min) - 255(max)].
+
+### Return value:
+Returns qTrue on success, otherwise returns qFalse.
+
+***
+
+## qATCommandParser_Run
+```c
+qBool_t qATCommandParser_Run(qATParser_t *Parser)
+```
+Run the AT Command Parser when the input is ready.
+
+### Parameters:
+
+* **Parser** -  A pointer to the task node.
+
+### Return value:
+qTrue on success, otherwise return qFalse.
+
+***
+
+## qATParser_GetArgString
+```c
+char* qATParser_GetArgString(qATParser_PreCmd_t *param, int8_t n, char* out)
+```
+This function get the <n> argument parsed as <String> from the incoming AT command. This function should be only invoked from the callback context of the  recognized command.
+
+### Parameters:
+
+* **param** -  A pointer to the pre-parser instance(only available from the AT-Command callback).
+
+* **n** -  The number of the argument.
+
+* **out** -  Array in memory where to store the resulting null-terminated string.
+
+### Return value:
+Same as <out>  on success, otherwise returns NULL.
+
+***
+
+## qATParser_GetArgPtr
+```c
+char* qATParser_GetArgPtr(qATParser_PreCmd_t *param, int8_t n)
+```
+Get the pointer where the desired argument starts. This function should be only invoked from the callback context of the  recognized command.
+
+### Parameters:
+
+* **param** -  A pointer to the pre-parser instance(only available from the AT-Command callback).
+
+* **n** -  The number of the argument.
+
+### Return value:
+A pointer to the desired argument. NULL  pointer if the argument is not present.
+
+***
+
+## qATParser_GetArgInt
+```c
+int qATParser_GetArgInt(qATParser_PreCmd_t *param, int8_t n)
+```
+This function get the <n> argument parsed as <Integer> from the incoming AT command. This function should be only invoked from the callback context of the recognized command. Note: see qAtoI
+
+### Parameters:
+
+* **param** -  A pointer to the pre-parser instance(only available from the AT-Command callback).
+
+* **n** -  The number of the argument.
+
+### Return value:
+The argument parsed as integer. Same behavior of qAtoI. If argument not found returns 0.
+
+***
+
+## qATParser_GetArgFlt
+```c
+float qATParser_GetArgFlt(qATParser_PreCmd_t *param, int8_t n)
+```
+This function get the <n> argument parsed as <Float> from the incoming AT command. This function should be only invoked from the callback context of the  recognized command. Note: see qAtoF
+
+### Parameters:
+
+* **param** -  A pointer to the pre-parser instance(only available from the AT-Command callback).
+
+* **n** -  The number of the argument.
+
+### Return value:
+The argument parsed as Float. Same behavior of qAtoF. If argument not found returns 0.
+
+***
+
+## qATParser_GetArgHex
+```c
+uint32_t qATParser_GetArgHex(qATParser_PreCmd_t *param, int8_t n)
+```
+This function get the <n> HEX argument parsed <uint32_t> from the incoming AT command. This function should be only invoked from the callback context of the recognized command.
+Note: see qXtoU32
+
+### Parameters:
+
+* **param** -  A pointer to the pre-parser instance(only available from the AT-Command callback).
+
+* **n** -  The number of the argument.
+
+### Return value:
+The HEX argument parsed as uint32_t. Same behavior of qXtoU32. If argument not found returns 0
+
+***
 
 # Memory management
 
