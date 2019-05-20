@@ -896,6 +896,48 @@ Resets the _CRPos_ variable to the beginning of the Co-Routine
 
 ***
 
+# AT Command Parser
+
+##qATParser_Setup
+```c
+qBool_t qATParser_Setup(qATParser_t *Parser, qPutChar_t OutputFcn, 
+                                char *Input, qSize_t SizeInput, char *Output, qSize_t SizeOutput, 
+                                const char *Identifier, const char *OK_Response, const char *ERROR_Response, 
+                                const char *NOTFOUND_Response, const char *term_EOF)
+```
+Setup an instance of the AT Command parser.
+
+### Parameters:
+
+* **Parser** - A pointer to the AT Command Parser instance.
+
+* **OutputFcn** - The basic output-char wrapper function. All the parser responses will be printed-out through this function.
+
+* **Input** - A memory location to store the parser input (Mandatory).
+
+* **SizeInput** - The size of the memory allocated in <Input>.
+
+* **Output** - A memory location to store the parser output.
+
+* **SizeOutput** - The size of the memory allocated in <Output>.
+
+* **Identifier** -  The device identifier string. This string will be printed-out after a call to the AT_DEFAULT_ID_COMMAND.
+
+* **OK_Response** - The output message when a command callback returns QAT_OK.
+
+* **ERROR_Response** - The output message when a command callback returns QAT_ERROR or any QAT_ERRORCODE(#).
+
+* **NOTFOUND_Response** -The output message when input doesn't match with any of the available commands.
+
+* **term_EOL** - The End Of Line string printed out after any of the parser messages.
+
+### Return value:
+qTrue on success, otherwise return qFalse.
+
+
+***
+
+
 # Memory management
 
 ## qMemoryHeapCreate
