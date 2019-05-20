@@ -987,7 +987,7 @@ qTrue when the Parser is ready to process the input, otherwise return qFalse.
 
 ***
 
-## qATParser_ISRHandler
+## qATParser_ISRHandlerBlock
 ```c
 qBool_t qATParser_ISRHandlerBlock(qATParser_t *Parser, char *data, qSize_t n)
 ```
