@@ -1348,12 +1348,14 @@ This macro set the output method for debug/trace messages.
 * **fcn** - The basic output byte function. 
 
 
-## qTraceVar
+## qTraceVar/qDebugVar
 ```c
 qTraceVar(Var, DISP_TYPE_MODE)
 qTraceVariable(Var, DISP_TYPE_MODE)
+qDebugVar(Var, DISP_TYPE_MODE)
+qDebugVariable(Var, DISP_TYPE_MODE)
 ```
-Trace a variable (up to 32 bit data) through debug.
+View or Trace a variable (up to 32 bit data) through debug.
 
 ### Parameters:
 
@@ -1361,7 +1363,7 @@ Trace a variable (up to 32 bit data) through debug.
 
 * **DISP_TYPE_MODE** - Visualization mode. It must be one of the following parameters(Case sensitive): _Bool_, _Float_, _Binary_, _Octal_, _Decimal_, _Hexadecimal_, _UnsignedBinary_, _UnsignedOctal_, _UnsignedDecimal_, _UnsignedHexadecimal_ 
 
-> Note: the Debug/Trace function must be previously defined with **qSetDebugFcn**
+> Note: the Debug/Trace output function must be previously defined with **qSetDebugFcn**
 
 ***
 
