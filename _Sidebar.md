@@ -37,6 +37,8 @@
 ### Task Asyncronous events
 * [qTaskSendEvent](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qtasksendevent)
 * [qTaskQueueEvent](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qtaskqueueevent)
+* [qSchedulerSpreadEvent](https://github.com/TECREA/QuarkTS/wiki/APIs#qschedulerspreadevent)
+
 ### Task handling
 * [qTaskSetTime](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qtasksettime)
 * [qTaskSetIterations](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qtasksetiterations)
