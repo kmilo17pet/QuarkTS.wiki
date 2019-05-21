@@ -269,6 +269,9 @@ Sends a simple asynchronous event. This method marks the task as ready for execu
 
 * **eventdata** - Specific event user-data.
 
+### Return value:
+
+Return qTrue on success, otherwise qFalse.
 
 ***
 
@@ -288,6 +291,25 @@ Insert an asynchronous event in the FIFO priority queue. The task will be ready 
 ### Return value:
 Return qTrue if the event has been inserted in the queue, or qFalse if an error occurred or the queue exceeds the size.
 
+
+##  qSchedulerSpreadEvent
+```c
+qBool_t qSchedulerSpreadEvent(void *eventdata, qTaskSendEventMode_t mode)
+```
+Spread an event among all the tasks in the scheduling scheme. 
+
+### Parameters:
+
+* **eventdata** - Specific event user-data.
+
+* **mode** -  the method used to spread the event: QSEND_EVENT_SIMPLE or QSEND_EVENT_QUEUED.
+
+### Return value:
+
+qTrue if the event could be spread in all tasks. Otherwise qFalse. 
+
+
+***
 
 # Task handling
 
