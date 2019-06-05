@@ -1,6 +1,6 @@
 ### A Non-Preemptive RTOS for low-range MCUs
 ## Download
-[Latest release 4.7.2](https://github.com/kmilo17pet/QuarkTS/releases) GNU Lesser General Public License (LGPL)
+[Latest release 4.7.4](https://github.com/kmilo17pet/QuarkTS/releases) GNU Lesser General Public License (LGPL)
 
 ## About the RTOS? 
 QuarkTS its a simple [non-Preemtive](https://en.wikipedia.org/wiki/Cooperative_multitasking) Real-Time OS with a quasi-static scheduler for embedded multi-tasking applications. QuarkTS uses a cooperative Round-Robin scheme with a [linked chain](https://en.wikipedia.org/wiki/Linked_data_structure) approach, and a queue to provide true FIFO priority-scheduling.
