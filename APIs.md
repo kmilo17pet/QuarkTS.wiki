@@ -883,6 +883,14 @@ This statement cause the running Coroutine to restart its execution at the place
 ***
 
 
+## qCoroutineDelay
+```c
+qCoroutineWaitUntil(_qTime_t_)
+```
+Delay a coroutine for a given number of time (In seconds). The coroutine yields until the delay finish.
+
+***
+
 ## qCoroutineWaitUntil
 ```c
 qCoroutineWaitUntil(_CONDITION_)
