@@ -76,6 +76,7 @@
 * [qCoroutineBegin & qCoroutineEnd](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qcoroutinebegin-and-qcoroutineend)
 * [qCoroutineYield](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qcoroutineyield)
 * [qCoroutineRestart](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qcoroutinerestart)
+* [qCoroutineDelay](https://github.com/TECREA/QuarkTS/wiki/APIs#qcoroutinedelay)
 * [qCoroutineWaitUntil](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qcoroutinewaituntil)
 * [qCoroutinePositionGet](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qcoroutinepositionget)
 * [qCoroutinePositionRestore](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qcoroutinepositionrestore)
