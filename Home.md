@@ -185,19 +185,19 @@ Any queue extraction involves an activation to the associated task and the extra
 
 **Note:** _If your application notifies interrupt-based events using the priority-queue, you must setup the scheduler using [qSchedulerSetInterruptsED](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qschedulersetinterruptsed)_
 
-### Linked Ring-buffers
-A ring buffer is a software-based circular FIFO queue that uses a single fixed-size buffer as if it were connected end-to-end. This structure lends itself easily to buffering data streams. 
+### qQueues
+A qQueue is just a simple linear data structure with a fixex-size buffer, with simple operations based on FIFO (First In First Out) principle and the last position is connected back to the first position to make a circle. It is also called _Ring Buffer_. This structure lends itself easily to buffering data streams. 
 ![](https://sites.google.com/site/grupoicarohd1/ringbuff.jpg?attredirects=0)
 
-In general, this kind of queue is used to serialize data between tasks, allowing some elasticity in time. In many cases, the queue is used as a data buffer in interrupt service routines. This buffer will collect the data so at some later time, another task can fetch the data for further processing. This use case is the single "task to task" buffering case.
+In general, this kind of queue is used to serialize data between tasks, allowing some elasticity in time. In many cases, the queue is used as a data buffer in interrupt service routines. This qQueue will collect the data so at some later time, another task can fetch the data for further processing. This use case is the single "task to task" buffering case.
 There is also another applications for ring buffers as serialize many data streams into one receiving streams (Multiple tasks to a single task) or vice versa (single task to multiple tasks)
 
-In QuarkTS, ring buffers come with additional features if they are linked to tasks; in this mode, the Scheduler passes specific Ring-buffer events to it. This events are usually responses to the ring-buffer, for example:
+Aditionaly, the qQueues can be attached to tasks; in this mode, the Scheduler passes specific queue events to it. This events are usually responses to the queue, for example:
 
-- Auto-Pop (Data extraction if available)
-- Buffer full
-- Element count
-- Buffer empty 
+- Dequeue (Automatic data extraction if available)
+- Full
+- Element-count
+- Empty 
  
 
 ## Core extensions
