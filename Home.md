@@ -23,7 +23,7 @@ The following cores has been powered with QuarkTS successfully:
 
 ### Memory usage
 As a quasi-static scheduler is implemented here, dynamic memory allocation is not required and the assignment of tasks must be done before program execution begins, however, most of the scheduling parameters regarding task execution, can be changed at run-time.
-In this context, the kernel allow for unlimited tasks and kernel objects (STimers, FSMs, RBuffers, etc). The kernels' memory footprint can be scaled down to contain only the features required for your application, typically 2.5 KBytes of code space and less than 1 KByte of data space.
+In this context, the kernel allow for unlimited tasks and kernel objects (STimers, FSMs, qQueues, etc). The kernels' memory footprint can be scaled down to contain only the features required for your application, typically 2.5 KBytes of code space and less than 1 KByte of data space.
 
 OS Memory Footprint (Measured in a 32bit MCU with a 4-byte memory alignment)
 
@@ -35,8 +35,8 @@ OS Memory Footprint (Measured in a 32bit MCU with a 4-byte memory alignment)
 | A FSM object (qSM_t)                                                                         | 37          |
 | STimers handling and related APIs                                                            | 258         |
 | A STimer object (qSTimer_t)                                                                  | 9           |
-| RBuffers handling and related APIS                                                           | 544         |
-| A RBuffer object (qRBuffer_t)                                                                | 20          |
+| qQueues handling and related APIS                                                            | 544         |
+| A qQueue object (qQueue_t)                                                                   | 20          |
 | Memory management                                                                            | 407         |
 | A memory pool (qMemoryPool_t)                                                                | 5           |
 | The AT Command Parser                                                                        | 1724        |
@@ -115,10 +115,10 @@ Every field of the structure are described as follows
    1. *byTimeElapsed* : When the time specified for the task elapsed.
    2. *byQueueExtraction*: When the scheduler performs extraction of task-associated data at the beginning of the priority-queue.
    3. *byAsyncEvent*: When the execution chain does, according to a requirement of asynchronous event prompted by *qTaskSendEvent*
-   4. *byRBufferPop*: When there is elements available in the linked ring-buffer, the scheduler makes a data extraction (auto-pop) from the head. A pointer to the extracted (popped) data will be available in the _EventData_field.
-   5. *byRBufferFull*: When the linked ring-buffer is full. A pointer to the RingBuffer will be available in the _EventData_ field.
-   6. *byRBufferCount*: When the element-count of the linked ring-buffer reaches the specified value. A pointer to the RingBuffer will  be available in the _EventData_ field.
-   7. *byRBufferEmpty*: When the linked ring-buffer is empty.  A pointer to the RingBuffer will be available in the _EventData_ field.
+   4. *byQueueReceiver*: When there is elements available in the attached qQueue, the scheduler makes a data dequeue (auto-receive) from the front. A pointer to the received data will be available in the _EventData_field.
+   5. *byQueueFull*: When the attached qQueue is full. A pointer to the queue will be available in the _EventData_ field.
+   6. *byQueueCount*: When the element-count of the attached qQueue reaches the specified value. A pointer to the queue will  be available in the _EventData_ field.
+   7. *byQueueEmpty*: When the attached qQueue is empty.  A pointer to the queue will be available in the _EventData_ field.
    8. *byNoReadyTasks*: Only when the Idle Task is triggered.
 * **TaskData**: The storage pointer. Tasks can store a pointer to specific variable, structure or array, which represents specific user data for a particular task. This may be needed if you plan to use the same callback method for multiple tasks.
 * **EventData**: Associated data of the event. Specific data will reside here according to the event source. This field will only have a NULL value when the trigger is _byTimeElapsed_ or _byPriority_.  
