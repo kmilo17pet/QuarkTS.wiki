@@ -186,19 +186,14 @@ Any queue extraction involves an activation to the associated task and the extra
 **Note:** _If your application notifies interrupt-based events using the priority-queue, you must setup the scheduler using [qSchedulerSetInterruptsED](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qschedulersetinterruptsed)_
 
 ### qQueues
-A qQueue is just a simple linear data structure with a fixex-size buffer, with simple operations based on FIFO (First In First Out) principle and the last position is connected back to the first position to make a circle. It is also called _Ring Buffer_. This structure lends itself easily to buffering data streams. 
+A qQueue is just a simple linear data structure with a fixex-size buffer, with simple operations based on FIFO (First In First Out) principle. In QuarkTS the last position is connected back to the first position to make a circle. It is also called _Ring Buffer_. 
+Queues is a form of intertask communication. They can be used to send messages between tasks, and between interrupts and tasks, also this this structure lends itself easily to buffering data streams. 
 ![](https://sites.google.com/site/grupoicarohd1/ringbuff.jpg?attredirects=0)
 
-In general, this kind of queue is used to serialize data between tasks, allowing some elasticity in time. In many cases, the queue is used as a data buffer in interrupt service routines. This qQueue will collect the data so at some later time, another task can fetch the data for further processing. This use case is the single "task to task" buffering case.
-There is also another applications for ring buffers as serialize many data streams into one receiving streams (Multiple tasks to a single task) or vice versa (single task to multiple tasks)
+Also, this kind of queue can be used to serialize data between tasks, allowing some elasticity in time. In many cases, the queue is used as a data buffer in interrupt service routines. The queue will collect the data so at some later time, another task can fetch the data for further processing. This use case is the single "task to task" buffering case.
+There is also another applications for queues as serialize many data streams into one receiving streams (Multiple tasks to a single task) or vice versa (single task to multiple tasks)
 
-Aditionaly, the qQueues can be attached to tasks; in this mode, the Scheduler passes specific queue events to it. This events are usually responses to the queue, for example:
-
-- Dequeue (Automatic data extraction if available)
-- Full
-- Element-count
-- Empty 
- 
+Additionally, qQueues can be attached to tasks; in this mode, the scheduler passes specific events to it. This events are usually states of the queue, for example, automatic data extraction, queue Full/Empty and element-count
 
 ## Core extensions
 
