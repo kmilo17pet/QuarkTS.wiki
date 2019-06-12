@@ -107,7 +107,7 @@ void main(void){
 ```
 
 ### Using a tick provider function instead feeding the clock from the ISR
-Some modern embedded frameworks and SDKs, provides a simple API from the HAL to get the number of time elapsed since startup, usually in milliseconds. When this kind of API is available, you can overide feeding the clock from the ISR and instead, just inform the scheduler where to get the clock information from the provided API.
+Some modern embedded frameworks and SDKs, provides a simple API from the HAL to get the number of time elapsed since startup, usually in milliseconds. When this kind of API is available, you can override feeding the clock from the ISR and instead, just inform the scheduler where to get the clock information from the provided API. Please see how the qSchedulerSetup is invoked.
 
 ```c
 #include "mcu_HAL.h"
@@ -115,7 +115,7 @@ Some modern embedded frameworks and SDKs, provides a simple API from the HAL to 
 #include "MyAppTasks.h"
 
 void main(void){
-    HAL_Init);  //hardware specific code
+    HAL_Init();  //hardware specific code
     qSchedulerSetup(HAL_GetTick, 0.001, IdleTask_Callback, 10); 
     qSchedulerAdd_Task(&HardwareCheckTask, HardwareCheckTask_Callback, 120, 0.25, qPeriodic, qEnabled, NULL);
     qSchedulerAdd_Task(&SignalAnalisysTask, SignalAnalisysTask_Callback, qHigh_Priority, 0.1, 200, qEnabled, NULL);
