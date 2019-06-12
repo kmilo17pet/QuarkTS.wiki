@@ -438,29 +438,30 @@ qTrue if the task in on Enabled state, otherwise returns qFalse.
 ***
 
 
-## qTaskLinkRBuffer
+## qTaskAttachQueue
 ```c
-qBool_t qTaskLinkRBuffer(qTask_t *Task, qRBuffer_t *RingBuffer, qRBLinkMode_t Mode, uint8_t arg)
+qBool_t qTaskAttachQueue(qTask_t *Task, qQueue_t *Queue, const qRBLinkMode_t Mode, uint8_t arg)
 ```
-Links the Task with a Ring Buffer. 
+Attach a Queue to the Task. . 
 
 ### Parameters:
 
 * **Task** -  A pointer to the task node.
 
-* **RingBuffer** - A pointer to a Ring Buffer object.
+* **Queue** - A pointer to a Queue  object
 
-* **Mode** -  Linking mode. This implies the event that will trigger the task according to one of the following modes:
+* **Mode** -  Attach mode. This implies the event that will trigger the task according to one of the following modes:
 
-> qRB_AUTOPOP: The task will be triggered if there is elements in the Ring Buffer. Data data will be extracted automatically in every trigger and will be available in the _EventData_ field of qEvent_t structure.
+> qQUEUE_DEQUEUE: The task will be triggered if there are elements in the Queue. Data will be extracted automatically in every trigger and will be available in the _EventData_ field of _qEvent_t_ structure.
      
-> qRB_FULL: the task will be triggered if the Ring Buffer is full. A pointer to the Ring Buffer will be available in the _EventData_ field of _qEvent_t_ structure.
+> qQUEUE_FULL: the task will be triggered if the Queue is full. A pointer to the queue will be available in the _EventData_ field of _qEvent_t_ structure.
 
-> qRB_COUNT: the task will be triggered if the count of elements in the Ring Buffer reach the specified value. A pointer to the RingBuffer will be available in the _EventData_ field of _qEvent_t_ structure.
+> qQUEUE_COUNT: the task will be triggered if the count of elements in the queue reach the specified value. A pointer to the queue will be available in the _EventData_ field of _qEvent_t_ structure.
 
-> qRB_EMPTY: the task will be triggered if the Ring Buffer is empty. A pointer to the RingBuffer will be available in the <EventData> field of qEvent_t structure.
+> qRB_EMPTY: the task will be triggered if the queue is empty. A pointer to the RingBuffer will be available in the <EventData> field of qEvent_t structure.
  
-* **arg** - This argument defines if the Ring buffer will be linked (qLINK) or unlinked (qUNLINK) from the task. If the _qRB_COUNT_ mode is specified, this will be the value used to check the element count of the Ring Buffer. A zero value will act as an unlink action. 
+* **arg** - This argument defines if the queue will be attached (qATTACH) or 
+           detached (qDETACH) from the task. If the _qQUEUE_COUNT_ mode is specified, this will be the value used to check the element count of the queue. A zero value will act as an qDETACH action. 
 
 ### Return value:
 Returns qTrue on success, otherwise returns qFalse.
@@ -494,109 +495,169 @@ Retrieve the number of task activations.
 A unsigned long value containing the number of task activations. 
 
 
-# Ring-Buffers
+# qQueues
 
-## qRBufferInit
+## qQueueCreate
 ```c
-void qRBufferInit(qRBuffer_t *obj, void* DataBlock, uint16_t ElementSize, uint16_t ElementCount)
+void qQueueCreate(qQueue_t *obj, void* DataBlock, const qSize_t ElementSize, const qSize_t ElementCount)
 ```
 Configures the ring buffer.
 
 ### Parameters:
 
-* **obj** - a pointer to the Ring Buffer object.
+* **obj** - a pointer to the Queue object.
  
 * **DataBlock** -  data block or array of data.
 
 * **ElementSize** - size of one element in the data block.
  
-* **ElementCount** - Max number of elements in the buffer.
+* **ElementCount** - Max number of elements in the Queue.
 
- > Note: Element_count should be a power of two, or it will only use the next lower power of two.
-
+ > Note: Element_count should be a power of two, or it will only use the next higher power of two.
 
 ***
 
-## qRBufferEmpty
+## qQueueReset
 ```c
-qBool_t qRBufferEmpty(qRBuffer_t *obj)
+void qQueueReset(qQueue_t *obj)
 ```
-Returns the empty/full status of the ring buffer.
+Resets a queue to its original empty state.
 
 ### Parameters:
 
-* **obj** - a pointer to the Ring Buffer object.
+* **obj** - a pointer to the Queue object
+
+***
+
+## qQueueIsEmpty
+```c
+qBool_t qQueueIsEmpty(qQueue_t *obj)
+```
+Returns the empty status of the Queue
+
+### Parameters:
+
+* **obj** - a pointer to the Queue object.
 
 ### Return value:
-qTrue if the ring buffer is empty, qFalse if it is not.
-
+qTrue if the queue is empty, qFalse if it is not.
 
 ***
 
-## qRBufferGetFront
+## qQueueCount
 ```c
-void* qRBufferGetFront(qRBuffer_t *obj)
+qSize_t qQueueCount(qQueue_t *obj)
 ```
-Looks at the data from the head of the list without removing it.
+Returns the number of items in the Queue
 
 ### Parameters:
 
-* **obj** - a pointer to the Ring Buffer object.
+* **obj** - a pointer to the Queue object.
+
+### Return value:
+The number of elements in the queue
+
+***
+
+## qQueueIsFull
+```c
+qBool_t qQueueIsFull(qQueue_t *obj)
+```
+Returns the full status of the Queue
+
+### Parameters:
+
+* **obj** - a pointer to the Queue object.
+
+### Return value:
+qTrue if the Queue is full, qFalse if it is not.
+
+***
+
+## qQueuePeek
+```c
+void* qQueuePeek(qQueue_t *obj)
+```
+Looks at the data from the front of the Queue without removing it. 
+
+### Parameters:
+
+* **obj** - a pointer to the Queue object.
 
 ### Return value:
 Pointer to the data, or NULL if nothing in the list.
 
 
 ***
-## qRBufferRemoveFront
+## qQueueRemoveFront
 ```c
-qBool_t qRBufferRemoveFront(qRBuffer_t *obj)
+qBool_t qQueueRemoveFront(qQueue_t *obj)
 ```
-Remove the data located at the front of the Ring-Buffer
+Remove the data located at the front of the Queue
 
 ### Parameters:
 
-* **obj** - a pointer to the Ring Buffer object.
+* **obj** - a pointer to the Queue object.
 
 ### Return value:
-qTrue if data was removed from RBuffer, otherwise returns qFalse
+qTrue if data was removed from the Queue, otherwise returns qFalse
 
 
 ***
 
 
-## qRBufferPopFront
+## qQueueReceive
 ```c
-qBool_t qRBufferPopFront(qRBuffer_t *obj, void* dest)
+qBool_t qQueueReceive(qQueue_t *obj, void *dest)
 ```
-Extract the data from the front of the list, and removes it.
+Receive an item from a queue (and removes it). The item is received by copy so a buffer of adequate size must be provided. The number of bytes copied into the buffer was defined when the queue was created.
 
 ### Parameters:
 
-* **obj** - a pointer to the Ring Buffer object.
-* **dest** - a pointer to where the data will be written
+* **obj** - a pointer to the Queue object.
+* **dest** - Pointer to the buffer into which the received item will be copied.
 
 ### Return value:
-qTrue if data was retrieved from Rbuffer, otherwise returns qFalse
+qTrue if data was retrieved from Queue, otherwise returns qFalse
 
 
 ***
 
-## qRBufferPush
+## qQueueSendToBack
 ```c
-qBool_t qRBufferPush(qRBuffer_t *obj, void *data)
+qBool_t qQueueSendToBack(qQueue_t *obj, void *ItemToQueue)
 ```
-Adds an element of data to the ring buffer.
+Post an item to the back of the queue. The item is queued by copy, not by reference.
 
 ### Parameters:
 
-* **obj** - a pointer to the Ring Buffer object.
+* **obj** - a pointer to the Queue object.
 
-* **data** - a pointer to the element who needs to be added to the ring-buffer.
+* **ItemToQueue** - A pointer to the item that is to be placed on the queue. The size of the items the queue will hold was defined when the queue was created, so this many bytes will be copied from ItemToQueue into the queue storage area.
 
 ### Return value:
 qTrue on successful add, qFalse if not added.
 
+
+***
+
+## qQueueSendToBack
+```c
+qBool_t qQueueSendToFront(qQueue_t *obj, void *ItemToQueue)
+```
+Post an item in the front of the queue. The item is queued by copy, not by reference
+
+### Parameters:
+
+* **obj** - a pointer to the Queue object.
+
+* **ItemToQueue** - A pointer to the item that is to be placed on the queue. The size of the items the queue will hold was defined when the queue was created, so this many bytes will be copied from ItemToQueue into the queue storage area.
+
+### Return value:
+qTrue on successful add, qFalse if not added.
+
+
+***
 
 # STimers - Software-based timers
 
