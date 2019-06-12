@@ -9,7 +9,7 @@
     * [Asynchronous](https://github.com/kmilo17pet/QuarkTS/wiki#asynchronous)
         * [Simple send](https://github.com/kmilo17pet/QuarkTS/wiki#simple-send)
         * [Dequeue (Queue extraction)](https://github.com/kmilo17pet/QuarkTS/wiki#dequeue-queue-extraction)
-        * [Ring-Buffers](https://github.com/kmilo17pet/QuarkTS/wiki#linked-ring-buffers)
+        * [qQueues](https://github.com/TECREA/QuarkTS/wiki#qqueues)
 * [Core extensions](https://github.com/kmilo17pet/QuarkTS/wiki#core-extensions)
     * [Quark Finite State Machines (QFSM)](https://github.com/kmilo17pet/QuarkTS/wiki#quark-finite-state-machines-qsm)
     * [STimers](https://github.com/kmilo17pet/QuarkTS/wiki#stimers)
