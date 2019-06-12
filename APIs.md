@@ -641,7 +641,7 @@ qTrue on successful add, qFalse if not added.
 
 ***
 
-## qQueueSendToBack
+## qQueueSendToFront
 ```c
 qBool_t qQueueSendToFront(qQueue_t *obj, void *ItemToQueue)
 ```
