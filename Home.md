@@ -188,6 +188,7 @@ Any queue extraction involves an activation to the associated task and the extra
 ### qQueues
 A qQueue is just a simple linear data structure with a fixex-size buffer, with simple operations based on FIFO (First In First Out) principle. In QuarkTS the last position is connected back to the first position to make a circle. It is also called _Ring Buffer_. 
 Queues is a form of intertask communication. They can be used to send messages between tasks, and between interrupts and tasks, also this this structure lends itself easily to buffering data streams. 
+
 ![](https://sites.google.com/site/grupoicarohd1/ringbuff.jpg?attredirects=0)
 
 Also, this kind of queue can be used to serialize data between tasks, allowing some elasticity in time. In many cases, the queue is used as a data buffer in interrupt service routines. The queue will collect the data so at some later time, another task can fetch the data for further processing. This use case is the single "task to task" buffering case.
