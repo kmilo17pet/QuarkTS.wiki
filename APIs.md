@@ -623,29 +623,11 @@ qTrue if data was retrieved from Queue, otherwise returns qFalse
 
 ***
 
-## qQueueSendToBack
+## qQueueSend
 ```c
-qBool_t qQueueSendToBack(qQueue_t *obj, void *ItemToQueue)
+qBool_t qQueueSend(qQueue_t *obj, void *ItemToQueue)
 ```
 Post an item to the back of the queue. The item is queued by copy, not by reference.
-
-### Parameters:
-
-* **obj** - a pointer to the Queue object.
-
-* **ItemToQueue** - A pointer to the item that is to be placed on the queue. The size of the items the queue will hold was defined when the queue was created, so this many bytes will be copied from ItemToQueue into the queue storage area.
-
-### Return value:
-qTrue on successful add, qFalse if not added.
-
-
-***
-
-## qQueueSendToFront
-```c
-qBool_t qQueueSendToFront(qQueue_t *obj, void *ItemToQueue)
-```
-Post an item in the front of the queue. The item is queued by copy, not by reference
 
 ### Parameters:
 
