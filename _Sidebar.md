@@ -60,8 +60,7 @@
 * [qQueuePeek](https://github.com/TECREA/QuarkTS/wiki/APIs#qqueuepeek)
 * [qQueueRemoveFront](https://github.com/TECREA/QuarkTS/wiki/APIs#qqueueremovefront)
 * [qQueueReceive](https://github.com/TECREA/QuarkTS/wiki/APIs#qqueuereceive)
-* [qQueueSentToBack](https://github.com/TECREA/QuarkTS/wiki/APIs#qqueuesendtoback)
-* [qQueueSentToFront](https://github.com/TECREA/QuarkTS/wiki/APIs#qqueuesendtofront)
+* [qQueueSend](https://github.com/TECREA/QuarkTS/wiki/APIs#qqueuesend)
 ### STimers - Software-based timers
 * [qSTimerSet](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qstimerset)
 * [qSTimerExpired](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qstimerexpired)
