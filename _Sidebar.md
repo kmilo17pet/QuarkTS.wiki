@@ -11,7 +11,7 @@
         * [Dequeue (Queue extraction)](https://github.com/kmilo17pet/QuarkTS/wiki#dequeue-queue-extraction)
         * [qQueues](https://github.com/TECREA/QuarkTS/wiki#qqueues)
 * [Core extensions](https://github.com/kmilo17pet/QuarkTS/wiki#core-extensions)
-    * [Quark Finite State Machines (QFSM)](https://github.com/kmilo17pet/QuarkTS/wiki#quark-finite-state-machines-qsm)
+    * [Finite State Machines](https://github.com/TECREA/QuarkTS/wiki#finite-state-machines)
     * [STimers](https://github.com/kmilo17pet/QuarkTS/wiki#stimers)
     * [CoRoutines](https://github.com/kmilo17pet/QuarkTS/wiki#coroutines)
 
