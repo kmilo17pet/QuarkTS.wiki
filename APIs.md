@@ -635,6 +635,8 @@ Post an item to the back of the queue. The item is queued by copy, not by refere
 
 * **ItemToQueue** - A pointer to the item that is to be placed on the queue. The size of the items the queue will hold was defined when the queue was created, so this many bytes will be copied from ItemToQueue into the queue storage area.
 
+> Note: Additional API can be used to send data to the queue : qQueueSendToBack with the same behavior, or qQueueSendToFront, to put priority data in to the queue
+
 ### Return value:
 qTrue on successful add, qFalse if not added.
 
