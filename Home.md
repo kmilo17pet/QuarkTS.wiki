@@ -186,15 +186,22 @@ Any queue extraction involves an activation to the associated task and the extra
 **Note:** _If your application notifies interrupt-based events using the priority-queue, you must setup the scheduler using [qSchedulerSetInterruptsED](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qschedulersetinterruptsed)_
 
 ### qQueues
-A qQueue is just a simple linear data structure with a fixex-size buffer, with simple operations based on FIFO (First In First Out) principle. In QuarkTS the last position is connected back to the first position to make a circle. It is also called _Ring Buffer_. 
-Queues is a form of intertask communication. They can be used to send messages between tasks, and between interrupts and tasks, also this this structure lends itself easily to buffering data streams. 
+A qQueue is just a simple linear data structure with simple operations based on the FIFO (First In First Out) principle. Is capable to hold a finite number of fixed size data items. The maximum number of items a queue can hold is called its ‘length’. Both the length and the size of each data item are set when the queue is created.
+
+The last position is connected back to the first position to make a circle. It is also called ring-buffer or circular-queue. 
 
 ![](https://sites.google.com/site/grupoicarohd1/ringbuff.jpg?attredirects=0)
 
-Also, this kind of queue can be used to serialize data between tasks, allowing some elasticity in time. In many cases, the queue is used as a data buffer in interrupt service routines. The queue will collect the data so at some later time, another task can fetch the data for further processing. This use case is the single "task to task" buffering case.
-There is also another applications for queues as serialize many data streams into one receiving streams (Multiple tasks to a single task) or vice versa (single task to multiple tasks)
+In general, this kind of queue is used to serialize data between tasks, allowing some elasticity in time. In many cases, the queue is used as a data buffer in interrupt service routines. This buffer will collect the data so at some later time, another task can fetch the data for further processing. This use case is the single "task to task" buffering case. There is also another applications for ring buffers as serialize many data streams into one receiving streams (Multiple tasks to a single task) or vice-versa (single task to multiple tasks)
 
-Additionally, qQueues can be attached to tasks; in this mode, the scheduler passes specific events to it. This events are usually states of the queue, for example, automatic data extraction, queue Full/Empty and element-count
+The OS uses the queue by copy method. Queuing by copy is considered to be simultaneously more powerful and simpler to use than queueing by reference.
+
+Additional features are provided by the kernel when the queues are attached to tasks; this allows the Scheduler to pass specific queue events to it. This events are usually responses to the queue, for example:
+
+* Data available : The attached task will be triggered if the queue has data available. The scheduler peek the front item, and remove it when the task completes the callback activities.
+* Full : The attached task will be triggered if the queue is full.
+* Item-count : The attached task will be triggered after the queue fills to a specific item count. 
+* Empty :  The attached task will be triggered if the queue is full.
 
 ## Core extensions
 
