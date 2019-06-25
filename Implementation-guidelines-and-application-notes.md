@@ -62,7 +62,7 @@ int main(void) {
 
 ```
 
-### Atacched Queues
+### Attached Queues
 This example shows the usage of the QuarkTS qQueues. The application is the classic producer/consumer example. The producer task puts data into the queue. When the queue reaches a specific item count, the consumer task is triggered to start fetching data from the queue. 
 
 ```c
