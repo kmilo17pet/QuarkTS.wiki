@@ -1,25 +1,3 @@
-# Contents:
-### General info:
-* [What is QuarkTS?](https://github.com/kmilo17pet/QuarkTS/wiki#what-is-quarkts)
-    * [Timing Approach](https://github.com/kmilo17pet/QuarkTS/wiki#timing-approach)
-* [Tasks](https://github.com/kmilo17pet/QuarkTS/wiki#tasks)
-    * [Event Data](https://github.com/kmilo17pet/QuarkTS/wiki#event-data)
-* [Activation Events](https://github.com/kmilo17pet/QuarkTSwiki/#activation-events)
-    * [Time Elapse](https://github.com/kmilo17pet/QuarkTS/wiki#time-elapsed)
-    * [Asynchronous](https://github.com/kmilo17pet/QuarkTS/wiki#asynchronous)
-        * [Simple send](https://github.com/kmilo17pet/QuarkTS/wiki#simple-send)
-        * [Dequeue (Queue extraction)](https://github.com/kmilo17pet/QuarkTS/wiki#dequeue-queue-extraction)
-        * [qQueues](https://github.com/TECREA/QuarkTS/wiki#qqueues)
-* [Core extensions](https://github.com/kmilo17pet/QuarkTS/wiki#core-extensions)
-    * [Finite State Machines](https://github.com/TECREA/QuarkTS/wiki#finite-state-machines)
-    * [STimers](https://github.com/kmilo17pet/QuarkTS/wiki#stimers)
-    * [CoRoutines](https://github.com/kmilo17pet/QuarkTS/wiki#coroutines)
-
-***
-* [Getting started with QuarkTS](https://github.com/kmilo17pet/QuarkTS/wiki/Getting-started-with-QuarkTS)
-* [Implementation guidelines and application notes](https://github.com/kmilo17pet/QuarkTS/wiki/Implementation-guidelines-and-application-notes)
-***
-
 ## APIS
 ### Scheduler Handling
 * [qSchedulerSetup](https://github.com/kmilo17pet/QuarkTS/wiki/APIs#qschedulersetup)
