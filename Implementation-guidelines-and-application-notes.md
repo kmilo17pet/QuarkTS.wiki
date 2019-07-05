@@ -1,7 +1,3 @@
-Read [this](https://github.com/kmilo17pet/QuarkTS/wiki/Getting-started-with-QuarkTS) to getting started with QuarkTS
-
-
-
 ### A simple scheduling example
 - Initially only tasks 1 and 2 are enabled.
 - Task1 runs every 2 seconds 10 times and then stops.
