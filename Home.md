@@ -3,4 +3,4 @@
 ## Download
 [Latest release 4.9.1](https://github.com/kmilo17pet/QuarkTS/releases) GNU Lesser General Public License (LGPL)
 
-[User Manual](https://github.com/TECREA/QuarkTS/blob/master/quarkts-usermanual.pdf)
+[User Manual](https://github.com/TECREA/QuarkTS/blob/master/quarkts_usermanual.pdf)
