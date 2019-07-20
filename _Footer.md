@@ -1,1 +1,1 @@
-Read [this](https://github.com/kmilo17pet/QuarkTS/wiki/Getting-started-with-QuarkTS) to getting started with QuarkTS
+[User Manual](https://github.com/TECREA/QuarkTS/blob/master/quarkts_usermanual.pdf)
