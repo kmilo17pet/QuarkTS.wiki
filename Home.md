@@ -1,1 +1,1 @@
-![s](https://sites.google.com/site/controlpoli2/quarkts.jpg)
+Please, refer to the user manual document.
